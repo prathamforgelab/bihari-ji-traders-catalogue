@@ -40,8 +40,9 @@ export const db: DbClient = new Proxy({} as DbClient, {
 });
 
 export function isDatabaseNotReadyError(error: unknown): boolean {
+  const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build";
   let curr: unknown = error;
-  for (let depth = 0; depth < 5 && curr && typeof curr === "object"; depth++) {
+  for (let depth = 0; depth < 6 && curr && typeof curr === "object"; depth++) {
     const err = curr as {
       code?: string;
       message?: string;
@@ -54,7 +55,14 @@ export function isDatabaseNotReadyError(error: unknown): boolean {
       err.name === "MissingDatabaseConnectionError" ||
       msg.includes("does not exist") ||
       msg.includes("NETLIFY_DB_URL") ||
-      msg.includes("has not been configured to use Netlify Database")
+      msg.includes("has not been configured to use Netlify Database") ||
+      (isBuildPhase &&
+        (err.code === "ECONNRESET" ||
+          err.code === "ETIMEDOUT" ||
+          err.code === "ECONNREFUSED" ||
+          msg.includes("ECONNRESET") ||
+          msg.includes("fetch failed") ||
+          msg.includes("Failed query")))
     ) {
       return true;
     }
