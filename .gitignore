@@ -1,0 +1,31 @@
+# Dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# Next.js
+/.next/
+/out/
+
+# Build & test artifacts
+/coverage
+/playwright-report
+/test-results
+
+# Environment & local secrets (never commit real secrets)
+.env
+.env*.local
+.env.production
+
+# Local SQLite database & runtime uploads
+/data/*.db
+/data/*.db-shm
+/data/*.db-wal
+/data/uploads/
+
+# Logs & OS files
+npm-debug.log*
+pnpm-debug.log*
+.DS_Store
+*.tsbuildinfo
+next-env.d.ts
