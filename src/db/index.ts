@@ -40,16 +40,27 @@ export const db: DbClient = new Proxy({} as DbClient, {
 });
 
 export function isDatabaseNotReadyError(error: unknown): boolean {
-  if (!error || typeof error !== "object") return false;
-  const err = error as { code?: string; message?: string; name?: string };
-  const msg = String(err.message ?? "");
-  return (
-    err.code === "42P01" ||
-    err.name === "MissingDatabaseConnectionError" ||
-    msg.includes("does not exist") ||
-    msg.includes("NETLIFY_DB_URL") ||
-    msg.includes("has not been configured to use Netlify Database")
-  );
+  let curr: unknown = error;
+  for (let depth = 0; depth < 5 && curr && typeof curr === "object"; depth++) {
+    const err = curr as {
+      code?: string;
+      message?: string;
+      name?: string;
+      cause?: unknown;
+    };
+    const msg = String(err.message ?? "");
+    if (
+      err.code === "42P01" ||
+      err.name === "MissingDatabaseConnectionError" ||
+      msg.includes("does not exist") ||
+      msg.includes("NETLIFY_DB_URL") ||
+      msg.includes("has not been configured to use Netlify Database")
+    ) {
+      return true;
+    }
+    curr = err.cause;
+  }
+  return false;
 }
 
 export * from "./schema";
