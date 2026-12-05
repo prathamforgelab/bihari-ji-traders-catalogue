@@ -1,8 +1,11 @@
 import type { MetadataRoute } from "next";
 import { eq } from "drizzle-orm";
-import { db, products } from "@/db";
+import { db, isDatabaseNotReadyError, products } from "@/db";
 import { BRAND_OPTIONS } from "@/db/taxonomy";
-import { getPublishedCategoriesWithCounts } from "@/lib/catalog-queries";
+import {
+  getPublishedCategoriesWithCounts,
+  type CategorySummary,
+} from "@/lib/catalog-queries";
 
 export const dynamic = "force-dynamic";
 
@@ -11,13 +14,20 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/+$/, "") ||
     "https://biharijitraders.com";
 
-  const [publishedCategories, publishedProducts] = await Promise.all([
-    getPublishedCategoriesWithCounts(),
-    db
-      .select({ slug: products.slug, updatedAt: products.updatedAt })
-      .from(products)
-      .where(eq(products.visibility, "published")),
-  ]);
+  let publishedCategories: CategorySummary[] = [];
+  let publishedProducts: Array<{ slug: string; updatedAt: string }> = [];
+
+  try {
+    [publishedCategories, publishedProducts] = await Promise.all([
+      getPublishedCategoriesWithCounts(),
+      db
+        .select({ slug: products.slug, updatedAt: products.updatedAt })
+        .from(products)
+        .where(eq(products.visibility, "published")),
+    ]);
+  } catch (err) {
+    if (!isDatabaseNotReadyError(err)) throw err;
+  }
 
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, changeFrequency: "daily", priority: 1.0 },

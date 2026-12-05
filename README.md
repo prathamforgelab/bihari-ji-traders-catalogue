@@ -12,9 +12,9 @@ Built strictly as a public product discovery catalogue — **no customer login o
 
 - **Framework:** Next.js 16 (App Router, TypeScript, Server Components + ISR edge caching) + Tailwind CSS v4
 - **Hosting Platform:** **Netlify Free** (`@netlify/plugin-nextjs` via `netlify.toml`) — commercial use supported, global Edge CDN delivery, SSL, custom domain routing, and static asset caching for `public/media/**` (300 monthly free credits; monitor credit usage in Netlify Dashboard to avoid paid overages)
-- **Database & ORM:** Drizzle ORM with `@libsql/client`
-  - Local development: SQLite file (`file:./data/catalogue.db`)
-  - Production serverless persistence: **Turso (`libsql://...`)** (`DATABASE_URL` + `DATABASE_AUTH_TOKEN`)
+- **Database & ORM:** **Netlify Database (Managed Postgres)** via `@netlify/database` + Drizzle ORM (`drizzle-orm/netlify-db`)
+  - Schema and idempotent 584-product catalogue seed migrations live in `netlify/database/migrations/` and are applied automatically on Netlify deploys
+  - Local development uses `netlify dev` (embedded local Postgres persisted under `.netlify/`, ignored by git)
 - **Media Storage & Optimization:**
   - Bundled verified catalogue photography: `public/media/products/**` and `public/media/categories/**` served via Netlify Edge CDN (`Cache-Control: public, max-age=31536000, immutable` in `netlify.toml`)
   - Runtime owner image & logo uploads: **Netlify Blobs** (`@netlify/blobs` store `bjt-media`) in Netlify deployments, with automatic local `./data/uploads` fallback in local development, processed with `sharp` and served via `/api/uploads/[...path]`
@@ -25,68 +25,60 @@ Built strictly as a public product discovery catalogue — **no customer login o
 
 ## Local Setup
 
-1. **Install dependencies**
+1. **Install dependencies & link Netlify project**
 
    ```bash
    npm install
+   npx netlify-cli link
    ```
 
 2. **Configure environment variables**
 
-   Copy `.env.example` to `.env.local` and set your own secrets (never commit `.env.local`):
+   Copy `.env.example` to `.env.local` for local secrets (never commit `.env.local`):
 
    ```bash
    cp .env.example .env.local
    ```
 
    Key variables:
-   - `NEXT_PUBLIC_SITE_URL`: Canonical base URL (`http://localhost:3000` locally, `https://biharijitraders.com` in production)
-   - `DATABASE_URL`: `file:./data/catalogue.db` locally or `libsql://...` in production
-   - `DATABASE_AUTH_TOKEN`: Required for remote Turso `libsql://` databases
+   - `NEXT_PUBLIC_SITE_URL`: Canonical base URL (`http://localhost:8888` locally or `https://biharijitraders.com` in production)
    - `SESSION_SECRET`: Strong random secret (`openssl rand -hex 32`)
    - `OWNER_EMAIL`: Single owner email address (`biharijitraders.hawkins@gmail.com`)
+   - `NETLIFY_DB_URL`: Automatically injected by `netlify dev` and Netlify production/preview builds
 
-3. **Push database schema & import the official manifest**
+3. **Apply schema & catalogue migrations to local Netlify Postgres**
 
    ```bash
-   mkdir -p data
-   npm run db:push
-   npm run catalog:import
-   npm run catalog:verify
+   npm run db:migrate
+   npx netlify-cli db status
    ```
 
-   This reads `data/manifests/hawkins-official-manifest.json` idempotently into LibSQL/SQLite, keeping products without verified official assets (such as `LIDSST20`) in `draft` review status until a verified image asset is supplied.
+   `netlify/database/migrations/` creates the Postgres schema and seeds all 584 verified Hawkins products (keeping `LIDSST20` in `draft` review status until an accurate official image is supplied).
 
-4. **Provision the single owner account**
+4. **Start local dev server with Netlify Database**
 
-   Never hardcode passwords in source code, Git history, or docs. Provision via environment variables or interactive prompt:
+   ```bash
+   npx netlify-cli dev
+   ```
+
+   - Public Storefront: `http://localhost:8888`
+   - Owner Administration Console (`/admin`): `http://localhost:8888/admin`
+
+5. **Provision or reset owner credentials**
+
+   Never hardcode credentials in source code, Git history, or docs. Either set `OWNER_INITIAL_PASSWORD` as a secret env var before your first sign-in on `/admin/login` (and remove it afterward), or run the bootstrap script inside `netlify dev`/with `NETLIFY_DB_URL`:
 
    ```bash
    OWNER_EMAIL="biharijitraders.hawkins@gmail.com" OWNER_INITIAL_PASSWORD="<strong-password>" npm run owner:bootstrap
    ```
 
-   Or run `npm run owner:bootstrap` interactively so the password is not saved in shell history.
-
-5. **Start the development server**
-
-   ```bash
-   npm run dev
-   ```
-
-   - Public Storefront: `http://localhost:3000`
-   - Owner Administration Console (`/admin`): `http://localhost:3000/admin`
-
 ---
 
 ## Owner Authentication & Password Reset
 
-- **Single-Owner Policy:** Only one `owner` user exists (`admin_users`), enforced in bootstrap and sign-in. Public sign-up and customer accounts do not exist.
-- **Google Sign-In:** Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Netlify/environment settings and register `https://biharijitraders.com/api/auth/google/callback` as an Authorized Redirect URI in Google Cloud Console. Only a verified Google email matching `OWNER_EMAIL` is admitted.
-- **Password Reset:** Generate a one-time 30-minute reset link from a secure shell:
-
-  ```bash
-  npx tsx scripts/generate-reset-token.ts
-  ```
+- **Single-Owner Policy:** Only one `owner` user exists (`admin_users`), enforced on bootstrap and sign-in. Public sign-up and customer accounts do not exist.
+- **Google Sign-In:** Set `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` in Netlify environment settings and register `https://biharijitraders.com/api/auth/google/callback` as an Authorized Redirect URI in Google Cloud Console. Only a verified Google email matching `OWNER_EMAIL` is admitted.
+- **Password Reset:** Generate a one-time 30-minute reset link via `npx tsx scripts/generate-reset-token.ts` in an authenticated Netlify environment.
 
 ---
 
@@ -94,7 +86,6 @@ Built strictly as a public product discovery catalogue — **no customer login o
 
 - **Type-check & Lint:** `npm run typecheck && npm run lint`
 - **Unit Tests:** `npm test`
-- **Catalogue Integrity Verification:** `npm run catalog:verify`
 - **Production Build & End-to-End Tests (Playwright):**
 
   ```bash
@@ -104,36 +95,25 @@ Built strictly as a public product discovery catalogue — **no customer login o
 
 ---
 
-## Deploying to Netlify Free & Configuring `biharijitraders.com`
+## Deploying to Netlify & Configuring `biharijitraders.com`
 
-### 1. Provision Turso Managed LibSQL Database
-Serverless functions on Netlify cannot persist writes to local filesystem SQLite (`file:./data/catalogue.db`). Before deploying:
-1. Create a free database on [Turso](https://turso.tech/) and obtain `DATABASE_URL` (`libsql://...`) and `DATABASE_AUTH_TOKEN`.
-2. Push schema and import the 584-product Hawkins manifest + owner account against the remote database once from your workstation:
-   ```bash
-   DATABASE_URL="libsql://..." DATABASE_AUTH_TOKEN="..." npm run db:push
-   DATABASE_URL="libsql://..." DATABASE_AUTH_TOKEN="..." npm run catalog:import
-   DATABASE_URL="libsql://..." DATABASE_AUTH_TOKEN="..." OWNER_EMAIL="biharijitraders.hawkins@gmail.com" OWNER_INITIAL_PASSWORD="<strong-password>" npm run owner:bootstrap
-   ```
-   *(Never commit `DATABASE_AUTH_TOKEN` or owner passwords to git.)*
+### 1. Environment Variables (Netlify Site Settings / CLI)
+Set production environment variables in Netlify:
+- `NEXT_PUBLIC_SITE_URL=https://biharijitraders.com`
+- `SESSION_SECRET` (marked secret; 32+ byte random hex)
+- `OWNER_EMAIL=biharijitraders.hawkins@gmail.com`
+- Optional initial bootstrap / Google OAuth secrets: `OWNER_INITIAL_PASSWORD` (remove after first login), `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
+- `NETLIFY_DB_URL` is automatically provisioned and injected by Netlify Database on deploy (along with auto-applied migrations from `netlify/database/migrations/`).
 
-### 2. Deploy on Netlify Free
-1. Push this repository to GitHub (excluding `.env*`, `data/*.db*`).
-2. Import the repository in **Netlify** (**Add new site → Import an existing project → GitHub**).
-3. Build settings are auto-configured via `netlify.toml` (`npm run build`, `@netlify/plugin-nextjs`).
-4. Set Production Environment Variables in Netlify Site Settings:
-   - `NEXT_PUBLIC_SITE_URL=https://biharijitraders.com`
-   - `DATABASE_URL=libsql://...`
-   - `DATABASE_AUTH_TOKEN=...`
-   - `SESSION_SECRET=<32+ byte random hex>`
-   - `OWNER_EMAIL=biharijitraders.hawkins@gmail.com`
-   - Optional: `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`
-5. Monitor credit usage in Netlify Billing so usage remains well within the **300 Free monthly credits**.
+### 2. Deploy & Project Visibility
+- Deploy via `npx netlify-cli deploy --build --prod` (or Git Continuous Deployment once `main` is pushed to GitHub).
+- If the site was created on a Credit-based team defaulting new sites to Private (`HTTP 401`), switch **Project visibility** to **Public** after your first successful production deploy at:
+  `Site configuration → General → Visitor access → Project visibility`
 
 ### 3. Custom Domain (`https://biharijitraders.com`) & SSL
 *(Note: Domain registration/renewal with your registrar is separate from Netlify hosting and not free.)*
 1. Add `biharijitraders.com` and `www.biharijitraders.com` in **Netlify → Domain management**.
-2. Point DNS records at your registrar (`A` record `@ -> 75.2.60.5` / Netlify load balancer IP and `CNAME www -> <site>.netlify.app`, or delegate nameservers to Netlify DNS).
+2. Point DNS records at your registrar (`A` record `@ -> 75.2.60.5` and `CNAME www -> <site>.netlify.app`, or delegate nameservers to Netlify DNS).
 3. Enable **HTTPS / Let's Encrypt SSL** in Netlify Domain Management once DNS propagates. `netlify.toml` handles 301 canonical redirects from `www.biharijitraders.com` to `https://biharijitraders.com`.
 
 ### 4. Google Search Console & Indexing
@@ -141,7 +121,6 @@ Serverless functions on Netlify cannot persist writes to local filesystem SQLite
 2. Submit `https://biharijitraders.com/sitemap.xml` inside Search Console.
 3. Verify `https://biharijitraders.com/robots.txt` allows public catalogue pages while disallowing `/admin`, `/api/admin`, and `/saved`.
 
-### 5. Backups & Rollback
+### 5. Backups & Fix-Forward
 - **On-Demand Catalogue JSON Export:** Download a complete JSON snapshot of products, categories, specs, images, manuals, and store settings from `/admin` (**Download JSON Backup** → `/api/admin/backup`).
-- **Database Snapshot:** Run Turso DB dump/replicas or `sqlite3` backups locally.
-- **Rollback:** Instant deploy rollback is available in **Netlify → Deploys** alongside your database snapshot.
+- **Fix-Forward Releases:** For any bad production change, revert the commit or fix forward and let Netlify build and deploy the updated release cleanly.

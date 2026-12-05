@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { connection } from "next/server";
 import {
   ArrowRight,
   ShieldCheck,
@@ -13,19 +14,31 @@ import {
   getPublishedCategoriesWithCounts,
   getBrandCounts,
   searchCatalog,
+  type CategorySummary,
+  type CatalogProductCard,
 } from "@/lib/catalog-queries";
+import { isDatabaseNotReadyError } from "@/db";
 import { BRAND_OPTIONS } from "@/db/taxonomy";
 import { ProductCard } from "@/components/ProductCard";
 
 export const revalidate = 300;
 
 export default async function HomePage() {
-  const [settings, categories, brandCounts, featuredResult] = await Promise.all([
-    getSiteSettings(),
-    getPublishedCategoriesWithCounts(),
-    getBrandCounts(),
-    searchCatalog({ sort: "featured", page: 1, pageSize: 8 }),
-  ]);
+  const settings = await getSiteSettings();
+  let categories: CategorySummary[] = [];
+  let brandCounts: Array<{ brand: string; count: number }> = [];
+  let featuredResult: { items: CatalogProductCard[] } = { items: [] };
+
+  try {
+    [categories, brandCounts, featuredResult] = await Promise.all([
+      getPublishedCategoriesWithCounts(),
+      getBrandCounts(),
+      searchCatalog({ sort: "featured", page: 1, pageSize: 8 }),
+    ]);
+  } catch (err) {
+    if (!isDatabaseNotReadyError(err)) throw err;
+    await connection();
+  }
 
   const brandCountMap = new Map(brandCounts.map((b) => [b.brand, b.count]));
   const totalPublished = categories.reduce(

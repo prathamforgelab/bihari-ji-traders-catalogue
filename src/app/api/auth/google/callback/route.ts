@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
@@ -5,6 +6,7 @@ import { db, adminUsers } from "@/db";
 import {
   SESSION_COOKIE_NAME,
   createOwnerSession,
+  getAllowedOwnerEmail,
   getSiteOrigin,
   isGoogleOAuthConfigured,
   isOwnerEmailAllowed,
@@ -100,14 +102,40 @@ export async function GET(request: Request) {
       );
     }
 
-    // Strict single-owner check: user MUST already exist as owner (never auto-register!)
+    // Strict single-owner check: user MUST already exist as owner OR be the sole configured OWNER_EMAIL on empty admin_users
     const rows = await db
       .select()
       .from(adminUsers)
       .where(eq(adminUsers.email, email))
       .limit(1);
 
-    const owner = rows[0];
+    let owner = rows[0];
+    if (!owner) {
+      const allowedEmail = getAllowedOwnerEmail();
+      if (allowedEmail && allowedEmail === email) {
+        const existingAny = await db
+          .select({ id: adminUsers.id })
+          .from(adminUsers)
+          .limit(1);
+        if (existingAny.length === 0) {
+          const ownerId = crypto.randomUUID();
+          await db.insert(adminUsers).values({
+            id: ownerId,
+            email,
+            name: userInfo.name?.trim() || "Bihari Ji Traders Owner",
+            googleSub: userInfo.sub ?? null,
+            role: "owner",
+          });
+          const created = await db
+            .select()
+            .from(adminUsers)
+            .where(eq(adminUsers.id, ownerId))
+            .limit(1);
+          owner = created[0];
+        }
+      }
+    }
+
     if (!owner || owner.role !== "owner") {
       return NextResponse.redirect(
         new URL("/admin/login?error=unauthorized_owner", origin)

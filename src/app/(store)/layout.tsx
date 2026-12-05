@@ -1,8 +1,13 @@
 import React from "react";
+import { connection } from "next/server";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { getSiteSettings } from "@/lib/settings";
-import { getPublishedCategoriesWithCounts } from "@/lib/catalog-queries";
+import {
+  getPublishedCategoriesWithCounts,
+  type CategorySummary,
+} from "@/lib/catalog-queries";
+import { isDatabaseNotReadyError } from "@/db";
 
 export const revalidate = 300;
 
@@ -11,10 +16,14 @@ export default async function StorefrontLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const [settings, categories] = await Promise.all([
-    getSiteSettings(),
-    getPublishedCategoriesWithCounts(),
-  ]);
+  const settings = await getSiteSettings();
+  let categories: CategorySummary[] = [];
+  try {
+    categories = await getPublishedCategoriesWithCounts();
+  } catch (err) {
+    if (!isDatabaseNotReadyError(err)) throw err;
+    await connection();
+  }
 
   return (
     <div className="flex min-h-screen flex-col">

@@ -1,40 +1,55 @@
-import fs from "node:fs";
-import path from "node:path";
-import { createClient, type Client } from "@libsql/client";
-import { drizzle } from "drizzle-orm/libsql";
+import { getDatabase } from "@netlify/database";
+import { drizzle } from "drizzle-orm/netlify-db";
 import * as schema from "./schema";
 
+function createDb() {
+  const fallbackUrl =
+    !process.env.NETLIFY_DB_URL && process.env.DATABASE_URL?.trim()
+      ? process.env.DATABASE_URL.trim()
+      : undefined;
+  const client = getDatabase(
+    fallbackUrl ? { connectionString: fallbackUrl } : undefined
+  );
+  return drizzle({ client, schema });
+}
+
+type DbClient = ReturnType<typeof createDb>;
+
 const globalForDb = globalThis as unknown as {
-  __libsqlClient?: Client;
+  __netlifyDrizzleDb?: DbClient;
 };
 
-function resolveDatabaseUrl(): string {
-  const raw = process.env.DATABASE_URL?.trim() || "file:./data/catalogue.db";
-  if (raw.startsWith("file:")) {
-    const filePath = raw.slice("file:".length);
-    const resolved = path.isAbsolute(filePath)
-      ? filePath
-      : path.resolve(/*turbopackIgnore: true*/ process.cwd(), filePath);
-    fs.mkdirSync(path.dirname(resolved), { recursive: true });
-    return `file:${resolved}`;
+/**
+ * Resolve and cache the module-level Drizzle client backed by Netlify Database.
+ * Instantiating once per runtime instance avoids connection exhaustion and supports
+ * both local `netlify dev` (server pool) and Netlify Functions (serverless Neon HTTP/pool).
+ */
+export function getDb(): DbClient {
+  if (!globalForDb.__netlifyDrizzleDb) {
+    globalForDb.__netlifyDrizzleDb = createDb();
   }
-  return raw;
+  return globalForDb.__netlifyDrizzleDb;
 }
 
-export function getLibsqlClient(): Client {
-  if (!globalForDb.__libsqlClient) {
-    const url = resolveDatabaseUrl();
-    globalForDb.__libsqlClient = createClient({
-      url,
-      authToken: process.env.DATABASE_AUTH_TOKEN?.trim() || undefined,
-    });
-    if (url.startsWith("file:")) {
-      void globalForDb.__libsqlClient.execute("PRAGMA foreign_keys = ON");
-      void globalForDb.__libsqlClient.execute("PRAGMA journal_mode = WAL");
-    }
-  }
-  return globalForDb.__libsqlClient;
+export const db: DbClient = new Proxy({} as DbClient, {
+  get(_target, prop) {
+    const instance = getDb();
+    const val = Reflect.get(instance, prop, instance);
+    return typeof val === "function" ? val.bind(instance) : val;
+  },
+});
+
+export function isDatabaseNotReadyError(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const err = error as { code?: string; message?: string; name?: string };
+  const msg = String(err.message ?? "");
+  return (
+    err.code === "42P01" ||
+    err.name === "MissingDatabaseConnectionError" ||
+    msg.includes("does not exist") ||
+    msg.includes("NETLIFY_DB_URL") ||
+    msg.includes("has not been configured to use Netlify Database")
+  );
 }
 
-export const db = drizzle(getLibsqlClient(), { schema });
 export * from "./schema";

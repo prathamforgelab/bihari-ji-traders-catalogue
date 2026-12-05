@@ -1,3 +1,4 @@
+import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { eq } from "drizzle-orm";
 import { z } from "zod";
@@ -6,8 +7,11 @@ import {
   SESSION_COOKIE_NAME,
   assertSameOriginRequest,
   createOwnerSession,
+  getAllowedOwnerEmail,
+  hashPassword,
   isOwnerEmailAllowed,
   recordAuditLog,
+  sha256Hex,
   verifyPassword,
 } from "@/lib/auth";
 
@@ -74,7 +78,50 @@ export async function POST(request: Request) {
     .where(eq(adminUsers.email, email))
     .limit(1);
 
-  const user = rows[0];
+  let user = rows[0];
+
+  // One-time secure owner provisioning via OWNER_EMAIL + OWNER_INITIAL_PASSWORD env vars
+  // ONLY when zero rows exist in admin_users (fresh deployment without CLI bootstrap).
+  if (!user) {
+    const allowedEmail = getAllowedOwnerEmail();
+    const initialPassword = process.env.OWNER_INITIAL_PASSWORD?.trim();
+    if (allowedEmail === email && initialPassword && initialPassword.length >= 12) {
+      const existingAny = await db
+        .select({ id: adminUsers.id })
+        .from(adminUsers)
+        .limit(1);
+      if (existingAny.length === 0) {
+        const expectedDigest = Buffer.from(sha256Hex(initialPassword), "hex");
+        const providedDigest = Buffer.from(sha256Hex(parsed.data.password), "hex");
+        if (crypto.timingSafeEqual(expectedDigest, providedDigest)) {
+          const { hash, salt } = hashPassword(parsed.data.password);
+          const ownerId = crypto.randomUUID();
+          await db.insert(adminUsers).values({
+            id: ownerId,
+            email,
+            name: "Bihari Ji Traders Owner",
+            passwordHash: hash,
+            passwordSalt: salt,
+            role: "owner",
+          });
+          await recordAuditLog({
+            actorEmail: email,
+            entityType: "auth",
+            entityId: ownerId,
+            action: "owner_bootstrap_env",
+            note: "Initialized single owner account from configured environment variables",
+          });
+          const created = await db
+            .select()
+            .from(adminUsers)
+            .where(eq(adminUsers.id, ownerId))
+            .limit(1);
+          user = created[0];
+        }
+      }
+    }
+  }
+
   if (!user || user.role !== "owner") {
     return NextResponse.json(
       { error: "Invalid email or password." },

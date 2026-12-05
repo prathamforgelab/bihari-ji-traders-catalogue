@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# Netlify local state
+.netlify
+
 # Build & test artifacts
 /coverage
 /playwright-report

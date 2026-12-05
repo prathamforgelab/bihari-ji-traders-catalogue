@@ -14,7 +14,7 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  serverExternalPackages: ["@libsql/client", "sharp"],
+  serverExternalPackages: ["pg", "@neondatabase/serverless", "sharp"],
 };
 
 export default nextConfig;
