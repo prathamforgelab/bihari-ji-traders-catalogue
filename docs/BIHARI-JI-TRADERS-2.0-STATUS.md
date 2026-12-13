@@ -29,6 +29,8 @@ The Wrangler dry-run in successful run [49153977786](https://github.com/prathamf
 
 - No production database or media backup has been created or restored in this session.
 - No production source database or blob store was available for a row-by-row and checksum comparison.
+- The runtime database adapter still uses Netlify Database; Neon and Cloudflare Hyperdrive are not wired into application requests.
+- The brand registry is a static configuration. The dashboard reports active brand counts, but owner-managed brand creation and editing are not implemented.
 - Neon is not configured, no database has been imported, and no Cloudflare Workers runtime preview has been run against restored data.
 - Netlify packages, configuration, database migrations, and media paths remain in place until backup, restore, parity, runtime, and rollback checks pass.
 - A manual assistive-technology review and a production-like upload/cache rehearsal remain outstanding.
