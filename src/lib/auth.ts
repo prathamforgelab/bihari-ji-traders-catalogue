@@ -59,8 +59,7 @@ export function getAllowedOwnerEmail(): string | null {
 
 export function isOwnerEmailAllowed(email: string): boolean {
   const configured = getAllowedOwnerEmail();
-  if (!configured) return true; // If OWNER_EMAIL not in env, single row in admin_users is enforced
-  return email.trim().toLowerCase() === configured;
+  return Boolean(configured && email.trim().toLowerCase() === configured);
 }
 
 export async function createOwnerSession(params: {
@@ -204,14 +203,18 @@ export function getSiteOrigin(): string {
 }
 
 export function assertSameOriginRequest(request: Request): boolean {
-  const origin = request.headers.get("origin");
-  if (!origin) return true; // Same-origin curl/server or non-CORS requests without Origin header
-  const host = request.headers.get("host");
+  const source = request.headers.get("origin") || request.headers.get("referer");
+  if (!source) return false;
+
   try {
-    const parsedOrigin = new URL(origin);
-    if (host && parsedOrigin.host === host) return true;
-    const configured = new URL(getSiteOrigin());
-    return parsedOrigin.host === configured.host;
+    const parsedSource = new URL(source);
+    if (parsedSource.protocol !== "http:" && parsedSource.protocol !== "https:") {
+      return false;
+    }
+
+    const requestOrigin = new URL(request.url).origin;
+    const configuredOrigin = new URL(getSiteOrigin()).origin;
+    return parsedSource.origin === requestOrigin || parsedSource.origin === configuredOrigin;
   } catch {
     return false;
   }

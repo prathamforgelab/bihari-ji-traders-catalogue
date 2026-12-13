@@ -9,7 +9,7 @@ import {
   normalizeModelCode,
   slugify,
 } from "@/lib/format";
-import { classifyOfficialProduct } from "@/db/taxonomy";
+import { brandToSlug, classifyOfficialProduct, slugToBrand } from "@/db/taxonomy";
 import { resolveWarrantyForProduct } from "@/lib/warranty";
 import { resolveManualsForProduct } from "@/lib/manuals";
 
@@ -70,6 +70,12 @@ describe("WhatsApp and call link builders", () => {
 });
 
 describe("Model code & brand classification", () => {
+  it("normalizes Mr. Cook route variants", () => {
+    expect(brandToSlug("Mr. Cook")).toBe("mr-cook");
+    expect(brandToSlug("Mr Cook")).toBe("mr-cook");
+    expect(brandToSlug("Mr.Cook")).toBe("mr-cook");
+    expect(slugToBrand("mr-cook")).toBe("Mr. Cook");
+  });
   it("normalizes model codes across spaces and hyphens", () => {
     expect(normalizeModelCode("CL 50")).toBe("CL50");
     expect(normalizeModelCode("cl-50")).toBe("CL50");

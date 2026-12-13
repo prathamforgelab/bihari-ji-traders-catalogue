@@ -18,6 +18,8 @@ const ALLOWED_MIME = new Set([
   "image/avif",
 ]);
 const MAX_BYTES = 5 * 1024 * 1024;
+const IMAGE_ROLES = ["primary", "alternate", "detail", "packaging", "scale"] as const;
+type ImageRole = (typeof IMAGE_ROLES)[number];
 
 export async function POST(request: Request) {
   const session = await getOwnerSession();
@@ -26,6 +28,14 @@ export async function POST(request: Request) {
   }
   if (!assertSameOriginRequest(request)) {
     return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
+  }
+
+  const declaredLength = Number(request.headers.get("content-length") || 0);
+  if (declaredLength > MAX_BYTES + 64 * 1024) {
+    return NextResponse.json(
+      { error: "Request exceeds the maximum upload size." },
+      { status: 413 }
+    );
   }
 
   const formData = await request.formData();
@@ -37,6 +47,23 @@ export async function POST(request: Request) {
   const rightsBasis = String(formData.get("rightsBasis") || "").trim();
   const exactModelMatch = String(formData.get("exactModelMatch") || "") === "true";
 
+  if (purpose !== "product" && purpose !== "logo") {
+    return NextResponse.json({ error: "Unsupported upload purpose." }, { status: 400 });
+  }
+  if (sourceUrl.length > 2048 || rightsBasis.length > 500) {
+    return NextResponse.json({ error: "Image provenance details are too long." }, { status: 400 });
+  }
+  if (sourceUrl) {
+    try {
+      const parsedSource = new URL(sourceUrl);
+      if (parsedSource.protocol !== "https:" && parsedSource.protocol !== "http:") {
+        throw new Error("Unsupported source URL protocol");
+      }
+    } catch {
+      return NextResponse.json({ error: "Enter a valid HTTP or HTTPS image source URL." }, { status: 400 });
+    }
+  }
+
   if (!(file instanceof File)) {
     return NextResponse.json({ error: "No image file provided" }, { status: 400 });
   }
@@ -45,6 +72,9 @@ export async function POST(request: Request) {
       { error: "Unsupported format. Use WebP, PNG, JPEG, or AVIF." },
       { status: 400 }
     );
+  }
+  if (file.size === 0) {
+    return NextResponse.json({ error: "The image file is empty." }, { status: 400 });
   }
   if (file.size > MAX_BYTES) {
     return NextResponse.json(
@@ -78,17 +108,50 @@ export async function POST(request: Request) {
         { status: 400 }
       );
     }
+    if (productId.length > 128) {
+      return NextResponse.json({ error: "Invalid product ID." }, { status: 400 });
+    }
+  }
+
+  const safeRole: ImageRole | null = IMAGE_ROLES.find((candidate) => candidate === role) ?? null;
+  if (purpose === "product" && !safeRole) {
+    return NextResponse.json({ error: "Unsupported product image role." }, { status: 400 });
+  }
+
+  let product: (typeof products.$inferSelect) | undefined;
+  if (purpose === "product") {
+    const prodRows = await db
+      .select()
+      .from(products)
+      .where(eq(products.id, productId))
+      .limit(1);
+    product = prodRows[0];
+    if (!product) {
+      return NextResponse.json({ error: "Product not found" }, { status: 404 });
+    }
   }
 
   const inputBuffer = Buffer.from(await file.arrayBuffer());
-  const optimized = sharp(inputBuffer).rotate();
-  const meta = await optimized.metadata();
-  const webpBuffer = await optimized
-    .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 88 })
-    .toBuffer();
-  const outMeta = await sharp(webpBuffer).metadata();
-
+  let meta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
+  let webpBuffer: Buffer;
+  let outMeta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
+  try {
+    const optimized = sharp(inputBuffer, { limitInputPixels: 40_000_000, failOn: "error" }).rotate();
+    meta = await optimized.metadata();
+    if (!["jpeg", "png", "webp", "heif"].includes(meta.format || "")) {
+      return NextResponse.json({ error: "Only JPEG, PNG, WebP, and AVIF images are supported." }, { status: 400 });
+    }
+    if (!meta.width || !meta.height || meta.width > 12_000 || meta.height > 12_000) {
+      return NextResponse.json({ error: "Image dimensions exceed the supported limit." }, { status: 400 });
+    }
+    webpBuffer = await optimized
+      .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
+      .webp({ quality: 88 })
+      .toBuffer();
+    outMeta = await sharp(webpBuffer).metadata();
+  } catch {
+    return NextResponse.json({ error: "The uploaded file is not a supported image." }, { status: 400 });
+  }
   const subFolder = purpose === "logo" ? "brand" : "products";
   const fileName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.webp`;
   const storageKey = `${subFolder}/${fileName}`;
@@ -97,17 +160,7 @@ export async function POST(request: Request) {
 
   await saveUploadedMedia(storageKey, webpBuffer, "image/webp");
 
-  if (purpose === "product") {
-    const prodRows = await db
-      .select()
-      .from(products)
-      .where(eq(products.id, productId))
-      .limit(1);
-    const product = prodRows[0];
-    if (!product) {
-      return NextResponse.json({ error: "Product not found" }, { status: 404 });
-    }
-
+  if (purpose === "product" && product) {
     const maxOrderRes = await db
       .select({ maxSort: sql<number>`coalesce(max(${productImages.sortOrder}), -1)` })
       .from(productImages)
@@ -115,17 +168,13 @@ export async function POST(request: Request) {
     const nextSortOrder = Number(maxOrderRes[0]?.maxSort ?? -1) + 1;
 
     const imageId = crypto.randomUUID();
-    const safeRole = ["primary", "alternate", "detail", "packaging", "scale"].includes(role)
-      ? role
-      : "alternate";
-
     await db.insert(productImages).values({
       id: imageId,
       productId,
       url: publicUrl,
       storageKey,
       alt: `${product.displayName} (${product.modelCode}) — ${safeRole} view`,
-      role: safeRole,
+      role: safeRole ?? "alternate",
       exactModelMatch: true,
       sourceUrl: sourceUrl || null,
       rightsBasis,
@@ -153,7 +202,7 @@ export async function POST(request: Request) {
         id: imageId,
         url: publicUrl,
         storageKey,
-        role: safeRole,
+        role: safeRole ?? "alternate",
         rightsBasis,
         sourceUrl: sourceUrl || null,
         width: outMeta.width ?? 600,

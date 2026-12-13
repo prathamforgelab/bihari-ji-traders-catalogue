@@ -149,6 +149,12 @@ export const BRAND_OPTIONS: Array<{ slug: string; name: BrandName; summary: stri
       "Quik stainless steel pressure cookers and induction-compatible cookware gift packs.",
   },
   {
+    slug: "mr-cook",
+    name: "Mr. Cook",
+    summary:
+      "Brand catalogue maintained by Bihari Ji Traders. Product listings appear after model details and image permissions are verified.",
+  },
+  {
     slug: "other-unbranded",
     name: "Other/Unbranded",
     summary:
@@ -157,7 +163,10 @@ export const BRAND_OPTIONS: Array<{ slug: string; name: BrandName; summary: stri
 ];
 
 export function brandToSlug(brand: string): string {
-  const found = BRAND_OPTIONS.find((b) => b.name === brand);
+  const normalized = brand.trim().toLowerCase().replace(/[^a-z0-9]/g, "");
+  const found = BRAND_OPTIONS.find(
+    (option) => option.name.trim().toLowerCase().replace(/[^a-z0-9]/g, "") === normalized
+  );
   return found ? found.slug : "other-unbranded";
 }
 

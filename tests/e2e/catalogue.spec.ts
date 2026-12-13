@@ -3,7 +3,7 @@ import path from "node:path";
 import { test, expect } from "@playwright/test";
 
 const SCREENSHOT_DIR =
-  "/home/pratham/.gemini/antigravity/brain/29112aad-80db-4f6c-b3e4-b72e71b6a82a/scratch/screenshots";
+  "test-results/screenshots";
 
 test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -18,7 +18,7 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       page.getByText(/Bihari Ji Traders/i).first()
     ).toBeVisible();
     await expect(
-      page.getByText(/Kanpur Nagar/i).first()
+      page.locator("#main-content").getByText(/Kanpur Nagar/i).first()
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: /Explore catalogue/i })
@@ -27,9 +27,13 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       page.getByRole("link", { name: /Glassware/i }).first()
     ).toBeVisible();
 
+    // Keep the product showcase free of purchase controls. The page may describe
+    // that ordering is unavailable, so inspect interactive controls only.
+    const purchaseControls = page.locator("button, a").filter({
+      hasText: /add to cart|checkout|buy now|shopping cart/i,
+    });
+    await expect(purchaseControls).toHaveCount(0);
     const bodyText = await page.locator("body").innerText();
-    // No cart/checkout controls anywhere on storefront
-    expect(bodyText).not.toMatch(/add to cart|checkout|buy now|shopping cart/i);
     // No availability/stock system anywhere
     expect(bodyText).not.toMatch(/\bin stock\b|\bout of stock\b|enquire for availability/i);
     // No customer account / registration prompts
@@ -59,6 +63,54 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       });
       await page.setViewportSize({ width: 1280, height: 800 });
     }
+  });
+
+  test("mobile and desktop layouts fit required widths and theme modes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflowDetails = await page.evaluate(() => {
+        const viewport = window.innerWidth;
+        const elements = [
+          document.documentElement,
+          document.body,
+          ...Array.from(document.querySelectorAll("body *")),
+        ];
+        const details = elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName.toLowerCase(),
+            id: element.id || undefined,
+            className: typeof element.className === "string" ? element.className.slice(0, 80) : undefined,
+            text: (element.textContent || "").trim().slice(0, 36),
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+          };
+        });
+        return {
+          viewport,
+          document: details.slice(0, 2),
+          offenders: details
+            .filter((element) => element.scrollWidth > element.clientWidth + 1 || element.right > viewport + 1 || element.left < -1)
+            .slice(0, 12),
+        };
+      });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(overflow, "horizontal overflow at " + width + "px: " + JSON.stringify(overflowDetails)).toBe(false);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const theme = page.getByRole("button", { name: /Color theme:/ });
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+    await page.goto("/brand/mr-cook");
+    await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
+    await expect(page.getByText(/Product models, specifications, prices, and images will appear here/i)).toBeVisible();
   });
 
   test("normalized model search finds CL 50 -> CL50, product detail shows specs, manuals, comparison, and WhatsApp/Call", async ({
@@ -232,7 +284,7 @@ test.describe("Owner-Only Admin Security & Operations", () => {
 
     await expect(page).toHaveURL(/\/admin$/);
     await expect(
-      page.getByRole("heading", { name: /Catalogue Verification/i })
+      page.getByRole("heading", { name: /Catalogue overview/i })
     ).toBeVisible();
 
     // Ensure zero availability UI in admin dashboard

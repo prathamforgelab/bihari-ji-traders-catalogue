@@ -7,6 +7,7 @@ export type BrandName =
   | "Futura"
   | "Miss Mary"
   | "Quik"
+  | "Mr. Cook"
   | "Other/Unbranded";
 
 export function formatInrFromPaise(paise: number | null | undefined): string | null {
