@@ -73,23 +73,32 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       await page.setViewportSize({ width, height: 900 });
       const overflowDetails = await page.evaluate(() => {
         const viewport = window.innerWidth;
-        return Array.from(document.querySelectorAll("body *"))
-          .map((element) => {
-            const rect = element.getBoundingClientRect();
-            return {
-              tag: element.tagName.toLowerCase(),
-              id: element.id || undefined,
-              className: typeof element.className === "string" ? element.className.slice(0, 100) : undefined,
-              text: (element.textContent || "").trim().slice(0, 50),
-              left: Math.round(rect.left),
-              right: Math.round(rect.right),
-              width: Math.round(rect.width),
-              scrollWidth: element.scrollWidth,
-            };
-          })
-          .filter((element) => element.right > viewport + 1 || element.left < -1)
-          .sort((a, b) => b.right - a.right)
-          .slice(0, 8);
+        const elements = [
+          document.documentElement,
+          document.body,
+          ...Array.from(document.querySelectorAll("body *")),
+        ];
+        const details = elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          return {
+            tag: element.tagName.toLowerCase(),
+            id: element.id || undefined,
+            className: typeof element.className === "string" ? element.className.slice(0, 80) : undefined,
+            text: (element.textContent || "").trim().slice(0, 36),
+            left: Math.round(rect.left),
+            right: Math.round(rect.right),
+            width: Math.round(rect.width),
+            clientWidth: element.clientWidth,
+            scrollWidth: element.scrollWidth,
+          };
+        });
+        return {
+          viewport,
+          document: details.slice(0, 2),
+          offenders: details
+            .filter((element) => element.scrollWidth > element.clientWidth + 1 || element.right > viewport + 1 || element.left < -1)
+            .slice(0, 12),
+        };
       });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
       expect(overflow, "horizontal overflow at " + width + "px: " + JSON.stringify(overflowDetails)).toBe(false);
