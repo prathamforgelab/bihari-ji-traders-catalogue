@@ -10,6 +10,7 @@ import {
   productManuals,
 } from "@/db";
 import { getAdminTaxonomyOptions } from "@/lib/admin-queries";
+import { getAdminBrandOptions } from "@/lib/brand-queries";
 import { ProductEditorForm } from "@/components/admin/ProductEditorForm";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ export default async function EditAdminProductPage({
 }) {
   const { id } = await params;
 
-  const [prodRows, taxonomy, specs, images, manuals] = await Promise.all([
+  const [prodRows, taxonomy, specs, images, manuals, brandOptions] = await Promise.all([
     db.select().from(products).where(eq(products.id, id)).limit(1),
     getAdminTaxonomyOptions(),
     db
@@ -40,6 +41,7 @@ export default async function EditAdminProductPage({
       .where(eq(productImages.productId, id))
       .orderBy(asc(productImages.sortOrder)),
     db.select().from(productManuals).where(eq(productManuals.productId, id)),
+    getAdminBrandOptions(),
   ]);
 
   const product = prodRows[0];
@@ -73,6 +75,7 @@ export default async function EditAdminProductPage({
         initialManuals={manuals}
         categories={taxonomy.categories}
         subcategories={taxonomy.subcategories}
+        brandOptions={brandOptions}
       />
     </div>
   );

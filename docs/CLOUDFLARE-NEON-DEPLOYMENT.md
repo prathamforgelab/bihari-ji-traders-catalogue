@@ -70,6 +70,12 @@ For an empty Neon target, restore the PostgreSQL dump using Neon's direct (unpoo
 
 The verifier compares row counts and stable SHA-256 fingerprints and expects 584 product rows by default. Set EXPECTED_PRODUCTS only if a verified source backup proves a different count is correct. Do not continue if any table or media hash differs.
 
+After the imported database passes parity, apply the additive brand registry migration to the isolated Neon target before previewing the updated app:
+
+    psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
+
+This creates six initial brand records and does not alter product rows. Recheck that the target still has 584 product rows. Do not apply this migration to the live source database during the comparison stage.
+
 ## Worker configuration and release gate
 
 1. CI currently installs pinned OpenNext 1.20.20 and Wrangler 4.148.0 into temporary tooling without changing the app dependency lockfile. Keep these versions pinned in the eventual deployment workflow or add them to the lockfile before enabling deployments.

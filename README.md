@@ -1,10 +1,10 @@
-# Bihari Ji Traders — Hawkins Product Discovery Catalogue
+# Bihari Ji Traders — Multi-brand Product Showcase
 
-A responsive, fast-loading English-language public product discovery catalogue for **Bihari Ji Traders** (`69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh, India` • Hours: `12 PM – 10 PM` • Domain: `https://biharijitraders.com`).
+A responsive, fast-loading English-language public product showcase for **Bihari Ji Traders** (`69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh, India` • Hours: `12 PM – 10 PM` • Domain: `https://biharijitraders.com`).
 
-Covers the official product range from **Hawkins Cookers Limited** across **Hawkins**, **Futura**, **Miss Mary**, **Quik**, and universal spares across seven categories: **Pressure Cookers**, **Cookware**, **Kitchen Electricals**, **Gas Stoves**, **Accessories and Spare Parts**, **Gift Sets and Multi-Packs**, and **Glassware**.
+Showcases verified product information from **Hawkins Cookers Limited** across **Hawkins**, **Futura**, **Miss Mary**, **Quik**, and universal spares across seven categories. A separate **Mr. Cook** brand space remains empty until product details and image permissions are verified: **Pressure Cookers**, **Cookware**, **Kitchen Electricals**, **Gas Stoves**, **Accessories and Spare Parts**, **Gift Sets and Multi-Packs**, and **Glassware**.
 
-Built strictly as a public product discovery catalogue — **no customer login or registration, no inventory/availability system, no shopping cart, no checkout, and no fake discounts or crossed-out pricing**.
+Built strictly as a public product showcase — **no customer login or registration, no inventory/availability system, no shopping cart, no checkout, and no fake discounts or crossed-out pricing**. Owner-managed brand records drive brand cards, brand routes, product-entry options, and public brand filters.
 
 ---
 

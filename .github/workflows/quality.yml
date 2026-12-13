@@ -37,9 +37,12 @@ jobs:
         run: |
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145418_adorable_vin_gonzales/migration.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145633_seed-hawkins-catalogue/migration.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
           count="$(psql "$DATABASE_URL" -At -c 'SELECT COUNT(*) FROM products')"
           test "$count" = "584"
-          echo "Verified all 584 Hawkins product records in the seed database."
+          brand_count="$(psql "$DATABASE_URL" -At -c 'SELECT COUNT(*) FROM brands')"
+          test "$brand_count" = "6"
+          echo "Verified 584 Hawkins products and 6 seeded brands in the disposable database."
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

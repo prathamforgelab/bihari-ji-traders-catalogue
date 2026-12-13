@@ -15,13 +15,12 @@ import {
   getOwnerSession,
   recordAuditLog,
 } from "@/lib/auth";
+import { isRegisteredBrandName } from "@/lib/brand-queries";
 
 const PatchProductSchema = z.object({
   displayName: z.string().min(2).max(240).optional(),
   sourceName: z.string().min(2).max(240).optional(),
-  brand: z
-    .enum(["Hawkins", "Futura", "Miss Mary", "Quik", "Other/Unbranded"])
-    .optional(),
+  brand: z.string().trim().min(2).max(100).optional(),
   modelCode: z.string().min(1).max(60).optional(),
   categoryId: z.string().min(1).optional(),
   subcategoryId: z.string().nullable().optional(),
@@ -158,6 +157,9 @@ export async function PATCH(
   }
 
   const d = parsed.data;
+  if (d.brand !== undefined && !(await isRegisteredBrandName(d.brand))) {
+    return NextResponse.json({ error: "Choose a brand from the registered brand list." }, { status: 400 });
+  }
   const nowIso = new Date().toISOString();
 
   if (d.modelCode && d.modelCode.trim() !== existing.modelCode) {

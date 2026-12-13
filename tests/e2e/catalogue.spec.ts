@@ -65,6 +65,16 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     }
   });
 
+  test("brand directory includes the registry entries", async ({ page }) => {
+    await page.goto("/brands");
+    await expect(page.getByRole("heading", { name: "Explore our brands" })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Hawkins/i }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: /Mr. Cook/i }).first()).toBeVisible();
+    await page.getByRole("link", { name: /Mr. Cook/i }).first().click();
+    await expect(page).toHaveURL(new RegExp("/brand/mr-cook$"));
+    await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
+  });
+
   test("mobile and desktop layouts fit required widths and theme modes", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto("/");

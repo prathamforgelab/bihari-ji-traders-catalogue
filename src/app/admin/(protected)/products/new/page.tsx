@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getAdminTaxonomyOptions } from "@/lib/admin-queries";
+import { getAdminBrandOptions } from "@/lib/brand-queries";
 import { ProductEditorForm } from "@/components/admin/ProductEditorForm";
 
 export const dynamic = "force-dynamic";
@@ -11,7 +12,10 @@ export const metadata: Metadata = {
 };
 
 export default async function NewAdminProductPage() {
-  const taxonomy = await getAdminTaxonomyOptions();
+  const [taxonomy, brandOptions] = await Promise.all([
+    getAdminTaxonomyOptions(),
+    getAdminBrandOptions(),
+  ]);
 
   return (
     <div className="mx-auto max-w-5xl space-y-5">
@@ -36,6 +40,7 @@ export default async function NewAdminProductPage() {
         mode="create"
         categories={taxonomy.categories}
         subcategories={taxonomy.subcategories}
+        brandOptions={brandOptions}
       />
     </div>
   );

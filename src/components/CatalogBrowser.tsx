@@ -16,7 +16,7 @@ import type {
   CategorySummary,
   DynamicFacets,
 } from "@/lib/catalog-queries";
-import { BRAND_OPTIONS, brandToSlug } from "@/db/taxonomy";
+import { brandToSlug, type BrandOption } from "@/db/taxonomy";
 import { ProductCard } from "./ProductCard";
 
 interface CatalogBrowserProps {
@@ -24,6 +24,7 @@ interface CatalogBrowserProps {
   lockedCategorySlug?: string;
   lockedBrandSlug?: string;
   categories: CategorySummary[];
+  brandOptions: BrandOption[];
   facets: DynamicFacets;
   items: CatalogProductCard[];
   total: number;
@@ -49,6 +50,7 @@ export function CatalogBrowser({
   lockedCategorySlug,
   lockedBrandSlug,
   categories,
+  brandOptions,
   facets,
   items,
   total,
@@ -243,7 +245,7 @@ export function CatalogBrowser({
             Brand
           </h3>
           <ul className="space-y-1">
-            {BRAND_OPTIONS.map((b) => {
+            {brandOptions.map((b) => {
               const matched = facets.brands.find((fb) => fb.value === b.name);
               if (!matched) return null;
               const isSelected =
