@@ -7,7 +7,6 @@ Development branch: `feat/bihari-ji-traders-2.0`
 - Reworked the public catalogue into a mobile-first, minimalist product showcase with responsive product, brand, and category views; frosted navigation; and a mobile bottom bar.
 - Added system, light, and dark themes, reduced-motion support, product search and filters, saved lists, and refreshed product detail and owner dashboard views.
 - Added an owner-managed brand registry for creating brands and editing public descriptions, order, and visibility. Product entry and public filters use the registry; existing product rows are preserved. Brand names and URL slugs are fixed at creation to keep text-backed product records and links consistent.
-- Added an owner-managed brand registry for creating brands and editing public descriptions, order, and visibility. Product entry and public filters use the registry; existing product rows are preserved. Brand names and URL slugs are fixed at creation to keep text-backed product records and links consistent.
 - Added a Mr. Cook brand route and spelling normalization. No Mr. Cook products are published without verified model information and authorized images.
 - Kept the catalogue informational: no cart, checkout, payment, or customer-registration flow.
 - Tightened owner authentication and upload validation.
