@@ -8,9 +8,9 @@ The current app is Next.js 16.5 with App Router, server components, route handle
 
 Neon PostgreSQL should connect through Cloudflare Hyperdrive. OpenNext's Drizzle guide requires a request-scoped Postgres client (maxUses: 1) rather than this repository's current module-level Netlify database client. The database adapter must be changed and exercised in the Worker runtime before removing Netlify database code.
 
-Cloudflare Workers Free currently documents 100,000 Worker requests per day, 10 ms CPU per invocation, 128 MB memory, 50 subrequests per request, and 100,000 Hyperdrive database statements per day. Neon Free currently documents 100 projects, 10 branches per project, 100 compute-hours, 1 GB database storage per project, and 5 GB egress. These are provider quotas, not a guarantee that this application will fit them. Measure actual Worker CPU, query count, database size, and egress in preview.
+Cloudflare Workers Free currently documents 100,000 Worker requests per day, 10 ms CPU per invocation, 128 MiB memory, 50 subrequests per request, 100,000 Hyperdrive database statements per day, a 64 MiB uncompressed Worker script limit, and a 1-second startup limit. Compression does not count toward the script-size limit. Neon Free currently documents 100 projects, 10 branches per project, 100 compute-hours, 1 GB database storage per project, and 5 GB egress. These are provider quotas, not a guarantee that this application will fit them. CI runs Wrangler's non-deploying dry run and checks the bundle and static assets; preview still needs to measure CPU, query use, database size, and egress.
 
-Workers Free allows up to 20,000 static asset files per version. Check the generated .open-next/assets count, not the repository file count. The catalog's existing product photos are tracked static assets.
+Workers Free allows up to 20,000 static asset files per version, with a maximum individual file size of 25 MiB. Check the generated .open-next/assets count, not the repository file count. The catalog's existing product photos are tracked static assets.
 
 Cloudflare R2 is excluded from this zero-budget plan: enabling it currently uses an R2 subscription checkout and its free allowance is usage-capped. New owner uploads therefore need a verified billing-free storage design. A Neon bytea media table is a candidate, subject to measuring existing uploads and confirming they fit within Neon Free storage. Do not cut over uploads until the data has been exported, restored, and validated.
 
@@ -72,11 +72,11 @@ The verifier compares row counts and stable SHA-256 fingerprints and expects 584
 
 ## Worker configuration and release gate
 
-1. Install the pinned OpenNext adapter and Wrangler after confirming their package-lock changes in CI.
+1. CI currently installs pinned OpenNext 1.20.20 and Wrangler 4.148.0 into temporary tooling without changing the app dependency lockfile. Keep these versions pinned in the eventual deployment workflow or add them to the lockfile before enabling deployments.
 2. Configure a Hyperdrive binding to the Neon database using an unpooled Neon connection string. Add only secrets through Cloudflare's secret UI or CLI; keep IDs and secret values out of source control.
 3. Use a request-scoped Drizzle/Postgres client. Run the adapter build and a Wrangler/Workers preview with the real app schema and restored data.
 4. Verify public pages, search, product detail, owner login, admin edits, image reads and uploads, backup/restore, cache headers, and 320/360/390/430 px plus tablet/desktop layouts.
-5. Measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count. Stop if the app needs a paid plan or exceeds the free allowances.
+5. Measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count in a Workers preview. CI checks the 64 MiB uncompressed Worker script limit, 20,000 static asset count, and 25 MiB per asset using a non-deploying Wrangler dry run. Stop if the app needs a paid plan or exceeds the free allowances.
 6. Switch traffic only after database fingerprints, media checksums, and functionality tests pass. Keep Netlify data and deployment available for rollback during the agreed observation period.
 
 No Netlify package, migration, configuration, database, blob, or media file should be removed before those checks have passed. This branch is not a deployment, and Cloudflare is not configured by this document.

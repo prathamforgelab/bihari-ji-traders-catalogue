@@ -54,6 +54,44 @@ jobs:
         run: |
           export PATH="/tmp/opennext-tooling/node_modules/.bin:$PATH"
           /tmp/opennext-tooling/node_modules/.bin/opennextjs-cloudflare build
+      - name: Check Workers Free bundle and static asset limits (dry run)
+        shell: bash
+        run: |
+          set -euo pipefail
+          report="$(/tmp/opennext-tooling/node_modules/.bin/wrangler deploy --dry-run --outdir /tmp/bjt-wrangler-dry-run 2>&1)" || {
+            printf '%s\n' "$report"
+            exit 1
+          }
+          printf '%s\n' "$report"
+          if [[ "$report" =~ Total[[:space:]]Upload:[[:space:]]([0-9.]+)[[:space:]](B|KiB|MiB|GiB) ]]; then
+            upload_size="${BASH_REMATCH[1]}"
+            upload_unit="${BASH_REMATCH[2]}"
+          else
+            echo "Wrangler did not report the uncompressed Worker bundle size." >&2
+            exit 1
+          fi
+          case "$upload_unit" in
+            B) multiplier=1 ;;
+            KiB) multiplier=1024 ;;
+            MiB) multiplier=1048576 ;;
+            GiB) multiplier=1073741824 ;;
+          esac
+          upload_bytes="$(awk -v size="$upload_size" -v multiplier="$multiplier" 'BEGIN { printf "%.0f", size * multiplier }')"
+          if (( upload_bytes > 67108864 )); then
+            echo "Worker bundle exceeds the 64 MiB Free limit." >&2
+            exit 1
+          fi
+          echo "Uncompressed Worker bundle: $upload_bytes / 67108864 bytes."
+          asset_count="$(find .open-next/assets -type f | wc -l | tr -d ' ')"
+          echo "Static assets: $asset_count / 20000 files."
+          if (( asset_count > 20000 )); then
+            echo "Static asset count exceeds the Workers Free limit." >&2
+            exit 1
+          fi
+          if find .open-next/assets -type f -size +25M -print -quit | grep -q .; then
+            echo "At least one static asset exceeds 25 MiB." >&2
+            exit 1
+          fi
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
