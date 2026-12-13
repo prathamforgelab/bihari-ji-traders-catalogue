@@ -5,7 +5,8 @@ import { ArrowRight, Layers, MapPin, ShieldCheck } from "lucide-react";
 import { getSiteSettings } from "@/lib/settings";
 import { getPublishedCategoriesWithCounts, getBrandCounts, searchCatalog, type CategorySummary, type CatalogProductCard } from "@/lib/catalog-queries";
 import { isDatabaseNotReadyError } from "@/db";
-import { BRAND_OPTIONS } from "@/db/taxonomy";
+import { BRAND_OPTIONS, type BrandOption } from "@/db/taxonomy";
+import { getPublicBrandOptions } from "@/lib/brand-queries";
 import { ProductCard } from "@/components/ProductCard";
 
 export const revalidate = 300;
@@ -15,9 +16,10 @@ export default async function HomePage() {
   let categories: CategorySummary[] = [];
   let counts: Array<{brand:string;count:number}> = [];
   let featured: {items:CatalogProductCard[]} = {items:[]};
+  let brandOptions: BrandOption[] = BRAND_OPTIONS;
   try {
-    [categories, counts, featured] = await Promise.all([
-      getPublishedCategoriesWithCounts(), getBrandCounts(), searchCatalog({sort:"featured",page:1,pageSize:8})
+    [categories, counts, featured, brandOptions] = await Promise.all([
+      getPublishedCategoriesWithCounts(), getBrandCounts(), searchCatalog({sort:"featured",page:1,pageSize:8}), getPublicBrandOptions()
     ]);
   } catch (err) {
     if (!isDatabaseNotReadyError(err)) throw err;

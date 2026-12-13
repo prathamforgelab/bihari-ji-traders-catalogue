@@ -123,6 +123,15 @@ export const TAXONOMY_SUBCATEGORIES: SeedSubcategory[] = [
   { id: "sub-glass-carafes", categoryId: "cat-glassware", slug: "glass-carafes", name: "Glass Kettles & Serving Jugs", sortOrder: 1 },
 ];
 
+export interface BrandOption {
+  id?: string;
+  slug: string;
+  name: string;
+  summary: string;
+  sortOrder?: number;
+  isVisible?: boolean;
+}
+
 export const BRAND_OPTIONS: Array<{ slug: string; name: BrandName; summary: string }> = [
   {
     slug: "hawkins",
@@ -167,7 +176,8 @@ export function brandToSlug(brand: string): string {
   const found = BRAND_OPTIONS.find(
     (option) => option.name.trim().toLowerCase().replace(/[^a-z0-9]/g, "") === normalized
   );
-  return found ? found.slug : "other-unbranded";
+  if (found) return found.slug;
+  return brand.trim().toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 }
 
 export function slugToBrand(slug: string): BrandName | null {

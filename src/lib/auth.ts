@@ -167,7 +167,7 @@ export async function revokeSessionById(sessionId: string): Promise<void> {
 
 export async function recordAuditLog(entry: {
   actorEmail: string;
-  entityType: "product" | "settings" | "category" | "import" | "auth";
+  entityType: "product" | "settings" | "category" | "brand" | "import" | "auth";
   entityId: string;
   action: string;
   fieldChanged?: string | null;

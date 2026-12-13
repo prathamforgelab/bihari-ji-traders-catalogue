@@ -13,6 +13,7 @@ import {
   categories,
   subcategories,
   products,
+  brands,
   productImages,
   productSpecs,
   productManuals,
@@ -23,8 +24,16 @@ import {
   type ProductSpecRow,
   type ProductManualRow,
 } from "@/db";
-import { slugToBrand } from "@/db/taxonomy";
+import { getBrandBySlug } from "@/lib/brand-queries";
 import { normalizeModelCode } from "@/lib/format";
+
+function visibleBrandCondition(): SQL {
+  return sql`EXISTS (
+    SELECT 1 FROM ${brands}
+    WHERE lower(${brands.name}) = lower(${products.brand})
+      AND ${brands.isVisible} = true
+  )`;
+}
 
 export interface CatalogProductCard {
   id: string;
@@ -99,7 +108,7 @@ export async function getPublishedCategoriesWithCounts(): Promise<CategorySummar
       count: sql<number>`count(*)`,
     })
     .from(products)
-    .where(eq(products.visibility, "published"))
+    .where(and(eq(products.visibility, "published"), visibleBrandCondition()))
     .groupBy(products.categoryId);
 
   const subCountsRows = await db
@@ -111,6 +120,7 @@ export async function getPublishedCategoriesWithCounts(): Promise<CategorySummar
     .where(
       and(
         eq(products.visibility, "published"),
+        visibleBrandCondition(),
         isNotNull(products.subcategoryId)
       )
     )
@@ -157,7 +167,7 @@ export async function getBrandCounts(): Promise<
       count: sql<number>`count(*)`,
     })
     .from(products)
-    .where(eq(products.visibility, "published"))
+    .where(and(eq(products.visibility, "published"), visibleBrandCondition()))
     .groupBy(products.brand);
   return rows.map((r) => ({ brand: r.brand, count: Number(r.count) }));
 }
@@ -192,7 +202,7 @@ export async function searchCatalog(filters: CatalogFilters): Promise<{
   const page = Math.max(filters.page ?? 1, 1);
   const offset = (page - 1) * pageSize;
 
-  const conditions: SQL[] = [eq(products.visibility, "published")];
+  const conditions: SQL[] = [eq(products.visibility, "published"), visibleBrandCondition()];
 
   if (filters.q) {
     const searchCond = buildSearchCondition(filters.q);
@@ -200,8 +210,8 @@ export async function searchCatalog(filters: CatalogFilters): Promise<{
   }
 
   if (filters.brand) {
-    const resolvedBrand = slugToBrand(filters.brand) ?? filters.brand;
-    conditions.push(eq(products.brand, resolvedBrand));
+    const resolvedBrand = await getBrandBySlug(filters.brand);
+    conditions.push(eq(products.brand, resolvedBrand?.name ?? filters.brand));
   }
 
   if (filters.category) {
@@ -402,8 +412,8 @@ export async function getDynamicFacets(params: {
   }
 
   if (params.brandSlug) {
-    const resolvedBrand = slugToBrand(params.brandSlug);
-    if (resolvedBrand) conditions.push(eq(products.brand, resolvedBrand));
+    const resolvedBrand = await getBrandBySlug(params.brandSlug);
+    if (resolvedBrand) conditions.push(eq(products.brand, resolvedBrand.name));
   }
 
   const whereClause = and(...conditions);
@@ -488,7 +498,7 @@ export async function getPublishedProductBySlug(
 ): Promise<ProductDetailData | null> {
   const whereCond = includeDraftForAdmin
     ? eq(products.slug, slug)
-    : and(eq(products.slug, slug), eq(products.visibility, "published"));
+    : and(eq(products.slug, slug), eq(products.visibility, "published"), visibleBrandCondition());
 
   const rows = await db
     .select()
@@ -564,6 +574,7 @@ export async function getPublishedProductBySlug(
     .where(
       and(
         eq(products.visibility, "published"),
+        visibleBrandCondition(),
         eq(products.categoryId, product.categoryId),
         sql`${products.id} != ${product.id}`
       )

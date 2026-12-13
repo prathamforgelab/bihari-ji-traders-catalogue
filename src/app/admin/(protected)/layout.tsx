@@ -5,6 +5,7 @@ import {
   ExternalLink,
   FolderTree,
   History,
+  Tags,
   LayoutDashboard,
   Package,
   PlusCircle,
@@ -77,6 +78,10 @@ export default async function ProtectedAdminLayout({
             <Link href="/admin/taxonomy" className={navLinkClass}>
               <FolderTree className="h-4 w-4" aria-hidden="true" />
               <span>Categories</span>
+            </Link>
+            <Link href="/admin/brands" className={navLinkClass}>
+              <Tags className="h-4 w-4" aria-hidden="true" />
+              <span>Brands</span>
             </Link>
             <Link href="/admin/settings" className={navLinkClass}>
               <Settings className="h-4 w-4" aria-hidden="true" />

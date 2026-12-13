@@ -20,6 +20,7 @@ import type {
   ProductSpecRow,
   ProductImageRow,
   ProductManualRow,
+  BrandRow,
   CategoryRow,
   SubcategoryRow,
 } from "@/db";
@@ -40,6 +41,7 @@ export function ProductEditorForm({
   initialManuals = [],
   categories,
   subcategories,
+  brandOptions,
 }: {
   mode: "create" | "edit";
   initialProduct?: ProductRow;
@@ -48,17 +50,13 @@ export function ProductEditorForm({
   initialManuals?: ProductManualRow[];
   categories: CategoryRow[];
   subcategories: SubcategoryRow[];
+  brandOptions: BrandRow[];
 }) {
   const router = useRouter();
   const [form, setForm] = useState({
     displayName: initialProduct?.displayName || "",
     sourceName: initialProduct?.sourceName || "",
-    brand: (initialProduct?.brand || "Hawkins") as
-      | "Hawkins"
-      | "Futura"
-      | "Miss Mary"
-      | "Quik"
-      | "Other/Unbranded",
+    brand: initialProduct?.brand || "Hawkins",
     modelCode: initialProduct?.modelCode || "",
     categoryId: initialProduct?.categoryId || categories[0]?.id || "cat-pressure-cookers",
     subcategoryId: initialProduct?.subcategoryId || "",
@@ -468,11 +466,11 @@ export function ProductEditorForm({
               }
               className="mt-1 h-10 w-full rounded-lg border border-stone-300 px-3 text-sm text-stone-900"
             >
-              <option value="Hawkins">Hawkins</option>
-              <option value="Futura">Futura</option>
-              <option value="Miss Mary">Miss Mary</option>
-              <option value="Quik">Quik</option>
-              <option value="Other/Unbranded">Other/Unbranded</option>
+              {brandOptions.map((brand) => (
+                <option key={brand.id} value={brand.name}>
+                  {brand.name}{brand.isVisible ? "" : " (hidden)"}
+                </option>
+              ))}
             </select>
           </div>
 
