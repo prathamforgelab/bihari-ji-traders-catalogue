@@ -18,7 +18,7 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       page.getByText(/Bihari Ji Traders/i).first()
     ).toBeVisible();
     await expect(
-      page.getByText(/Kanpur Nagar/i).first()
+      page.locator("#main-content").getByText(/Kanpur Nagar/i).first()
     ).toBeVisible();
     await expect(
       page.getByRole("link", { name: /Explore catalogue/i })
@@ -27,9 +27,13 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       page.getByRole("link", { name: /Glassware/i }).first()
     ).toBeVisible();
 
+    // Keep the product showcase free of purchase controls. The page may describe
+    // that ordering is unavailable, so inspect interactive controls only.
+    const purchaseControls = page.locator("button, a").filter({
+      hasText: /add to cart|checkout|buy now|shopping cart/i,
+    });
+    await expect(purchaseControls).toHaveCount(0);
     const bodyText = await page.locator("body").innerText();
-    // No cart/checkout controls anywhere on storefront
-    expect(bodyText).not.toMatch(/add to cart|checkout|buy now|shopping cart/i);
     // No availability/stock system anywhere
     expect(bodyText).not.toMatch(/\bin stock\b|\bout of stock\b|enquire for availability/i);
     // No customer account / registration prompts
@@ -67,8 +71,28 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
     for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
       await page.setViewportSize({ width, height: 900 });
+      const overflowDetails = await page.evaluate(() => {
+        const viewport = window.innerWidth;
+        return Array.from(document.querySelectorAll("body *"))
+          .map((element) => {
+            const rect = element.getBoundingClientRect();
+            return {
+              tag: element.tagName.toLowerCase(),
+              id: element.id || undefined,
+              className: typeof element.className === "string" ? element.className.slice(0, 100) : undefined,
+              text: (element.textContent || "").trim().slice(0, 50),
+              left: Math.round(rect.left),
+              right: Math.round(rect.right),
+              width: Math.round(rect.width),
+              scrollWidth: element.scrollWidth,
+            };
+          })
+          .filter((element) => element.right > viewport + 1 || element.left < -1)
+          .sort((a, b) => b.right - a.right)
+          .slice(0, 8);
+      });
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
-      expect(overflow, "horizontal overflow at " + width + "px").toBe(false);
+      expect(overflow, "horizontal overflow at " + width + "px: " + JSON.stringify(overflowDetails)).toBe(false);
     }
     await page.setViewportSize({ width: 390, height: 844 });
     const theme = page.getByRole("button", { name: /Color theme:/ });
