@@ -21,9 +21,9 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 ## Verification
 
-The latest fully verified run before adding the Wrangler dry-run guard was GitHub Actions run [49153463025](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49153463025), on commit `a59d3f1d10bae2075f61762e100c022cf6a9118d). It passed the 584-row disposable seed assertion, lint (one warning, no errors), type checking, 15 unit tests, the Next.js production build, the OpenNext Worker bundle build, and Playwright (13 passed; one configured project skipped). The Playwright checks cover 320, 360, 390, 430, 768, 1024, and 1280 px viewports and theme modes.
+GitHub Actions run [49154374483](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49154374483), on code revision `7ca8fa57704aabe290fce5f23f45aece07c62220`, completed successfully. It passed the 584-row disposable seed assertion, lint (one unused-import warning, no errors), type checking, 15 unit tests, the Next.js production build, the OpenNext Worker bundle build, the Wrangler dry-run limit guard, and Playwright (13 passed; one configured project skipped). Playwright covers 320, 360, 390, 430, 768, 1024, and 1280 px viewports and theme modes.
 
-The Wrangler dry-run bundle and asset-limit guard is now included in CI. Its result on the latest branch revision is pending; the earlier successful run did not include this guard.
+The Wrangler dry-run in successful run [49153977786](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49153977786) reported 6,865.28 KiB uncompressed (1,428.66 KiB gzip) and 3,342 generated static assets. The bundle check, 20,000-file asset check, and 25 MiB per-file check all passed. This was a non-deploying dry run; it does not measure real Worker CPU, database use, Neon storage/egress, or live runtime behavior.
 
 ## Remaining migration gates
 
