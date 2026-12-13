@@ -32,3 +32,9 @@ pnpm-debug.log*
 .DS_Store
 *.tsbuildinfo
 next-env.d.ts
+
+# Cloudflare build output and local backups
+/.open-next/
+/.dev.vars*
+/local-backups/
+/backups/
