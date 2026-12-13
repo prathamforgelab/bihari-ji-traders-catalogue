@@ -45,7 +45,7 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Verify Cloudflare Worker build compatibility
-        run: npm exec --yes --package=@opennextjs/cloudflare@1.20.20 --package=wrangler@4.134.0 -- opennextjs-cloudflare build
+        run: npm exec --yes --package=@opennextjs/cloudflare@1.20.20 --package=wrangler@4.148.0 -- opennextjs-cloudflare build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - uses: actions/upload-artifact@v4
