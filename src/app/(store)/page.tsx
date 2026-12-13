@@ -86,8 +86,8 @@ export default async function HomePage() {
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
             {BRAND_OPTIONS.map((brand)=>{
               const count=brandCount.get(brand.name)??0;
-              return <Link key={brand.slug} href={"/brand/"+brand.slug} className="brand-card group flex min-h-40 flex-col justify-between rounded-2xl border border-stone-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
-                <div><p className="font-display text-lg font-semibold text-stone-900">{brand.name}</p><p className="mt-2 line-clamp-3 text-xs leading-5 text-stone-600">{brand.summary}</p></div>
+              return <Link key={brand.slug} href={"/brand/"+brand.slug} className="brand-card group flex min-h-40 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+                <div className="min-w-0"><p className="font-display break-words text-lg font-semibold text-stone-900">{brand.name}</p><p className="mt-2 line-clamp-3 break-words text-xs leading-5 text-stone-600">{brand.summary}</p></div>
                 <span className="mt-4 inline-flex items-center justify-between gap-2 text-xs font-semibold text-[#B91C1C]">{brand.name==="Mr. Cook"&&count===0?"Verifying catalogue":count+" models"}<ArrowRight className="h-3.5 w-3.5" aria-hidden="true"/></span>
               </Link>;
             })}
