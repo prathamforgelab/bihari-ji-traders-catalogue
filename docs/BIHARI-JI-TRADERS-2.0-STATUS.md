@@ -2,25 +2,39 @@
 
 Development branch: `feat/bihari-ji-traders-2.0`
 
-## Implemented in this phase
+## Completed in the development branch
 
-- Mobile-first showcase with product-led hero, category and brand cards, featured models, frosted navigation, and mobile bottom navigation.
-- System, light, and dark themes with reduced-motion support.
-- Mr. Cook brand route and spelling normalization. Its catalogue stays empty until model details and image rights are verified.
-- Existing Hawkins product queries, product pages, saved lists, filters, manuals, admin, and verified-MRP behavior are retained.
-- Added brand-route unit coverage, responsive/theme Playwright checks, and GitHub Actions quality checks.
+- Reworked the public catalogue into a mobile-first, minimalist product showcase with responsive product, brand, and category views; frosted navigation; and a mobile bottom bar.
+- Added system, light, and dark themes, reduced-motion support, product search and filters, saved lists, and refreshed product detail and owner dashboard views.
+- Added a Mr. Cook brand route and spelling normalization. No Mr. Cook products are published without verified model information and authorized images.
+- Kept the catalogue informational: no cart, checkout, payment, or customer-registration flow.
+- Tightened owner authentication and upload validation.
+- Added backup, media restore, database comparison, and migration-runbook tooling.
+- Added pinned OpenNext/Wrangler build checks and a Wrangler dry-run guard for the current Workers Free bundle and static-asset limits.
 
-## Data and rollback
+## Data preservation and rollback
 
-- `main` is unchanged and remains the rollback baseline.
-- The Hawkins manifest, tracked product media, seed migration, and Netlify configuration are unchanged on this branch.
-- Repository inventory contains the original 584-record catalogue source and media. No Mr. Cook records were added because the attached PDF could not be text-extracted here; model details and image authorization remain unverified.
-- No cart, checkout, payment, or customer registration flow was added.
+- `main` remains unchanged at the migration baseline and is the rollback branch.
+- The Hawkins product manifest, seed migration, tracked media, Netlify configuration, and production database have not been removed or overwritten.
+- CI seeds a disposable PostgreSQL database from the checked-in migration and asserts that it contains exactly 584 Hawkins records. This validates the source migration in CI; it does not validate production inventory or a Neon restore.
+- The attached Mr. Cook PDF has no text returned by the document parser. Product codes, specifications, prices, and image reuse rights therefore remain unverified; the Mr. Cook catalogue stays empty.
 
-## Remaining work
+## Verification
 
-- Verify the GitHub Actions run before reporting lint, typecheck, unit, build, or Playwright success.
-- Copy the actual source database into Neon, compare record/media counts, and test backup restoration.
-- Complete Cloudflare Workers compatibility checks and configure only zero-cost account bindings.
-- Remove Netlify packages and configuration after successful migration checks.
-- No billing or deployment is activated by this branch.
+The latest fully verified run before adding the Wrangler dry-run guard was GitHub Actions run [49153463025](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49153463025), on commit `a59d3f1d10bae2075f61762e100c022cf6a9118d). It passed the 584-row disposable seed assertion, lint (one warning, no errors), type checking, 15 unit tests, the Next.js production build, the OpenNext Worker bundle build, and Playwright (13 passed; one configured project skipped). The Playwright checks cover 320, 360, 390, 430, 768, 1024, and 1280 px viewports and theme modes.
+
+The Wrangler dry-run bundle and asset-limit guard is now included in CI. Its result on the latest branch revision is pending; the earlier successful run did not include this guard.
+
+## Remaining migration gates
+
+- No production database or media backup has been created or restored in this session.
+- No production source database or blob store was available for a row-by-row and checksum comparison.
+- Neon is not configured, no database has been imported, and no Cloudflare Workers runtime preview has been run against restored data.
+- Netlify packages, configuration, database migrations, and media paths remain in place until backup, restore, parity, runtime, and rollback checks pass.
+- A manual assistive-technology review and a production-like upload/cache rehearsal remain outstanding.
+
+## External configuration required
+
+Before migration can be completed, provide access to the current Netlify database and blob store so an export and checksum-verified backup can be taken. An empty Neon Free project and Cloudflare account binding will also be needed for isolated validation; no paid plan, billing method, or deployment should be enabled. Mr. Cook model documentation and permission to reuse product photography are required before adding its products.
+
+No production data was changed. No billing was activated, and no deployment was performed.
