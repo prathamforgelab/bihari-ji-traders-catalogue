@@ -35,8 +35,12 @@ function applyTheme(mode: ThemeMode) {
   );
 }
 
+function getServerTheme(): ThemeMode {
+  return "system";
+}
+
 export function ThemeToggle() {
-  const mode = useSyncExternalStore(subscribe, readTheme, () => "system");
+  const mode = useSyncExternalStore<ThemeMode>(subscribe, readTheme, getServerTheme);
 
   useEffect(() => {
     applyTheme(mode);
