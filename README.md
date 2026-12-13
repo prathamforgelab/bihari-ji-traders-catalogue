@@ -8,16 +8,16 @@ Built strictly as a public product discovery catalogue — **no customer login o
 
 ---
 
-## Stack & Production Architecture (Netlify Free)
+## Current Production Architecture (Netlify; unchanged during 2.0 work)
 
 - **Framework:** Next.js 16 (App Router, TypeScript, Server Components + ISR edge caching) + Tailwind CSS v4
-- **Hosting Platform:** **Netlify Free** (`@netlify/plugin-nextjs` via `netlify.toml`) — commercial use supported, global Edge CDN delivery, SSL, custom domain routing, and static asset caching for `public/media/**` (300 monthly free credits; monitor credit usage in Netlify Dashboard to avoid paid overages)
+- **Hosting Platform:** Existing Netlify deployment using `@netlify/plugin-nextjs` and `netlify.toml`; migration is not yet complete and the current site remains the production rollback target.
 - **Database & ORM:** **Netlify Database (Managed Postgres)** via `@netlify/database` + Drizzle ORM (`drizzle-orm/netlify-db`)
   - Schema and idempotent 584-product catalogue seed migrations live in `netlify/database/migrations/` and are applied automatically on Netlify deploys
   - Local development uses `netlify dev` (embedded local Postgres persisted under `.netlify/`, ignored by git)
 - **Media Storage & Optimization:**
   - Bundled verified catalogue photography: `public/media/products/**` and `public/media/categories/**` served via Netlify Edge CDN (`Cache-Control: public, max-age=31536000, immutable` in `netlify.toml`)
-  - Runtime owner image & logo uploads: **Netlify Blobs** (`@netlify/blobs` store `bjt-media`) in Netlify deployments, with automatic local `./data/uploads` fallback in local development, processed with `sharp` and served via `/api/uploads/[...path]`
+  - Runtime owner image & logo uploads: **Netlify Blobs** (`@netlify/blobs` store `bihariji-media`) in Netlify deployments, with automatic local `./data/uploads` fallback in local development, processed with `sharp` and served via `/api/uploads/[...path]`
 - **Authentication & Security:** Single-owner server-side session cookies (`jose` HMAC-SHA256 backed by `admin_sessions`), `crypto.scrypt` password hashing, strict `OWNER_EMAIL` enforcement (`biharijitraders.hawkins@gmail.com`), optional Google OAuth 2.0 (PKCE), same-origin checks, and granular `audit_logs`
 - **Testing:** Vitest (unit tests) + Playwright (desktop, tablet & mobile end-to-end verification)
 
@@ -124,3 +124,18 @@ Set production environment variables in Netlify:
 ### 5. Backups & Fix-Forward
 - **On-Demand Catalogue JSON Export:** Download a complete JSON snapshot of products, categories, specs, images, manuals, and store settings from `/admin` (**Download JSON Backup** → `/api/admin/backup`).
 - **Fix-Forward Releases:** For any bad production change, revert the commit or fix forward and let Netlify build and deploy the updated release cleanly.
+
+
+---
+
+## Bihari Ji Traders 2.0 (in progress)
+
+The redesign and migration work is on the separate development branch [feat/bihari-ji-traders-2.0](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/tree/feat/bihari-ji-traders-2.0). The showcase remains non-commerce: no cart, checkout, payments, or customer registration.
+
+The branch adds a responsive product-led homepage, frosted navigation, a mobile bottom bar, theme switching, and a Mr. Cook brand route. The Mr. Cook catalogue intentionally stays empty until its models, specifications, prices, and image permissions are verified.
+
+Netlify, all 584 Hawkins products, existing migrations, and current media remain in place for rollback. Do not treat this branch as deployed or remove Netlify configuration until the source backup, Neon restore comparison, Cloudflare Worker preview, image migration, and browser checks pass.
+
+See the [Cloudflare and Neon migration runbook](docs/CLOUDFLARE-NEON-DEPLOYMENT.md) for current free-tier constraints and the backup, restore, verification, and cutover gates. The safe backup entry point is:
+
+    bash scripts/backup-catalogue.sh
