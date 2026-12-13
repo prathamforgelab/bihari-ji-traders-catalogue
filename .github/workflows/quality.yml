@@ -1,0 +1,48 @@
+name: Quality checks
+on:
+  push:
+    branches: [feat/bihari-ji-traders-2.0]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env: { POSTGRES_USER: bjt, POSTGRES_PASSWORD: bjt, POSTGRES_DB: bjt }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U bjt -d bjt"
+          --health-interval 10s --health-timeout 5s --health-retries 10
+    env:
+      CI: true
+      DATABASE_URL: postgresql://bjt:bjt@127.0.0.1:5432/bjt
+      NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3100
+      OWNER_EMAIL: owner@example.test
+      OWNER_INITIAL_PASSWORD: "temporary-test-password-123"
+      SESSION_SECRET: "temporary-test-session-secret-not-for-production"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Seed isolated test database
+        run: |
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145418_adorable_vin_gonzales/migration.sql
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145633_seed-hawkins-catalogue/migration.sql
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: playwright-results, path: test-results/, if-no-files-found: ignore }

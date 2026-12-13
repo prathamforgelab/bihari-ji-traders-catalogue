@@ -3,7 +3,7 @@ import path from "node:path";
 import { test, expect } from "@playwright/test";
 
 const SCREENSHOT_DIR =
-  "/home/pratham/.gemini/antigravity/brain/29112aad-80db-4f6c-b3e4-b72e71b6a82a/scratch/screenshots";
+  "test-results/screenshots";
 
 test.beforeAll(() => {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
@@ -59,6 +59,25 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
       });
       await page.setViewportSize({ width: 1280, height: 800 });
     }
+  });
+
+  test("mobile and desktop layouts fit required widths and theme modes", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("navigation", { name: "Mobile navigation" })).toBeVisible();
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(overflow, "horizontal overflow at " + width + "px").toBe(false);
+    }
+    await page.setViewportSize({ width: 390, height: 844 });
+    const theme = page.getByRole("button", { name: /Color theme:/ });
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+    await page.goto("/brand/mr-cook");
+    await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
+    await expect(page.getByText(/Product models, specifications, prices, and images will appear here/i)).toBeVisible();
   });
 
   test("normalized model search finds CL 50 -> CL50, product detail shows specs, manuals, comparison, and WhatsApp/Call", async ({

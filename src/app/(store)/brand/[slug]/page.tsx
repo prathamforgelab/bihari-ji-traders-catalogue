@@ -115,6 +115,14 @@ export default async function BrandPage({
         </div>
       </div>
 
+      {slug === "mr-cook" && results.total === 0 && (
+        <section className="mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:px-8" aria-labelledby="mr-cook-status">
+          <div className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
+            <h2 id="mr-cook-status" className="text-base font-semibold text-stone-900">Mr. Cook catalogue listings are being prepared</h2>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">Product models, specifications, prices, and images will appear here after each item is verified against an official source and its image use is authorized.</p>
+          </div>
+        </section>
+      )}
       <CatalogBrowser
         basePath={`/brand/${slug}`}
         lockedBrandSlug={slug}
