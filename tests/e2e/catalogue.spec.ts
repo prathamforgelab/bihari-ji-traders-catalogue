@@ -284,7 +284,7 @@ test.describe("Owner-Only Admin Security & Operations", () => {
 
     await expect(page).toHaveURL(/\/admin$/);
     await expect(
-      page.getByRole("heading", { name: /Catalogue Verification/i })
+      page.getByRole("heading", { name: /Catalogue overview/i })
     ).toBeVisible();
 
     // Ensure zero availability UI in admin dashboard
