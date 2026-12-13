@@ -33,11 +33,11 @@ Provider references:
 
 ## Create a recoverable backup
 
-The backup includes a PostgreSQL custom-format dump, repository-tracked public media, and local data/uploads when present. The Netlify project dashboard currently reports that Netlify Blobs are not in use; do not assume a `bihariji-media` store exists. If a source media store is discovered, export every object and include a SHA-256 manifest. The backup output path is ignored by Git.
+The backup includes a PostgreSQL custom-format dump, repository-tracked public media, and local data/uploads when present. The Netlify project dashboard currently reports that Netlify Blobs are not in use. However, the current backup script still invokes `backup-netlify-blobs.ts` for the hard-coded `bihariji-media` store and requires a Netlify site ID and token. Before running it, confirm that listing that store is read-only and will not create or alter a store. If the store is absent, update the backup script to record an empty media export or skip it safely; do not create or populate a store just to complete the backup. If existing objects are found, export every object and include a SHA-256 manifest.
 
     export SOURCE_DATABASE_URL='(Netlify PostgreSQL connection string)'
     export NETLIFY_SITE_ID='(Netlify project ID)'
-    export NETLIFY_AUTH_TOKEN='(only if needed for an identified media export)'
+    export NETLIFY_AUTH_TOKEN='(Netlify token required by the current media-export script)'
     bash scripts/backup-catalogue.sh
 
 The script requires pg_dump, psql, Node.js, and npm. Backups are written under local-backups/ by default. Store a copy outside the repository and verify SHA256SUMS before proceeding.
