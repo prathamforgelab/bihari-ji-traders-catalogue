@@ -18,6 +18,8 @@ const ALLOWED_MIME = new Set([
   "image/avif",
 ]);
 const MAX_BYTES = 5 * 1024 * 1024;
+const IMAGE_ROLES = ["primary", "alternate", "detail", "packaging", "scale"] as const;
+type ImageRole = (typeof IMAGE_ROLES)[number];
 
 export async function POST(request: Request) {
   const session = await getOwnerSession();
@@ -111,9 +113,7 @@ export async function POST(request: Request) {
     }
   }
 
-  const safeRole = ["primary", "alternate", "detail", "packaging", "scale"].includes(role)
-    ? role
-    : null;
+  const safeRole: ImageRole | null = IMAGE_ROLES.find((candidate) => candidate === role) ?? null;
   if (purpose === "product" && !safeRole) {
     return NextResponse.json({ error: "Unsupported product image role." }, { status: 400 });
   }
@@ -152,12 +152,6 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json({ error: "The uploaded file is not a supported image." }, { status: 400 });
   }
-  const webpBuffer = await optimized
-    .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
-    .webp({ quality: 88 })
-    .toBuffer();
-  const outMeta = await sharp(webpBuffer).metadata();
-
   const subFolder = purpose === "logo" ? "brand" : "products";
   const fileName = `${Date.now()}-${crypto.randomBytes(6).toString("hex")}.webp`;
   const storageKey = `${subFolder}/${fileName}`;
