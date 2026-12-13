@@ -138,6 +138,9 @@ export async function POST(request: Request) {
   try {
     const optimized = sharp(inputBuffer, { limitInputPixels: 40_000_000, failOn: "error" }).rotate();
     meta = await optimized.metadata();
+    if (!["jpeg", "png", "webp", "heif"].includes(meta.format || "")) {
+      return NextResponse.json({ error: "Only JPEG, PNG, WebP, and AVIF images are supported." }, { status: 400 });
+    }
     if (!meta.width || !meta.height || meta.width > 12_000 || meta.height > 12_000) {
       return NextResponse.json({ error: "Image dimensions exceed the supported limit." }, { status: 400 });
     }
