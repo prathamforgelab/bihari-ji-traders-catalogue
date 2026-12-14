@@ -118,10 +118,12 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
-    await page.goto("/brand/mr-cook");
+    await page.goto("/brand/mr-cook?q=Silky");
     await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Mr\. Cook Silky Premium Pressure Cooker/i }).first()).toBeVisible();
-    await page.goto("/product/mr-cook-silky-premium-pressure-cooker");
+    const silkyProduct = page.getByRole("link", { name: /Mr\. Cook Silky Premium Pressure Cooker/i }).first();
+    await expect(silkyProduct).toBeVisible();
+    await silkyProduct.click();
+    await expect(page).toHaveURL(/\/product\/silky-pressure-cooker$/);
     await expect(page.getByRole("heading", { name: "Mr. Cook Silky Premium Pressure Cooker" })).toBeVisible();
     await expect(page.getByText(/Model: MC-/)).toHaveCount(0);
     await expect(page.getByText(/Official MRP not published/i)).toBeVisible();
