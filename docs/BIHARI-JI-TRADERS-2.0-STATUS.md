@@ -29,7 +29,7 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 ## Verification
 
-GitHub Actions run [49158912980](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49158912980), on revision `fb6597fe65f3c74984d5ee8dbcb257f11ee624bf`, completed successfully. It passed the disposable-database assertion for 584 product rows and six brands, lint, type checking, all 15 unit tests, the Next.js production build, the OpenNext Worker build, Wrangler's Workers Free dry-run size and asset checks, and Playwright (15 passed; one configured project skipped).
+GitHub Actions run [49274809703](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49274809703), on revision `16abe2600ede75951ff83f246da43d90777fd123`, completed successfully after the explicit Netlify Blob backup-mode changes. It passed the disposable-database assertion for 584 product rows and six brands, lint, type checking, all 15 unit tests, the Next.js production build, the OpenNext Worker build, Wrangler's Workers Free dry-run size and asset checks, and Playwright (15 passed; one configured project skipped).
 
 The Wrangler dry-run reported 6,698.01 KiB uncompressed (1,361.23 KiB gzip). The CI guard counted 2,701 static assets. The 64 MiB Worker, 20,000-file, and 25 MiB per-file checks passed. This was a non-deploying dry run; it does not measure live Worker CPU, Neon storage/egress, or production runtime behavior.
 
