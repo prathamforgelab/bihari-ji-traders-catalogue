@@ -20,9 +20,9 @@ Development branch: `feat/bihari-ji-traders-2.0`
 - The original migration baseline remains in Git history. PR #1 merged the earlier redesign and migration-preparation work into `main`; this task has not deployed or removed the Netlify runtime.
 - The Hawkins product manifest, seed migration, tracked media, Netlify configuration, and production database remain in place. The brand-registry migration is additive.
 - CI loads the checked-in seed into a disposable PostgreSQL database and asserts that all 584 Hawkins product records remain. This does not prove the live Netlify product count or a Neon restore.
-- The Netlify project dashboard shows a production database with 12 tables and 7,007 total rows. That total is not a product count; the live product table has not been queried or compared with the 584-row source manifest.
-- Netlify's dashboard reports backups on each publish and daily, with scheduled backups retained for 3 days. No independent, checksum-verified export or restore has been completed.
-- The Netlify Blobs panel reports that Blobs are not in use. Product media is tracked in the repository, and no separate Netlify Blob media export was found.
+- The Netlify project database view showed 12 tables and 7,007 total rows; that total is not a product count. Netlify access is now connected for this session, but the connected tool exposes no production SQL query or portable database dump. Live product count and parity with the 584-row source manifest remain unverified.
+- Netlify reports daily and on-publish backups. Scheduled backups are retained for 3 days; on the Free plan, on-publish retention keeps the latest published deploy backup. The dashboard exposes restore actions, not a downloadable dump. The production full-access personal-token control remained off. No independent, checksum-verified export or restore has been completed.
+- The Netlify Blobs panel reports that Blobs are not in use. Product media is tracked in the repository, and no separate Netlify Blob export was found. The backup scripts now require an explicit `skip` or `export` mode; `skip` writes a manifest without querying the store, while `export` requires the Netlify site ID and token.
 - A Neon project named `bihari-ji-traders-2-0` was created on the Free plan in AWS Asia Pacific 1 (Singapore), with Postgres only. It is empty; no production data has been imported. No paid plan or billing setup was activated.
 - Cloudflare account access was verified. This session has not created a Worker or Hyperdrive configuration, entered a Neon connection string into Cloudflare, or deployed anything.
 - The attached Mr. Cook PDF has 8 pages but no extractable text. Local file materialization failed because this workspace could not resolve the download host. Product codes, specifications, prices, and image reuse rights remain unverified; the Mr. Cook catalogue stays empty.
@@ -47,7 +47,7 @@ No production data was changed. No billing was activated, and no deployment was 
 
 ## External configuration required
 
-- A secure read-only export path for the current Netlify production database is still required. Netlify's ChatGPT app is not connected to this session.
+- Netlify is connected for project and dashboard access, but the connected tool does not expose production SQL or database-export actions. A secure read-only production connection or portable dump is still required. Keep the full-access personal-token control off.
 - The new Neon Free project is ready for isolated restore and verification. The Cloudflare account is available, but Hyperdrive and Worker deployment are not configured.
 - User confirmation is required before the Neon database connection string is submitted to Cloudflare Hyperdrive.
 - Mr. Cook source details and product-image reuse permission are still needed before publishing that catalogue.
