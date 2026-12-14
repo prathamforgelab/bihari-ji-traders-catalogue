@@ -8,6 +8,7 @@ import { isDatabaseNotReadyError } from "@/db";
 import { BRAND_OPTIONS, type BrandOption } from "@/db/taxonomy";
 import { getPublicBrandOptions } from "@/lib/brand-queries";
 import { ProductCard } from "@/components/ProductCard";
+import { getPublicModelReference } from "@/lib/format";
 
 export const revalidate = 300;
 
@@ -54,7 +55,7 @@ export default async function HomePage() {
                   {product.primaryImageUrl&&<Image src={product.primaryImageUrl} alt={product.primaryImageAlt||product.displayName} fill priority={index===0} sizes="(max-width: 640px) 46vw, 320px" className="object-contain p-2 transition-transform duration-500 group-hover:scale-105"/>}
                 </div>
                 <div className={index===0?"space-y-2":"mt-2"}>
-                  <p className="font-mono text-[11px] text-stone-500">{product.modelCode}</p>
+                  {getPublicModelReference(product.brand, product.modelCode) && <p className="font-mono text-[11px] text-stone-500">{getPublicModelReference(product.brand, product.modelCode)}</p>}
                   <p className="line-clamp-2 text-sm font-semibold text-stone-900">{product.displayName}</p>
                   <p className="text-xs text-stone-500">{product.brand}</p>
                 </div>
@@ -84,9 +85,9 @@ export default async function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
           <p className="eyebrow-label">Explore by brand</p>
           <h2 id="brands-heading" className="mt-2 text-2xl font-semibold tracking-tight text-stone-900 sm:text-3xl">Familiar names. Clear product details.</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">Browse the Hawkins catalogue and see new brand listings as their source information is verified.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">Explore product collections from Hawkins, Futura, Miss Mary, Quik, and Mr. Cook.</p>
           <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-            {BRAND_OPTIONS.map((brand)=>{
+            {brandOptions.map((brand)=>{
               const count=brandCount.get(brand.name)??0;
               return <Link key={brand.slug} href={"/brand/"+brand.slug} className="brand-card group flex min-h-40 min-w-0 flex-col justify-between overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-4 transition duration-300 hover:-translate-y-1 hover:shadow-lg">
                 <div className="min-w-0"><p className="font-display break-words text-lg font-semibold text-stone-900">{brand.name}</p><p className="mt-2 line-clamp-3 break-words text-xs leading-5 text-stone-600">{brand.summary}</p></div>

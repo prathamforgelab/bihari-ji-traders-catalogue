@@ -13,6 +13,7 @@
     "db:status": "netlify database status",
     "owner:bootstrap": "tsx scripts/bootstrap-owner.ts",
     "catalog:import": "tsx scripts/import-catalogue.ts",
+    "catalog:mrcook:sql": "node scripts/generate-mrcook-migration.mjs",
     "catalog:verify": "tsx scripts/verify-catalogue.ts",
     "test": "vitest run",
     "test:watch": "vitest",

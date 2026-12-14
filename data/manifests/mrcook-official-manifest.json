@@ -1,0 +1,4245 @@
+{
+  "version": 1,
+  "sourceName": "United Metalik / Mr. Cook official storefront product feed",
+  "sourceFeedUrl": "https://www.buyunited.in/products.json?limit=250",
+  "sourceCheckedAt": "2026-12-14T14:02:54Z",
+  "policy": "Public product names, product types, descriptions, options, and image provenance only. Storefront selling prices, discounts, stock, and ordering metadata are excluded. No manufacturer model codes or MRPs are inferred.",
+  "products": [
+    {
+      "sourceId": "10678561833263",
+      "slug": "4-in-1-travel-essentials-combo-pack",
+      "sourceName": "4-in-1 Travel Essentials Combo Pack",
+      "displayName": "4-in-1 Travel Essentials Combo Pack",
+      "productType": "Travel pack",
+      "sourceUrl": "https://www.buyunited.in/products/4-in-1-travel-essentials-combo-pack",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678561833263.webp",
+          "storageKey": "products/mr-cook/mrcook-10678561833263.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/COMBO4IN1-1.jpg?v=1752035379",
+          "alt": "4-in-1 Travel Essentials Combo Pack — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678561833263"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/4-in-1-travel-essentials-combo-pack"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10678562685231",
+      "slug": "complete-kitchen-combo-pack",
+      "sourceName": "Complete Kitchen Combo Pack",
+      "displayName": "Complete Kitchen Combo Pack",
+      "productType": "Combo Pack",
+      "sourceUrl": "https://www.buyunited.in/products/complete-kitchen-combo-pack",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678562685231.webp",
+          "storageKey": "products/mr-cook/mrcook-10678562685231.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/COMBOCURVED1.jpg?v=1752035659",
+          "alt": "Complete Kitchen Combo Pack — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678562685231"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/complete-kitchen-combo-pack"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 600,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332220137775",
+      "slug": "mr-cook-1-8-litre-one-touch-700w-electric-rice-cooker",
+      "sourceName": "Mr.Cook 1.8 Litre One Touch 700W Rice Cooker",
+      "displayName": "Mr. Cook 1.8 Litre One Touch 700W Rice Cooker",
+      "productType": "Rice cooker",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-1-8-litre-one-touch-700w-electric-rice-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "1.8 Litre"
+      ],
+      "sourceTags": [
+        "appliances",
+        "electric-rice-cooker"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332220137775.webp",
+          "storageKey": "products/mr-cook/mrcook-8332220137775.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/1_1.jpg?v=1686719785",
+          "alt": "Mr. Cook 1.8 Litre One Touch 700W Rice Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332220137775"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-1-8-litre-one-touch-700w-electric-rice-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": 1.8,
+        "capacityUnit": "Litre",
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 700,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8827185955119",
+      "slug": "mr-cook-3-pcs-knife-set",
+      "sourceName": "Mr.Cook 3 Pcs Knife Set",
+      "displayName": "Mr. Cook 3 Pcs Knife Set",
+      "productType": "knife",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-3-pcs-knife-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8827185955119.webp",
+          "storageKey": "products/mr-cook/mrcook-8827185955119.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/s1.jpg?v=1697120767",
+          "alt": "Mr. Cook 3 Pcs Knife Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "sourceRecordIds": [
+        "8827185955119"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-3-pcs-knife-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9151982764335",
+      "slug": "mr-cook-3-pcs-marble-finish-kitchen-set",
+      "sourceName": "Mr.Cook 3 Pcs Marble Finish Kitchen Set",
+      "displayName": "Mr. Cook 3 Pcs Marble Finish Kitchen Set",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-3-pcs-marble-finish-kitchen-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9151982764335.webp",
+          "storageKey": "products/mr-cook/mrcook-9151982764335.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/8D566412-4C69-4852-910D-7EE8E05F1176.jpg?v=1696061814",
+          "alt": "Mr. Cook 3 Pcs Marble Finish Kitchen Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 904,
+          "height": 903
+        }
+      ],
+      "sourceRecordIds": [
+        "9151982764335"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-3-pcs-marble-finish-kitchen-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10453321842991",
+      "slug": "mr-cook-all-in-one-infrared-cooktop-2200-w",
+      "sourceName": "Mr Cook All in One Infrared Cooktop 2200 W",
+      "displayName": "Mr. Cook All in One Infrared Cooktop 2200 W",
+      "productType": "Cook-Top",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-all-in-one-infrared-cooktop-2200-w",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances",
+        "infrared"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10453321842991.webp",
+          "storageKey": "products/mr-cook/mrcook-10453321842991.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/MR.COOKInfraredCooktop2_728841b8-031b-4b4b-ade2-5023c04950b1.jpg?v=1736609236",
+          "alt": "Mr. Cook All in One Infrared Cooktop 2200 W — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "sourceRecordIds": [
+        "10453321842991"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-all-in-one-infrared-cooktop-2200-w"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 2200,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8985160024367",
+      "slug": "mr-cook-caldo-1000-watt-dry-iron",
+      "sourceName": "Mr.Cook Caldo 1000 Watt Dry Iron",
+      "displayName": "Mr. Cook Caldo 1000 Watt Dry Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-caldo-1000-watt-dry-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [],
+      "sourceRecordIds": [
+        "8985160024367"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-caldo-1000-watt-dry-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8918873637167",
+      "slug": "colorize-3-pcs-non-stick-kitchen-set",
+      "sourceName": "Mr.Cook Colorize 3 Pc Non-Stick Kitchen Set",
+      "displayName": "Mr. Cook Colorize 3 Pc Non-Stick Kitchen Set",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/colorize-3-pcs-non-stick-kitchen-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "cookware set",
+        "Specialty Cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8918873637167.webp",
+          "storageKey": "products/mr-cook/mrcook-8918873637167.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/COLORIZE2.jpg?v=1698925506",
+          "alt": "Mr. Cook Colorize 3 Pc Non-Stick Kitchen Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1399,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8918873637167"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/colorize-3-pcs-non-stick-kitchen-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324205543727",
+      "slug": "mr-cook-by-united-metalik-crypto-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-purple",
+      "sourceName": "Mr.Cook Cryptomix 600 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Cryptomix 600 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-crypto-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-purple",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "600",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324205543727.webp",
+          "storageKey": "products/mr-cook/mrcook-8324205543727.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_43e046fd-4399-4682-936d-7d15501d9bb2.jpg?v=1686682634",
+          "alt": "Mr. Cook Cryptomix 600 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8324205543727"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-crypto-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-purple"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 600,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651807711535",
+      "slug": "mr-cook-digital-air-fryer-6-litres",
+      "sourceName": "Mr.Cook Digital Air Fryer 6 Litres",
+      "displayName": "Mr. Cook Digital Air Fryer 6 Litres",
+      "productType": "Air Fryer",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-digital-air-fryer-6-litres",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651807711535.webp",
+          "storageKey": "products/mr-cook/mrcook-10651807711535.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/AirFryer2.jpg?v=1750224953",
+          "alt": "Mr. Cook Digital Air Fryer 6 Litres — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "sourceRecordIds": [
+        "10651807711535"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-digital-air-fryer-6-litres"
+      ],
+      "verifiedFacts": {
+        "capacityValue": 6,
+        "capacityUnit": "Litre",
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332671713583",
+      "slug": "dosa-tawa-induction-base-non-stick",
+      "sourceName": "Mr.Cook Dosa Tawa Induction Base Non-Stick",
+      "displayName": "Mr. Cook Dosa Tawa Induction Base Non-Stick",
+      "productType": "Dosa Tawa",
+      "sourceUrl": "https://www.buyunited.in/products/dosa-tawa-induction-base-non-stick",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "25 CM / Aluminium / Red",
+        "28 CM / Aluminium / Red",
+        "33 CM / Aluminium / Red"
+      ],
+      "sourceTags": [
+        "cookware",
+        "dosa tawa",
+        "tawa"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332671713583.webp",
+          "storageKey": "products/mr-cook/mrcook-8332671713583.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/25CMdosatawa1.jpg?v=1695790907",
+          "alt": "Mr. Cook Dosa Tawa Induction Base Non-Stick — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 870,
+          "height": 870
+        }
+      ],
+      "sourceRecordIds": [
+        "8332671713583"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/dosa-tawa-induction-base-non-stick"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10476601835823",
+      "slug": "mr-cook-dual-pro-double-infrared-cooktop-2500w",
+      "sourceName": "Mr Cook Dual Pro Double Infrared Cooktop (2500W)",
+      "displayName": "Mr. Cook Dual Pro Double Infrared Cooktop (2500W)",
+      "productType": "Cook-Top",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-dual-pro-double-infrared-cooktop-2500w",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances",
+        "infrared"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10476601835823.webp",
+          "storageKey": "products/mr-cook/mrcook-10476601835823.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/dualprobox2.jpg?v=1738039173",
+          "alt": "Mr. Cook Dual Pro Double Infrared Cooktop (2500W) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1200,
+          "height": 1200
+        }
+      ],
+      "sourceRecordIds": [
+        "10476601835823"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-dual-pro-double-infrared-cooktop-2500w"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 2500,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324180803887",
+      "slug": "mr-cook-by-united-metalik-dynamix-550-watt-mixer-grinder-3-stainless-steel-jar-dark-purple",
+      "sourceName": "Mr.Cook Dynamix 550 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Dynamix 550 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-dynamix-550-watt-mixer-grinder-3-stainless-steel-jar-dark-purple",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Dark Purple"
+      ],
+      "sourceTags": [
+        "550",
+        "appliances",
+        "mixer",
+        "watt"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324180803887.webp",
+          "storageKey": "products/mr-cook/mrcook-8324180803887.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_25b42ebc-e43c-4944-93b4-fc0da0048f36.jpg?v=1686682670",
+          "alt": "Mr. Cook Dynamix 550 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8324180803887"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-dynamix-550-watt-mixer-grinder-3-stainless-steel-jar-dark-purple"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 550,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8902315114799",
+      "slug": "eco-tech-induction-base-pressure-cooker",
+      "sourceName": "Mr.Cook Eco-Tech Induction Base Pressure Cooker",
+      "displayName": "Mr. Cook Eco-Tech Induction Base Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/eco-tech-induction-base-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "1 Litre",
+        "3 Litres (Tall",
+        "3 Litres",
+        "5 Litres",
+        "Eco-Tech 2L"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 Litres",
+        "aluminum pressure cooker",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "pressure cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8902315114799.webp",
+          "storageKey": "products/mr-cook/mrcook-8902315114799.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/1ltreco-tech1.jpg?v=1695117183",
+          "alt": "Mr. Cook Eco-Tech Induction Base Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 766,
+          "height": 766
+        }
+      ],
+      "sourceRecordIds": [
+        "8902315114799"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/eco-tech-induction-base-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8928004505903",
+      "slug": "mr-cook-by-united-metalik-economix-500-watt-mixer-grinder-with-1-jar-stainless-steel-maroon-white",
+      "sourceName": "Mr.Cook Economix 500 Watt",
+      "displayName": "Mr. Cook Economix 500 Watt",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-economix-500-watt-mixer-grinder-with-1-jar-stainless-steel-maroon-white",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [],
+      "sourceRecordIds": [
+        "8928004505903"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-economix-500-watt-mixer-grinder-with-1-jar-stainless-steel-maroon-white"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 500,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8984402559279",
+      "slug": "electric-kettle",
+      "sourceName": "Mr.Cook Electric Kettle",
+      "displayName": "Mr. Cook Electric Kettle",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/electric-kettle",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "1.5 Litre",
+        "1.8 Litre"
+      ],
+      "sourceTags": [
+        "cookware",
+        "kettle"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8984402559279.webp",
+          "storageKey": "products/mr-cook/mrcook-8984402559279.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/KETTLE2_b9507e28-640f-49d3-a940-84687fa239c7.jpg?v=1727807229",
+          "alt": "Mr. Cook Electric Kettle — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 844,
+          "height": 843
+        }
+      ],
+      "sourceRecordIds": [
+        "8984402559279"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/electric-kettle"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8237970227503",
+      "slug": "elite-plus-hard-anodise",
+      "sourceName": "Mr.Cook Elite Plus Hard Anodised Pressure Cooker",
+      "displayName": "Mr. Cook Elite Plus Hard Anodised Pressure Cooker",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/elite-plus-hard-anodise",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Litres / Black",
+        "3 Litres / Black",
+        "5 Litres / Black",
+        "6.5 Litres / Black"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 litres",
+        "anodize",
+        "cooker",
+        "delite",
+        "handi",
+        "Hard Anodised",
+        "inner lid",
+        "medium",
+        "non induction cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8237970227503.webp",
+          "storageKey": "products/mr-cook/mrcook-8237970227503.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/front1.jpg?v=1694779965",
+          "alt": "Mr. Cook Elite Plus Hard Anodised Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1399,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8237970227503"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/elite-plus-hard-anodise"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324215931183",
+      "slug": "mr-cook-by-united-metalik-ezy750-750-watt-mixer-grinder-with-3-jars-stainless-steel-white-grey",
+      "sourceName": "Mr.Cook Ezy 750 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Ezy 750 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-ezy750-750-watt-mixer-grinder-with-3-jars-stainless-steel-white-grey",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "750",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324215931183.webp",
+          "storageKey": "products/mr-cook/mrcook-8324215931183.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/3ltr_1.jpg?v=1703265043",
+          "alt": "Mr. Cook Ezy 750 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 925,
+          "height": 925
+        }
+      ],
+      "sourceRecordIds": [
+        "8324215931183"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-ezy750-750-watt-mixer-grinder-with-3-jars-stainless-steel-white-grey"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 750,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282041975087",
+      "slug": "ezylock-stainless-steel-pressure-cooker",
+      "sourceName": "Mr.Cook Ezylock 3 Layer Stainless Steel Pressure Cooker",
+      "displayName": "Mr. Cook Ezylock 3 Layer Stainless Steel Pressure Cooker",
+      "productType": "Ezy Lock",
+      "sourceUrl": "https://www.buyunited.in/products/ezylock-stainless-steel-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Litres / Triply Stainless Steel / Silver",
+        "5 Litres / Triply Stainless Steel / Silver"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 Litres",
+        "Induction Cooker",
+        "medium",
+        "Premium Cooker",
+        "small",
+        "stainless steel outer lid",
+        "triply"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282041975087.webp",
+          "storageKey": "products/mr-cook/mrcook-8282041975087.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/5ltrEZYLOCK1.jpg?v=1695620287",
+          "alt": "Mr. Cook Ezylock 3 Layer Stainless Steel Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 837,
+          "height": 837
+        }
+      ],
+      "sourceRecordIds": [
+        "8282041975087"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/ezylock-stainless-steel-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332590842159",
+      "slug": "flat-dosa-tawa-non-stick",
+      "sourceName": "Mr.Cook Flat Dosa Tawa Non-Stick 28 Cm",
+      "displayName": "Mr. Cook Flat Dosa Tawa Non-Stick 28 Cm",
+      "productType": "Flat dosa tawa",
+      "sourceUrl": "https://www.buyunited.in/products/flat-dosa-tawa-non-stick",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "dosa tawa",
+        "tawa"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332590842159.webp",
+          "storageKey": "products/mr-cook/mrcook-8332590842159.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Flatdoshatawa.jpg?v=1685441000",
+          "alt": "Mr. Cook Flat Dosa Tawa Non-Stick 28 Cm — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "sourceRecordIds": [
+        "8332590842159"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/flat-dosa-tawa-non-stick"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": 28,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9574787842351",
+      "slug": "mr-cook-freshmix-550-watt-mixer-grinder",
+      "sourceName": "Mr.Cook Freshmix 550 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Freshmix 550 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-freshmix-550-watt-mixer-grinder",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "600",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9574787842351.webp",
+          "storageKey": "products/mr-cook/mrcook-9574787842351.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mrcookfreshmix1.jpg?v=1703270780",
+          "alt": "Mr. Cook Freshmix 550 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 925,
+          "height": 925
+        }
+      ],
+      "sourceRecordIds": [
+        "9574787842351"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-freshmix-550-watt-mixer-grinder"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 550,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8411816034607",
+      "slug": "mr-cook-gas-oven-tandoor",
+      "sourceName": "Mr.Cook Gas Oven Tandoor",
+      "displayName": "Mr. Cook Gas Oven Tandoor",
+      "productType": "Tandoor",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-gas-oven-tandoor",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Red & Black"
+      ],
+      "sourceTags": [
+        "oven",
+        "tandoor"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8411816034607.webp",
+          "storageKey": "products/mr-cook/mrcook-8411816034607.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/1.jpg?v=1686558988",
+          "alt": "Mr. Cook Gas Oven Tandoor — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "sourceRecordIds": [
+        "8411816034607"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-gas-oven-tandoor"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8979432735023",
+      "slug": "mr-cook-gati-l-p-gas-stove-stainless-steel",
+      "sourceName": "Mr.Cook Gati L.P. Gas Stove (Stainless Steel)",
+      "displayName": "Mr. Cook Gati L.P. Gas Stove (Stainless Steel)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-gati-l-p-gas-stove-stainless-steel",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8979432735023.webp",
+          "storageKey": "products/mr-cook/mrcook-8979432735023.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/GATI2.jpg?v=1699348365",
+          "alt": "Mr. Cook Gati L.P. Gas Stove (Stainless Steel) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 876,
+          "height": 875
+        }
+      ],
+      "sourceRecordIds": [
+        "8979432735023"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-gati-l-p-gas-stove-stainless-steel"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8985317376303",
+      "slug": "mr-cook-glide-1000-watt-steam-iron",
+      "sourceName": "Mr.Cook Glide 1000 Watt Steam Iron",
+      "displayName": "Mr. Cook Glide 1000 Watt Steam Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-glide-1000-watt-steam-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "Appliances",
+        "irons"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8985317376303.webp",
+          "storageKey": "products/mr-cook/mrcook-8985317376303.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/GLIDE1.jpg?v=1741598529",
+          "alt": "Mr. Cook Glide 1000 Watt Steam Iron — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1258,
+          "height": 1252
+        }
+      ],
+      "sourceRecordIds": [
+        "8985317376303"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-glide-1000-watt-steam-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332494733615",
+      "slug": "hard-anodised-frying-pan",
+      "sourceName": "Mr.Cook Hard Anodised Frying Pan",
+      "displayName": "Mr. Cook Hard Anodised Frying Pan",
+      "productType": "Frying Pan",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodised-frying-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM",
+        "24 CM",
+        "26 CM",
+        "28 CM",
+        "33 CM"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "cookware",
+        "frying pan",
+        "pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332494733615.webp",
+          "storageKey": "products/mr-cook/mrcook-8332494733615.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/WhatsAppImage2023-06-14at12.38.23AM_5.jpg?v=1686684478",
+          "alt": "Mr. Cook Hard Anodised Frying Pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332494733615"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodised-frying-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Hard Anodised Aluminium",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332345901359",
+      "slug": "hard-anodised-sauce-pan",
+      "sourceName": "Mr.Cook Hard Anodised Sauce Pan",
+      "displayName": "Mr. Cook Hard Anodised Sauce Pan",
+      "productType": "Sauce pan",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodised-sauce-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "14 CM",
+        "16 CM"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "cookware",
+        "pan",
+        "sauce pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332345901359.webp",
+          "storageKey": "products/mr-cook/mrcook-8332345901359.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_2149f40d-f959-4a54-98bc-b230958cd636.jpg?v=1686719188",
+          "alt": "Mr. Cook Hard Anodised Sauce Pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332345901359"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodised-sauce-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Hard Anodised Aluminium",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332285575471",
+      "slug": "hard-anodised-stew-pan",
+      "sourceName": "Mr.Cook Hard Anodised Stew Pan",
+      "displayName": "Mr. Cook Hard Anodised Stew Pan",
+      "productType": "Stew pan",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodised-stew-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "20 CM / Black / Hard Anodised Aluminium",
+        "24 CM / Black / Hard Anodised Aluminium"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "cookware",
+        "pan",
+        "stew pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332285575471.webp",
+          "storageKey": "products/mr-cook/mrcook-8332285575471.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_1adb3e54-da95-4d10-99ec-e760deb37f9e.jpg?v=1686719369",
+          "alt": "Mr. Cook Hard Anodised Stew Pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332285575471"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodised-stew-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332542345519",
+      "slug": "hard-anodised-kadai",
+      "sourceName": "Mr.Cook Hard Anodized Kadai",
+      "displayName": "Mr. Cook Hard Anodized Kadai",
+      "productType": "Kadhai ss lid",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodised-kadai",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM / Black / Hard Anodised Aluminum",
+        "24 CM / Black / Hard Anodised Aluminum",
+        "26 CM / Black / Hard Anodised Aluminum",
+        "28 CM / Black / Hard Anodised Aluminum",
+        "30 CM / Black / Hard Anodised Aluminum",
+        "34 CM / Black / Hard Anodised Aluminum"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "anodised kadai",
+        "kadai"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332542345519.webp",
+          "storageKey": "products/mr-cook/mrcook-8332542345519.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_24a09294-04bb-4629-9a4e-ff79e07cda34.jpg?v=1686718746",
+          "alt": "Mr. Cook Hard Anodized Kadai — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332542345519"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodised-kadai"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332404850991",
+      "slug": "hard-anodized-roti-tawa",
+      "sourceName": "Mr.Cook Hard Anodized Roti Tawa",
+      "displayName": "Mr. Cook Hard Anodized Roti Tawa",
+      "productType": "Roti tawa hard anodised",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodized-roti-tawa",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "25 CM / Black",
+        "27 CM / Black"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "cookware",
+        "roti tawa",
+        "tawa"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332404850991.webp",
+          "storageKey": "products/mr-cook/mrcook-8332404850991.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Rotitawa27cm.jpg?v=1685438345",
+          "alt": "Mr. Cook Hard Anodized Roti Tawa — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "sourceRecordIds": [
+        "8332404850991"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodized-roti-tawa"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8426855924015",
+      "slug": "hard-anodised-multi-purpose-kadai",
+      "sourceName": "Mr.Cook Hard Aondized Multi Purpose kadai",
+      "displayName": "Mr. Cook Hard Aondized Multi Purpose kadai",
+      "productType": "Multi kadhai",
+      "sourceUrl": "https://www.buyunited.in/products/hard-anodised-multi-purpose-kadai",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Black / Hard Anodised Aluminium"
+      ],
+      "sourceTags": [
+        "anodised cookware",
+        "anodised kadai",
+        "cookware",
+        "kadai"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8426855924015.webp",
+          "storageKey": "products/mr-cook/mrcook-8426855924015.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/multikadhai.jpg?v=1686806482",
+          "alt": "Mr. Cook Hard Aondized Multi Purpose kadai — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 500,
+          "height": 500
+        }
+      ],
+      "sourceRecordIds": [
+        "8426855924015"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hard-anodised-multi-purpose-kadai"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10306475393327",
+      "slug": "purple-berry-non-stick-kadai",
+      "sourceName": "Mr.Cook Heavy Gauge Purple Berry Non Stick Kadai",
+      "displayName": "Mr. Cook Heavy Gauge Purple Berry Non Stick Kadai",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/purple-berry-non-stick-kadai",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Purple / 24",
+        "Purple / 26",
+        "Purple / 28"
+      ],
+      "sourceTags": [
+        "induction cookware",
+        "kadai",
+        "non stick cookware",
+        "non stick kadai"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10306475393327.webp",
+          "storageKey": "products/mr-cook/mrcook-10306475393327.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/A999908D-C54E-4959-9D3A-2F25C25B489A.jpg?v=1724327264",
+          "alt": "Mr. Cook Heavy Gauge Purple Berry Non Stick Kadai — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1119,
+          "height": 1120
+        }
+      ],
+      "sourceRecordIds": [
+        "10306475393327"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/purple-berry-non-stick-kadai"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282032734511",
+      "slug": "hisense-hard-anodised-pressure-cooker",
+      "sourceName": "Mr.Cook Hisense Hard Anodised Base",
+      "displayName": "Mr. Cook Hisense Hard Anodised Base",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/hisense-hard-anodised-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Litres / Silver/Black / Hard Anodised Aluminium",
+        "5 Litres / Silver/Black / Hard Anodised Aluminium"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 Litres",
+        "anodize",
+        "Hard Anodised",
+        "inner lid",
+        "medium",
+        "non induction cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282032734511.webp",
+          "storageKey": "products/mr-cook/mrcook-8282032734511.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/hisense2ltr1.jpg?v=1694853154",
+          "alt": "Mr. Cook Hisense Hard Anodised Base — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 803,
+          "height": 803
+        }
+      ],
+      "sourceRecordIds": [
+        "8282032734511"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hisense-hard-anodised-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9574621413679",
+      "slug": "mr-cook-hypermix-500-watt-mixer-grinder",
+      "sourceName": "Mr.Cook Hypermix 500 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Hypermix 500 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-hypermix-500-watt-mixer-grinder",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Dark Purple"
+      ],
+      "sourceTags": [
+        "550",
+        "appliances",
+        "mixer",
+        "watt"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9574621413679.webp",
+          "storageKey": "products/mr-cook/mrcook-9574621413679.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mrcookhypermix1_e6fd40de-aa56-4cc8-88e8-6946b8be0825.jpg?v=1703265996",
+          "alt": "Mr. Cook Hypermix 500 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 925,
+          "height": 925
+        }
+      ],
+      "sourceRecordIds": [
+        "9574621413679"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-hypermix-500-watt-mixer-grinder"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 500,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8985310724399",
+      "slug": "mr-cook-ironx-1000-watt-heavy-weight-iron",
+      "sourceName": "Mr.Cook IronX 1000 Watt Heavy Weight Iron",
+      "displayName": "Mr. Cook IronX 1000 Watt Heavy Weight Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-ironx-1000-watt-heavy-weight-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "Appliances",
+        "irons"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8985310724399.webp",
+          "storageKey": "products/mr-cook/mrcook-8985310724399.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/IRONX1.jpg?v=1741597457",
+          "alt": "Mr. Cook IronX 1000 Watt Heavy Weight Iron — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1395,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8985310724399"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-ironx-1000-watt-heavy-weight-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8979399901487",
+      "slug": "mr-cook-jwala-l-p-gas-stove-stainless-steel",
+      "sourceName": "Mr.Cook Jwala Burner L.P. Gas Stove (Stainless Steel)",
+      "displayName": "Mr. Cook Jwala Burner L.P. Gas Stove (Stainless Steel)",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-jwala-l-p-gas-stove-stainless-steel",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8979399901487.webp",
+          "storageKey": "products/mr-cook/mrcook-8979399901487.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/JWALA2.jpg?v=1699336767",
+          "alt": "Mr. Cook Jwala Burner L.P. Gas Stove (Stainless Steel) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 720,
+          "height": 719
+        }
+      ],
+      "sourceRecordIds": [
+        "8979399901487"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-jwala-l-p-gas-stove-stainless-steel"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8238718550319",
+      "slug": "kalash-designer-cooker-pressure",
+      "sourceName": "Mr.Cook Kalash Induction Base Pressure Cooker",
+      "displayName": "Mr. Cook Kalash Induction Base Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/kalash-designer-cooker-pressure",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Litres / Aluminum / Red",
+        "3 Litres / Aluminum / Red",
+        "5 Litres / Aluminum / Red"
+      ],
+      "sourceTags": [
+        "2 Litres",
+        "aluminum pressure cooker",
+        "handi",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "Premium Cooker",
+        "pressure cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8238718550319.webp",
+          "storageKey": "products/mr-cook/mrcook-8238718550319.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/43DB9AFA-EEC6-4C9A-B45C-C01C11980B56.jpg?v=1694867888",
+          "alt": "Mr. Cook Kalash Induction Base Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 749,
+          "height": 748
+        }
+      ],
+      "sourceRecordIds": [
+        "8238718550319"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/kalash-designer-cooker-pressure"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "14586842415407",
+      "slug": "mr-cook-komficook-induction-cooktop",
+      "sourceName": "Mr.Cook KomfiCook Induction Cooktop",
+      "displayName": "Mr. Cook KomfiCook Induction Cooktop",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-komficook-induction-cooktop",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "induction",
+        "Induction Cooktop"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-14586842415407.webp",
+          "storageKey": "products/mr-cook/mrcook-14586842415407.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/IMG-5590.jpg?v=1775643526",
+          "alt": "Mr. Cook KomfiCook Induction Cooktop — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 802,
+          "height": 802
+        }
+      ],
+      "sourceRecordIds": [
+        "14586842415407"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-komficook-induction-cooktop"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 2000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9233576329519",
+      "slug": "mr-cook-kwik-heat-induction-cooktop",
+      "sourceName": "Mr.Cook KwikHeat 2200W Induction Cooktop",
+      "displayName": "Mr. Cook KwikHeat 2200W Induction Cooktop",
+      "productType": "Cook-Top",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-kwik-heat-induction-cooktop",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances",
+        "induction",
+        "Induction Cooktop"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9233576329519.webp",
+          "storageKey": "products/mr-cook/mrcook-9233576329519.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/KWIQHEAT2.jpg?v=1699692722",
+          "alt": "Mr. Cook KwikHeat 2200W Induction Cooktop — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "9233576329519"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-kwik-heat-induction-cooktop"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 2200,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8985195446575",
+      "slug": "mr-cook-masterpress-1000-watt-dry-iron",
+      "sourceName": "Mr.Cook Masterpress 1000 Watt Dry Iron",
+      "displayName": "Mr. Cook Masterpress 1000 Watt Dry Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-masterpress-1000-watt-dry-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [],
+      "sourceRecordIds": [
+        "8985195446575"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-masterpress-1000-watt-dry-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651819540783",
+      "slug": "mr-cook-mealmaster-tiffin-box",
+      "sourceName": "Mr.Cook MealMaster Tiffin Box",
+      "displayName": "Mr. Cook MealMaster Tiffin Box",
+      "productType": "Tiffin Box",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-mealmaster-tiffin-box",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651819540783.webp",
+          "storageKey": "products/mr-cook/mrcook-10651819540783.webp",
+          "sourceUrl": "https://www.buyunited.in/products/mr-cook-mealmaster-tiffin-box",
+          "alt": "Mr. Cook MealMaster Tiffin Box — image from the supplied United Metalik July 2026 product catalogue",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Exact product photo cropped from the user-provided United Metalik July 2026 catalogue, page 5; matching official product listing retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 391,
+          "height": 229
+        }
+      ],
+      "sourceRecordIds": [
+        "10651819540783"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-mealmaster-tiffin-box"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651818492207",
+      "slug": "mr-cook-microduo-tiffin-box",
+      "sourceName": "Mr.Cook MicroDuo Tiffin Box",
+      "displayName": "Mr. Cook MicroDuo Tiffin Box",
+      "productType": "Tiffin Box",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-microduo-tiffin-box",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651818492207.webp",
+          "storageKey": "products/mr-cook/mrcook-10651818492207.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/MICRODUOTIFFENSET1.jpg?v=1750226215",
+          "alt": "Mr. Cook MicroDuo Tiffin Box — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "sourceRecordIds": [
+        "10651818492207"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-microduo-tiffin-box"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9180368109871",
+      "slug": "mr-cook-non-stick-mini-frying-pan",
+      "sourceName": "Mr.Cook Mini Non-Stick Pan",
+      "displayName": "Mr. Cook Mini Non-Stick Pan",
+      "productType": "Frying Pan",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-non-stick-mini-frying-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Red"
+      ],
+      "sourceTags": [
+        "cookware",
+        "frying pan",
+        "induction cookware",
+        "non stick cookware",
+        "non stick pan",
+        "pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9180368109871.webp",
+          "storageKey": "products/mr-cook/mrcook-9180368109871.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/redminifryingpan1.jpg?v=1696484464",
+          "alt": "Mr. Cook Mini Non-Stick Pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 836,
+          "height": 837
+        }
+      ],
+      "sourceRecordIds": [
+        "9180368109871"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-non-stick-mini-frying-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324162027823",
+      "slug": "mr-cook-by-united-metalik-minimix-450-watt-mixer-grinder-with-1-stainless-steel-jar-1-jar-red",
+      "sourceName": "Mr.Cook Minimix 450 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Minimix 450 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-minimix-450-watt-mixer-grinder-with-1-stainless-steel-jar-1-jar-red",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "450",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324162027823.webp",
+          "storageKey": "products/mr-cook/mrcook-8324162027823.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_2d68521e-b6e4-438f-9dca-84fc78a26270.jpg?v=1686682541",
+          "alt": "Mr. Cook Minimix 450 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1280,
+          "height": 1280
+        }
+      ],
+      "sourceRecordIds": [
+        "8324162027823"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-minimix-450-watt-mixer-grinder-with-1-stainless-steel-jar-1-jar-red"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 450,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8919285137711",
+      "slug": "triply-stainless-steel-pressure-cooker",
+      "sourceName": "Mr.Cook Multiply Stainless Steel Pressure Cooker",
+      "displayName": "Mr. Cook Multiply Stainless Steel Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/triply-stainless-steel-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Litres / Silver / Stainless Steel",
+        "3 Litres / Silver / Stainless Steel",
+        "5 Litres / Silver / Stainless Steel"
+      ],
+      "sourceTags": [
+        "2 Litres",
+        "3 Litres",
+        "5 litres",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "Premium Cooker",
+        "small",
+        "stainless steel",
+        "stainless steel Cooker",
+        "straight",
+        "triply"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8919285137711.webp",
+          "storageKey": "products/mr-cook/mrcook-8919285137711.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/2litreMULTIPLAY1.jpg?v=1695027921",
+          "alt": "Mr. Cook Multiply Stainless Steel Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 774,
+          "height": 774
+        }
+      ],
+      "sourceRecordIds": [
+        "8919285137711"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/triply-stainless-steel-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10306450751791",
+      "slug": "non-stick-deep-kadai-with-glass-lid-thick",
+      "sourceName": "Mr.Cook Non Stick Deep Kadai with Glass Lid 4MM Thick Aluminum",
+      "displayName": "Mr. Cook Non Stick Deep Kadai with Glass Lid 4MM Thick Aluminum",
+      "productType": "Non Stick Deep kadhai",
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-deep-kadai-with-glass-lid-thick",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "24 / Red / 4MM",
+        "26 / Red / 4MM",
+        "28 / Red / 4MM"
+      ],
+      "sourceTags": [
+        "cookware",
+        "induction cookware",
+        "kadai",
+        "non stick cookware",
+        "non stick kadai"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10306450751791.webp",
+          "storageKey": "products/mr-cook/mrcook-10306450751791.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/C2176FCC-E25A-4C79-8B6D-82CE2611E411.jpg?v=1725534318",
+          "alt": "Mr. Cook Non Stick Deep Kadai with Glass Lid 4MM Thick Aluminum — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1121,
+          "height": 1122
+        }
+      ],
+      "sourceRecordIds": [
+        "10306450751791"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-deep-kadai-with-glass-lid-thick"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9143690494255",
+      "slug": "mr-cook-2-pc-marble-finish-kitchen-set",
+      "sourceName": "Mr.Cook Non-Stick 2 Pc Marble Finish Kitchen Set",
+      "displayName": "Mr. Cook Non-Stick 2 Pc Marble Finish Kitchen Set",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-2-pc-marble-finish-kitchen-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9143690494255.webp",
+          "storageKey": "products/mr-cook/mrcook-9143690494255.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/C4F13EA0-8D12-4336-BFFA-451F9E3AAA8F.jpg?v=1695987420",
+          "alt": "Mr. Cook Non-Stick 2 Pc Marble Finish Kitchen Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 904,
+          "height": 903
+        }
+      ],
+      "sourceRecordIds": [
+        "9143690494255"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-2-pc-marble-finish-kitchen-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9180263711023",
+      "slug": "mr-cook-non-stick-appam-pan-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Appam Pan with Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Appam Pan with Glass Lid",
+      "productType": "Pan",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-non-stick-appam-pan-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9180263711023.webp",
+          "storageKey": "products/mr-cook/mrcook-9180263711023.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/appampan1.jpg?v=1696484563",
+          "alt": "Mr. Cook Non-Stick Appam Pan with Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 763,
+          "height": 762
+        }
+      ],
+      "sourceRecordIds": [
+        "9180263711023"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-non-stick-appam-pan-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8984667914543",
+      "slug": "non-stick-cookware-2-pc-duo-set-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Cookware 2 Pc Duo Set With Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Cookware 2 Pc Duo Set With Glass Lid",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-cookware-2-pc-duo-set-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "cookware set",
+        "Specialty Cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8984667914543.webp",
+          "storageKey": "products/mr-cook/mrcook-8984667914543.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/REDFRYINGPAN_DOSATAWA1.jpg?v=1696412566",
+          "alt": "Mr. Cook Non-Stick Cookware 2 Pc Duo Set With Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 904,
+          "height": 903
+        }
+      ],
+      "sourceRecordIds": [
+        "8984667914543"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-cookware-2-pc-duo-set-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8238730248495",
+      "slug": "non-stick-pan-with-tawa",
+      "sourceName": "Mr.Cook Non-Stick Cookware 2 Pcs Starters Set (Dosa Tawa and Frying Pan)",
+      "displayName": "Mr. Cook Non-Stick Cookware 2 Pcs Starters Set (Dosa Tawa and Frying Pan)",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-pan-with-tawa",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "cookware set",
+        "speciality cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8238730248495.webp",
+          "storageKey": "products/mr-cook/mrcook-8238730248495.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/AFB46CC6-CD76-41F2-BDFA-B2384D94FD96.jpg?v=1695963366",
+          "alt": "Mr. Cook Non-Stick Cookware 2 Pcs Starters Set (Dosa Tawa and Frying Pan) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 700,
+          "height": 700
+        }
+      ],
+      "sourceRecordIds": [
+        "8238730248495"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-pan-with-tawa"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8237963378991",
+      "slug": "hi-tech",
+      "sourceName": "Mr.Cook Non-Stick Cookware 3 Pc Kitchen Set With Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Cookware 3 Pc Kitchen Set With Glass Lid",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/hi-tech",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "cookware set",
+        "speciality cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8237963378991.webp",
+          "storageKey": "products/mr-cook/mrcook-8237963378991.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/2375AFC2-3B87-462A-871A-5E735C4AC423.jpg?v=1695965016",
+          "alt": "Mr. Cook Non-Stick Cookware 3 Pc Kitchen Set With Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 699,
+          "height": 700
+        }
+      ],
+      "sourceRecordIds": [
+        "8237963378991"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/hi-tech"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332735414575",
+      "slug": "non-stick-deep-frypan-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Deep Frypan with Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Deep Frypan with Glass Lid",
+      "productType": "Frying Pan",
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-deep-frypan-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM / Aluminum / Red",
+        "24 CM / Aluminum / Red",
+        "26 CM / Aluminum / Red",
+        "28 CM / Aluminum / Red",
+        "30 CM / Aluminum / Red"
+      ],
+      "sourceTags": [
+        "cookware",
+        "Deep Frying Pan",
+        "pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332735414575.webp",
+          "storageKey": "products/mr-cook/mrcook-8332735414575.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/06184BAA-557F-4B21-9FCC-CF25BB686189.jpg?v=1695350870",
+          "alt": "Mr. Cook Non-Stick Deep Frypan with Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 716,
+          "height": 716
+        }
+      ],
+      "sourceRecordIds": [
+        "8332735414575"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-deep-frypan-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332651397423",
+      "slug": "non-stick-deep-kadhai-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Deep Kadhai with Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Deep Kadhai with Glass Lid",
+      "productType": "Non Stick Deep kadhai",
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-deep-kadhai-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM",
+        "24 CM",
+        "26 CM",
+        "28 CM",
+        "30 CM"
+      ],
+      "sourceTags": [
+        "cookware",
+        "induction cookware",
+        "kadai",
+        "non stick ccokware",
+        "non stick kadai"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332651397423.webp",
+          "storageKey": "products/mr-cook/mrcook-8332651397423.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/2LTRKADHAI1.jpg?v=1695792564",
+          "alt": "Mr. Cook Non-Stick Deep Kadhai with Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1121,
+          "height": 1122
+        }
+      ],
+      "sourceRecordIds": [
+        "8332651397423"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-deep-kadhai-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9180432531759",
+      "slug": "non-stick-mini-stew-pan-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Mini Stew Pan with Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Mini Stew Pan with Glass Lid",
+      "productType": "Stew pan",
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-mini-stew-pan-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "Red"
+      ],
+      "sourceTags": [
+        "cookware",
+        "pan",
+        "stew pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9180432531759.webp",
+          "storageKey": "products/mr-cook/mrcook-9180432531759.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/ministewpan1.jpg?v=1696484451",
+          "alt": "Mr. Cook Non-Stick Mini Stew Pan with Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "9180432531759"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-mini-stew-pan-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9208882364719",
+      "slug": "non-stick-wok-23-cm-with-glass-lid",
+      "sourceName": "Mr.Cook Non-Stick Wok 23 Cm with Glass Lid",
+      "displayName": "Mr. Cook Non-Stick Wok 23 Cm with Glass Lid",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/non-stick-wok-23-cm-with-glass-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "wok"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9208882364719.webp",
+          "storageKey": "products/mr-cook/mrcook-9208882364719.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/sw.jpg?v=1697120352",
+          "alt": "Mr. Cook Non-Stick Wok 23 Cm with Glass Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1024,
+          "height": 1024
+        }
+      ],
+      "sourceRecordIds": [
+        "9208882364719"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/non-stick-wok-23-cm-with-glass-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Nonstick",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": 23,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282043056431",
+      "slug": "nu-age-induction-base-pressure-cooker",
+      "sourceName": "Mr.Cook Nu-Age Induction Base Stainless Steel Pressure Cooker",
+      "displayName": "Mr. Cook Nu-Age Induction Base Stainless Steel Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/nu-age-induction-base-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Litres / Silver / Stainless Steel",
+        "5 Litres / Silver / Stainless Steel",
+        "1.5 Litres / Silver / Stainless Steel",
+        "2.5 Litres / Silver / Stainless Steel"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 Litres",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "small",
+        "stainless steel",
+        "stainless steel Cooker",
+        "straight"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282043056431.webp",
+          "storageKey": "products/mr-cook/mrcook-8282043056431.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/1.5LITRENUAGE1.jpg?v=1695035140",
+          "alt": "Mr. Cook Nu-Age Induction Base Stainless Steel Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 747,
+          "height": 747
+        }
+      ],
+      "sourceRecordIds": [
+        "10453235171631",
+        "8282043056431"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-nu-age-induction-base-stainless-steel-pressure-cooker-copy",
+        "https://www.buyunited.in/products/nu-age-induction-base-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Stainless Steel",
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651811414319",
+      "slug": "oven-toaster-griller-otg-12-litres",
+      "sourceName": "Mr.Cook Oven Toaster Griller OTG 12 Litres",
+      "displayName": "Mr. Cook Oven Toaster Griller OTG 12 Litres",
+      "productType": "OTG",
+      "sourceUrl": "https://www.buyunited.in/products/oven-toaster-griller-otg-12-litres",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651811414319.webp",
+          "storageKey": "products/mr-cook/mrcook-10651811414319.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mr.cookotg1.jpg?v=1750225576",
+          "alt": "Mr. Cook Oven Toaster Griller OTG 12 Litres — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "sourceRecordIds": [
+        "10651811414319"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/oven-toaster-griller-otg-12-litres"
+      ],
+      "verifiedFacts": {
+        "capacityValue": 12,
+        "capacityUnit": "Litre",
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324200005935",
+      "slug": "mr-cook-by-united-metalik-palash-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-red",
+      "sourceName": "Mr.Cook Palash 600 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Palash 600 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-palash-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-red",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "600",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324200005935.webp",
+          "storageKey": "products/mr-cook/mrcook-8324200005935.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mrcookpalash1.jpg?v=1703265475",
+          "alt": "Mr. Cook Palash 600 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 925,
+          "height": 925
+        }
+      ],
+      "sourceRecordIds": [
+        "8324200005935"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-palash-600-watt-mixer-grinder-with-3-jars-stainless-steel-white-red"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 600,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8280778768687",
+      "slug": "mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-1-5-litre-silver",
+      "sourceName": "Mr.Cook Pressure Cooker (Small)",
+      "displayName": "Mr. Cook Pressure Cooker (Small)",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-1-5-litre-silver",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "1.5 Litres",
+        "2.5 Litres"
+      ],
+      "sourceTags": [
+        "aluminum pressure cooker",
+        "inner lid",
+        "non induction cooker",
+        "pressure cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8280778768687.webp",
+          "storageKey": "products/mr-cook/mrcook-8280778768687.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/1.5LTRMR.COOK1.jpg?v=1692787760",
+          "alt": "Mr. Cook Pressure Cooker (Small) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8280778768687"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-1-5-litre-silver"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8881393959215",
+      "slug": "mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-22-litre-silver",
+      "sourceName": "Mr.Cook Pressure Cooker 22 Litre (Jumbo)",
+      "displayName": "Mr. Cook Pressure Cooker 22 Litre (Jumbo)",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-22-litre-silver",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 Litres / Aluminum / Silver"
+      ],
+      "sourceTags": [
+        "aluminum pressure cooker",
+        "inner lid",
+        "non induction cooker",
+        "pressure cooker",
+        "xl"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8881393959215.webp",
+          "storageKey": "products/mr-cook/mrcook-8881393959215.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/22LTRMR.COOK1.jpg?v=1692860885",
+          "alt": "Mr. Cook Pressure Cooker 22 Litre (Jumbo) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8881393959215"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-22-litre-silver"
+      ],
+      "verifiedFacts": {
+        "capacityValue": 22,
+        "capacityUnit": "Litre",
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8984284922159",
+      "slug": "mr-cook-prhyme-550-watt-juicer-mixer-grinder",
+      "sourceName": "Mr.Cook Prhyme 550 Watt Juicer Mixer Grinder",
+      "displayName": "Mr. Cook Prhyme 550 Watt Juicer Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-prhyme-550-watt-juicer-mixer-grinder",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8984284922159.webp",
+          "storageKey": "products/mr-cook/mrcook-8984284922159.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mr-cook-prhyme-550-w-juicer-mixer-grinder-2-jars-white-red-product-images-orvvyuvpnet-p595316555-0-202211142130.webp?v=1741598891",
+          "alt": "Mr. Cook Prhyme 550 Watt Juicer Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "sourceRecordIds": [
+        "8984284922159"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-prhyme-550-watt-juicer-mixer-grinder"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 550,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324186702127",
+      "slug": "mr-cook-by-united-metalik-prince-550-watt-mixer-grinder-with-3-jars-stainless-steel-white",
+      "sourceName": "Mr.Cook prince 550 Watt Mixer Grinder",
+      "displayName": "Mr. Cook prince 550 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-prince-550-watt-mixer-grinder-with-3-jars-stainless-steel-white",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "550",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324186702127.webp",
+          "storageKey": "products/mr-cook/mrcook-8324186702127.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mr-cook-prince-550-w-mixer-grinder-3-jars-white-product-images-orvjlrnp6fd-p595316582-0-202211142131.jpg?v=1741601247",
+          "alt": "Mr. Cook prince 550 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "sourceRecordIds": [
+        "8324186702127"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-prince-550-watt-mixer-grinder-with-3-jars-stainless-steel-white"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 550,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651814134063",
+      "slug": "mr-cook-pro-blend",
+      "sourceName": "Mr.Cook Pro Blend",
+      "displayName": "Mr. Cook Pro Blend",
+      "productType": "Hand Blender",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-pro-blend",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651814134063.webp",
+          "storageKey": "products/mr-cook/mrcook-10651814134063.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mr.cookHandBlender1.jpg?v=1750225828",
+          "alt": "Mr. Cook Pro Blend — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "sourceRecordIds": [
+        "10651814134063"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-pro-blend"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9394490474799",
+      "slug": "mr-cook-purple-berry-3-pc-non-stick-kitchen-set",
+      "sourceName": "Mr.Cook Purple Berry 3 Pc Non-Stick Kitchen Set",
+      "displayName": "Mr. Cook Purple Berry 3 Pc Non-Stick Kitchen Set",
+      "productType": null,
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-purple-berry-3-pc-non-stick-kitchen-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "cookware set",
+        "speciality cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9394490474799.webp",
+          "storageKey": "products/mr-cook/mrcook-9394490474799.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/PURPLEBERRY2.jpg?v=1741598514",
+          "alt": "Mr. Cook Purple Berry 3 Pc Non-Stick Kitchen Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 802,
+          "height": 802
+        }
+      ],
+      "sourceRecordIds": [
+        "9394490474799"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-purple-berry-3-pc-non-stick-kitchen-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10455319839023",
+      "slug": "mr-cook-redblaze-2-burner-l-p-gas-stove-glass-top",
+      "sourceName": "Mr.Cook Red Blaze 2 Burner L.P. Gas Stove (Glass Top)",
+      "displayName": "Mr. Cook Red Blaze 2 Burner L.P. Gas Stove (Glass Top)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-redblaze-2-burner-l-p-gas-stove-glass-top",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10455319839023.webp",
+          "storageKey": "products/mr-cook/mrcook-10455319839023.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/REDBLAZE2.jpg?v=1736769485",
+          "alt": "Mr. Cook Red Blaze 2 Burner L.P. Gas Stove (Glass Top) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1000,
+          "height": 1000
+        }
+      ],
+      "sourceRecordIds": [
+        "10455319839023"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-redblaze-2-burner-l-p-gas-stove-glass-top"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": 2
+      }
+    },
+    {
+      "sourceId": "8978536726831",
+      "slug": "mr-cook-sattvik-500-watt",
+      "sourceName": "Mr.Cook Sattvik 500 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Sattvik 500 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-sattvik-500-watt",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8978536726831.webp",
+          "storageKey": "products/mr-cook/mrcook-8978536726831.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/images.jpg?v=1741600741",
+          "alt": "Mr. Cook Sattvik 500 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 216,
+          "height": 234
+        }
+      ],
+      "sourceRecordIds": [
+        "8978536726831"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-sattvik-500-watt"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 500,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8979526189359",
+      "slug": "mr-cook-shrine-l-p-gas-stove-glass-top",
+      "sourceName": "Mr.Cook Shrine 2 Burner L.P. Gas Stove (Glass Top)",
+      "displayName": "Mr. Cook Shrine 2 Burner L.P. Gas Stove (Glass Top)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-shrine-l-p-gas-stove-glass-top",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8979526189359.webp",
+          "storageKey": "products/mr-cook/mrcook-8979526189359.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/9F891124-E2A7-4CC9-A752-07F179D2DFA4.jpg?v=1735363733",
+          "alt": "Mr. Cook Shrine 2 Burner L.P. Gas Stove (Glass Top) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1201,
+          "height": 1201
+        }
+      ],
+      "sourceRecordIds": [
+        "8979526189359"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-shrine-l-p-gas-stove-glass-top"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": 2
+      }
+    },
+    {
+      "sourceId": "10436908417327",
+      "slug": "mr-cook-shrine-3-burner-l-p-gas-stove-glass-top",
+      "sourceName": "Mr.Cook Shrine 3 Burner L.P. Gas Stove (Glass Top)",
+      "displayName": "Mr. Cook Shrine 3 Burner L.P. Gas Stove (Glass Top)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-shrine-3-burner-l-p-gas-stove-glass-top",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Burner"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10436908417327.webp",
+          "storageKey": "products/mr-cook/mrcook-10436908417327.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/81A6839B-436D-45EA-8BE3-DD9DC71DA5C6.jpg?v=1735365722",
+          "alt": "Mr. Cook Shrine 3 Burner L.P. Gas Stove (Glass Top) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 895,
+          "height": 895
+        }
+      ],
+      "sourceRecordIds": [
+        "10436908417327"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-shrine-3-burner-l-p-gas-stove-glass-top"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": 3
+      }
+    },
+    {
+      "sourceId": "9415567540527",
+      "slug": "mr-cook-shrine-4-burner-l-p-gas-stove-glass-top",
+      "sourceName": "Mr.Cook Shrine 4 Burner L.P. Gas Stove (Glass Top)",
+      "displayName": "Mr. Cook Shrine 4 Burner L.P. Gas Stove (Glass Top)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-shrine-4-burner-l-p-gas-stove-glass-top",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "4 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9415567540527.webp",
+          "storageKey": "products/mr-cook/mrcook-9415567540527.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/SHRINE4B2.jpg?v=1699526094",
+          "alt": "Mr. Cook Shrine 4 Burner L.P. Gas Stove (Glass Top) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 866,
+          "height": 866
+        }
+      ],
+      "sourceRecordIds": [
+        "9415567540527"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-shrine-4-burner-l-p-gas-stove-glass-top"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": 4
+      }
+    },
+    {
+      "sourceId": "8282036404527",
+      "slug": "silky-pressure-cooker",
+      "sourceName": "Mr.Cook Silky Premium Pressure Cooker",
+      "displayName": "Mr. Cook Silky Premium Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/silky-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Litres / Aluminum / Silver",
+        "5 Litres / Aluminum / Silver"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 litres",
+        "inner lid",
+        "medium",
+        "non induction cooker",
+        "Premium Cooker",
+        "small",
+        "straight"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282036404527.webp",
+          "storageKey": "products/mr-cook/mrcook-8282036404527.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/3ltrMR.COOKSILKY1.jpg?v=1695197671",
+          "alt": "Mr. Cook Silky Premium Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 822,
+          "height": 822
+        }
+      ],
+      "sourceRecordIds": [
+        "8282036404527"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/silky-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8985228509487",
+      "slug": "mr-cook-smoothpress-1000-watt-dry-iron",
+      "sourceName": "Mr.Cook Smoothpress 1000 Watt Dry Iron",
+      "displayName": "Mr. Cook Smoothpress 1000 Watt Dry Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-smoothpress-1000-watt-dry-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "Appliances",
+        "irons"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8985228509487.webp",
+          "storageKey": "products/mr-cook/mrcook-8985228509487.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/SMOOTHPRESS1.jpg?v=1741598543",
+          "alt": "Mr. Cook Smoothpress 1000 Watt Dry Iron — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1399,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8985228509487"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-smoothpress-1000-watt-dry-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8979444400431",
+      "slug": "mr-cook-sonata-l-p-gas-stove-stainless-steel",
+      "sourceName": "Mr.Cook Sonata L.P. Gas Stove (Stainless Steel)",
+      "displayName": "Mr. Cook Sonata L.P. Gas Stove (Stainless Steel)",
+      "productType": "Gas Stove",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-sonata-l-p-gas-stove-stainless-steel",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Burners"
+      ],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8979444400431.webp",
+          "storageKey": "products/mr-cook/mrcook-8979444400431.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/SONATA2.jpg?v=1699352025",
+          "alt": "Mr. Cook Sonata L.P. Gas Stove (Stainless Steel) — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 675,
+          "height": 675
+        }
+      ],
+      "sourceRecordIds": [
+        "8979444400431"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-sonata-l-p-gas-stove-stainless-steel"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282047873327",
+      "slug": "sparx-induction-base-cooker-pressure-cooker",
+      "sourceName": "Mr.Cook Sparx Induction Base Stainless Steel Pressure Cooker",
+      "displayName": "Mr. Cook Sparx Induction Base Stainless Steel Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/sparx-induction-base-cooker-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "1 Litre / Stainless Steel / Silver",
+        "2 Litres / Stainless Steel / Silver",
+        "3 Litres / Stainless Steel / Silver",
+        "5 Litres / Stainless Steel / Silver",
+        "6.5 Litres / Stainless Steel / Silver"
+      ],
+      "sourceTags": [
+        "3 Litres",
+        "5 litres",
+        "handi",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "small",
+        "stainless steel Cooker"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282047873327.webp",
+          "storageKey": "products/mr-cook/mrcook-8282047873327.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/SPARX1LTR1.jpg?v=1694668482",
+          "alt": "Mr. Cook Sparx Induction Base Stainless Steel Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8282047873327"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/sparx-induction-base-cooker-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Stainless Steel",
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651822653743",
+      "slug": "mr-cook-stainless-steel-insulated-bottle",
+      "sourceName": "Mr.Cook Stainless Steel Insulated Bottle",
+      "displayName": "Mr. Cook Stainless Steel Insulated Bottle",
+      "productType": "Water Bottle",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-stainless-steel-insulated-bottle",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "500 ML",
+        "750 ML",
+        "1000 ML"
+      ],
+      "sourceTags": [
+        "cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651822653743.webp",
+          "storageKey": "products/mr-cook/mrcook-10651822653743.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/mr.cookbottel1.jpg?v=1750226517",
+          "alt": "Mr. Cook Stainless Steel Insulated Bottle — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 800,
+          "height": 800
+        }
+      ],
+      "sourceRecordIds": [
+        "10651822653743"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-stainless-steel-insulated-bottle"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Stainless Steel",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324194402607",
+      "slug": "mr-cook-by-united-metalik-starmix-550-watt-mixer-grinder-with-3-jars-stainless-steel-white-blue",
+      "sourceName": "Mr.Cook Starmix 550 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Starmix 550 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-starmix-550-watt-mixer-grinder-with-3-jars-stainless-steel-white-blue",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "550",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324194402607.webp",
+          "storageKey": "products/mr-cook/mrcook-8324194402607.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/51k2rx3j4TL._SL1500.jpg?v=1741601204",
+          "alt": "Mr. Cook Starmix 550 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8324194402607"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-starmix-550-watt-mixer-grinder-with-3-jars-stainless-steel-white-blue"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 550,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282014843183",
+      "slug": "super-shine-induction-pressure-cooker",
+      "sourceName": "Mr.Cook Super Shine Induction Cooker",
+      "displayName": "Mr. Cook Super Shine Induction Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/super-shine-induction-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "5 Litres / Aluminum",
+        "3 Litres / Aluminum",
+        "2 Litres / Aluminum",
+        "6.5 Litres / Aluminum"
+      ],
+      "sourceTags": [
+        "2 Litres",
+        "3 Litres",
+        "aluminum pressure cooker",
+        "handi",
+        "Induction Cooker",
+        "inner lid",
+        "medium",
+        "pressure cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282014843183.webp",
+          "storageKey": "products/mr-cook/mrcook-8282014843183.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/front_4f735e40-86cb-4667-8511-87c4c87e9adc.jpg?v=1694776088",
+          "alt": "Mr. Cook Super Shine Induction Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1397,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "10453232353583",
+        "10453232320815",
+        "8282014843183"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-super-shine-induction-cooker-5-litres",
+        "https://www.buyunited.in/products/mr-cook-super-shine-induction-cooker-3-litres",
+        "https://www.buyunited.in/products/super-shine-induction-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "true",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8282012877103",
+      "slug": "super-shine-pressure-cooker",
+      "sourceName": "Mr.Cook Super Shine Pressure Cooker",
+      "displayName": "Mr. Cook Super Shine Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/super-shine-pressure-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "2 Litres / Aluminum / Silver",
+        "3 Litres / Aluminum / Silver",
+        "5 Litres / Aluminum / Silver",
+        "6.5 Litres / Aluminum / Silver"
+      ],
+      "sourceTags": [
+        "2 Litres",
+        "3 Litres",
+        "5 litres",
+        "aluminum pressure cooker",
+        "handi",
+        "inner lid",
+        "medium",
+        "non induction cooker",
+        "pressure cooker",
+        "small"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8282012877103.webp",
+          "storageKey": "products/mr-cook/mrcook-8282012877103.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/front_4f23ce66-d16d-480c-a74a-ee06165d80ca.jpg?v=1694776351",
+          "alt": "Mr. Cook Super Shine Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1397,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8282012877103"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/super-shine-pressure-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324209672495",
+      "slug": "mr-cook-by-united-metalik-supermix-600-watt-mixer-grinder-with-3-jars-stainless-steel-white",
+      "sourceName": "Mr.Cook Supermix 600 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Supermix 600 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-supermix-600-watt-mixer-grinder-with-3-jars-stainless-steel-white",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "600",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324209672495.webp",
+          "storageKey": "products/mr-cook/mrcook-8324209672495.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/51fEfIrBKPL._SL1500.jpg?v=1741601128",
+          "alt": "Mr. Cook Supermix 600 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8324209672495"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-supermix-600-watt-mixer-grinder-with-3-jars-stainless-steel-white"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 600,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10651817017647",
+      "slug": "mr-cook-toastmate-sandwich-macker",
+      "sourceName": "Mr.Cook Toastmate Sandwich Macker",
+      "displayName": "Mr. Cook Toastmate Sandwich Macker",
+      "productType": "Sandwich Maker",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-toastmate-sandwich-macker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10651817017647.webp",
+          "storageKey": "products/mr-cook/mrcook-10651817017647.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/tostmatenewwebsite1.jpg?v=1750226079",
+          "alt": "Mr. Cook Toastmate Sandwich Macker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "10651817017647"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-toastmate-sandwich-macker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8332354683183",
+      "slug": "sauce-pan-with-ss-lid",
+      "sourceName": "Mr.Cook Tri-ply Sauce Pan with SS Lid",
+      "displayName": "Mr. Cook Tri-ply Sauce Pan with SS Lid",
+      "productType": "Sauce pan",
+      "sourceUrl": "https://www.buyunited.in/products/sauce-pan-with-ss-lid",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware",
+        "pan",
+        "sauce pan"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8332354683183.webp",
+          "storageKey": "products/mr-cook/mrcook-8332354683183.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/Main_a8bda08e-d8f0-42a0-b5a2-16691a7f2c87.jpg?v=1686719250",
+          "alt": "Mr. Cook Tri-ply Sauce Pan with SS Lid — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8332354683183"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/sauce-pan-with-ss-lid"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Tri-Ply",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324167467311",
+      "slug": "mr-cook-by-united-metalik-unimix-500-watt-mixer-grinder-with-2-jar-stainless-steel-marron-black",
+      "sourceName": "Mr.Cook Unimix 500 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Unimix 500 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-unimix-500-watt-mixer-grinder-with-2-jar-stainless-steel-marron-black",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "500",
+        "appliances",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324167467311.webp",
+          "storageKey": "products/mr-cook/mrcook-8324167467311.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/613RB_q4FiS._SL1500.jpg?v=1741604254",
+          "alt": "Mr. Cook Unimix 500 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "8324167467311"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-unimix-500-watt-mixer-grinder-with-2-jar-stainless-steel-marron-black"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 500,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8281965068591",
+      "slug": "mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-10-litre-silver",
+      "sourceName": "Mr.Cook Unirize Pressure Cooker",
+      "displayName": "Mr. Cook Unirize Pressure Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-10-litre-silver",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3 Litres / Aluminum / Silver",
+        "5 Litres / Aluminum / Silver",
+        "10 Litres / Aluminum / Silver",
+        "12 Litres / Aluminum / Silver",
+        "15 Litres / Aluminum / Silver",
+        "2.5 Litres / Aluminum / Silver",
+        "1.5 Litres / Aluminum / Silver",
+        "8 Litres / Aluminum / Silver",
+        "6.5 Litres / Aluminum / Silver",
+        "22 Litres / Aluminum / Silver"
+      ],
+      "sourceTags": [
+        "aluminum pressure cooker",
+        "inner lid",
+        "large",
+        "medium",
+        "non induction cooker",
+        "pressure cooker",
+        "small",
+        "straight",
+        "xl"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8281965068591.webp",
+          "storageKey": "products/mr-cook/mrcook-8281965068591.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/10LTRMR.COOK1.jpg?v=1692788569",
+          "alt": "Mr. Cook Unirize Pressure Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1400
+        }
+      ],
+      "sourceRecordIds": [
+        "10453241332015",
+        "8281965068591"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-unirize-pressure-cooker-5-litres",
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-regular-aluminium-non-induction-pressure-cooker-with-inner-lid-10-litre-silver"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "8324222288175",
+      "slug": "mr-cook-by-united-metalik-xtreme-1000-watt-mixer-grinder-with-3-jars-stainless-steel-white-black",
+      "sourceName": "Mr.Cook Xtreme 1000 Watt Mixer Grinder",
+      "displayName": "Mr. Cook Xtreme 1000 Watt Mixer Grinder",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/mr-cook-by-united-metalik-xtreme-1000-watt-mixer-grinder-with-3-jars-stainless-steel-white-black",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "1000",
+        "appliances",
+        "heavy",
+        "mixer"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-8324222288175.webp",
+          "storageKey": "products/mr-cook/mrcook-8324222288175.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/51XmWFZMb_L._SL1280.jpg?v=1741600922",
+          "alt": "Mr. Cook Xtreme 1000 Watt Mixer Grinder — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1280,
+          "height": 1280
+        }
+      ],
+      "sourceRecordIds": [
+        "8324222288175"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/mr-cook-by-united-metalik-xtreme-1000-watt-mixer-grinder-with-3-jars-stainless-steel-white-black"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 1000,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10678563111215",
+      "slug": "nutrifresh",
+      "sourceName": "NutriFresh",
+      "displayName": "NutriFresh",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/nutrifresh",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678563111215.webp",
+          "storageKey": "products/mr-cook/mrcook-10678563111215.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/NUTRIFRESH1.jpg?v=1752035829",
+          "alt": "NutriFresh — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678563111215"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/nutrifresh"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10678563307823",
+      "slug": "nutrigen-mixer",
+      "sourceName": "NutriGen Mixer",
+      "displayName": "NutriGen Mixer",
+      "productType": "Mixer Grinder",
+      "sourceUrl": "https://www.buyunited.in/products/nutrigen-mixer",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "appliances"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678563307823.webp",
+          "storageKey": "products/mr-cook/mrcook-10678563307823.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/nutrigen1.jpg?v=1752035907",
+          "alt": "NutriGen Mixer — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678563307823"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/nutrigen-mixer"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10678557638959",
+      "slug": "stainless-steel-3-pcs-cookware-set",
+      "sourceName": "Stainless Steel 3 PCS Cookware Set",
+      "displayName": "Stainless Steel 3 PCS Cookware Set",
+      "productType": "cookware set",
+      "sourceUrl": "https://www.buyunited.in/products/stainless-steel-3-pcs-cookware-set",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "cookware"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678557638959.webp",
+          "storageKey": "products/mr-cook/mrcook-10678557638959.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/3piecessset1.jpg?v=1752034953",
+          "alt": "Stainless Steel 3 PCS Cookware Set — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678557638959"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/stainless-steel-3-pcs-cookware-set"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10678565929263",
+      "slug": "steel-core-stainless-steel-outer-lid-pressurre-cooker",
+      "sourceName": "Steel Core Stainless Steel Outer Lid Pressurre Cooker",
+      "displayName": "Steel Core Stainless Steel Outer Lid Pressurre Cooker",
+      "productType": "Pressure Cooker",
+      "sourceUrl": "https://www.buyunited.in/products/steel-core-stainless-steel-outer-lid-pressurre-cooker",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "3",
+        "5"
+      ],
+      "sourceTags": [
+        "pressure cooker"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10678565929263.webp",
+          "storageKey": "products/mr-cook/mrcook-10678565929263.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/OUTERLID1.jpg?v=1752035987",
+          "alt": "Steel Core Stainless Steel Outer Lid Pressurre Cooker — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10678565929263"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/steel-core-stainless-steel-outer-lid-pressurre-cooker"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": "Stainless Steel",
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10685098492207",
+      "slug": "tri-nex-3-layer-ultra-premium-cook-n-serve-pot",
+      "sourceName": "Tri-Nex 3 Layer Ultra Premium Cook n Serve Pot",
+      "displayName": "Tri-Nex 3 Layer Ultra Premium Cook n Serve Pot",
+      "productType": "cookware",
+      "sourceUrl": "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-cook-n-serve-pot",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "24 CM",
+        "26 CM"
+      ],
+      "sourceTags": [
+        "cookware",
+        "induction cookware",
+        "pan",
+        "sauce pan",
+        "stainless steel",
+        "stew pan",
+        "triply"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10685098492207.webp",
+          "storageKey": "products/mr-cook/mrcook-10685098492207.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/MR.COOKCOOK_SERVE2.jpg?v=1752815574",
+          "alt": "Tri-Nex 3 Layer Ultra Premium Cook n Serve Pot — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10685098492207"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-cook-n-serve-pot"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10685098656047",
+      "slug": "tri-nex-3-layer-ultra-premium-frying-pan",
+      "sourceName": "Tri-Nex 3 Layer Ultra Premium Frying Pan",
+      "displayName": "Tri-Nex 3 Layer Ultra Premium Frying Pan",
+      "productType": "cookware",
+      "sourceUrl": "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-frying-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM",
+        "24 CM"
+      ],
+      "sourceTags": [
+        "cookware",
+        "Deep Frying Pan",
+        "pan",
+        "stainless steel",
+        "triply"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10685098656047.webp",
+          "storageKey": "products/mr-cook/mrcook-10685098656047.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/trinexfryingpan2.jpg?v=1752815888",
+          "alt": "Tri-Nex 3 Layer Ultra Premium Frying Pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10685098656047"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-frying-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10685099409711",
+      "slug": "tri-nex-3-layer-ultra-premium-kadhai",
+      "sourceName": "Tri-Nex 3 Layer Ultra Premium Kadhai",
+      "displayName": "Tri-Nex 3 Layer Ultra Premium Kadhai",
+      "productType": "cookware",
+      "sourceUrl": "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-kadhai",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "22 CM",
+        "24 CM",
+        "26 CM"
+      ],
+      "sourceTags": [],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10685099409711.webp",
+          "storageKey": "products/mr-cook/mrcook-10685099409711.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/trinexKadhai2.jpg?v=1752816146",
+          "alt": "Tri-Nex 3 Layer Ultra Premium Kadhai — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 1400,
+          "height": 1399
+        }
+      ],
+      "sourceRecordIds": [
+        "10685099409711"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-kadhai"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "10685099704623",
+      "slug": "tri-nex-3-layer-ultra-premium-sauce-pan",
+      "sourceName": "Tri-Nex 3 Layer Ultra Premium Sauce pan",
+      "displayName": "Tri-Nex 3 Layer Ultra Premium Sauce pan",
+      "productType": "cookware",
+      "sourceUrl": "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-sauce-pan",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [
+        "14 CM",
+        "16 CM",
+        "18 CM"
+      ],
+      "sourceTags": [
+        "cookware",
+        "induction cookware",
+        "kadai",
+        "sauce pan",
+        "stainless steel",
+        "stew pan",
+        "triply"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-10685099704623.webp",
+          "storageKey": "products/mr-cook/mrcook-10685099704623.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/trinexSAUCEPAN2.jpg?v=1752816265",
+          "alt": "Tri-Nex 3 Layer Ultra Premium Sauce pan — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 850,
+          "height": 850
+        }
+      ],
+      "sourceRecordIds": [
+        "10685099704623"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/tri-nex-3-layer-ultra-premium-sauce-pan"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": null,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    },
+    {
+      "sourceId": "9063706919215",
+      "slug": "unirize-750-watt-premium-dry-iron",
+      "sourceName": "Unirize 750 Watt Premium Dry Iron",
+      "displayName": "Unirize 750 Watt Premium Dry Iron",
+      "productType": "Iron",
+      "sourceUrl": "https://www.buyunited.in/products/unirize-750-watt-premium-dry-iron",
+      "sourceCheckedAt": "2026-12-14T14:02:54Z",
+      "variantOptions": [],
+      "sourceTags": [
+        "Appliances",
+        "irons"
+      ],
+      "images": [
+        {
+          "localUrl": "/media/products/mr-cook/mrcook-9063706919215.webp",
+          "storageKey": "products/mr-cook/mrcook-9063706919215.webp",
+          "sourceUrl": "https://cdn.shopify.com/s/files/1/0748/1887/9791/files/PREMIUMIRONPNG.png?v=1695375929",
+          "alt": "Unirize 750 Watt Premium Dry Iron — official product image",
+          "role": "primary",
+          "exactModelMatch": true,
+          "rightsBasis": "Official Mr. Cook storefront product image; original source URL retained for provenance.",
+          "verifiedAt": "2026-12-14T14:02:54Z",
+          "sortOrder": 0,
+          "width": 449,
+          "height": 339
+        }
+      ],
+      "sourceRecordIds": [
+        "9063706919215"
+      ],
+      "sourceUrls": [
+        "https://www.buyunited.in/products/unirize-750-watt-premium-dry-iron"
+      ],
+      "verifiedFacts": {
+        "capacityValue": null,
+        "capacityUnit": null,
+        "material": null,
+        "inductionCompatible": "unknown",
+        "powerWatts": 750,
+        "diameterCm": null,
+        "burnerCount": null
+      }
+    }
+  ]
+}

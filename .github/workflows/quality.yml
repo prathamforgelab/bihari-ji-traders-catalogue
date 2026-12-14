@@ -38,11 +38,26 @@ jobs:
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145418_adorable_vin_gonzales/migration.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261205145633_seed-hawkins-catalogue/migration.sql
           psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
+          source_count_before="$(psql "$DATABASE_URL" -At -c 'SELECT COUNT(*) FROM products')"
+          test "$source_count_before" = "584"
+          psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214020000_mrcook_catalogue/migration.sql
           count="$(psql "$DATABASE_URL" -At -c 'SELECT COUNT(*) FROM products')"
-          test "$count" = "584"
+          test "$count" = "675"
+          source_count_after="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM products WHERE brand <> 'Mr. Cook'")"
+          test "$source_count_after" = "584"
+          mrcook_count="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM products WHERE brand = 'Mr. Cook'")"
+          test "$mrcook_count" = "91"
+          mrcook_published_count="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM products WHERE brand = 'Mr. Cook' AND visibility = 'published'")"
+          test "$mrcook_published_count" = "88"
+          mrcook_draft_count="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM products WHERE brand = 'Mr. Cook' AND visibility = 'draft'")"
+          test "$mrcook_draft_count" = "3"
+          mrcook_image_count="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM product_images i JOIN products p ON p.id = i.product_id WHERE p.brand = 'Mr. Cook'")"
+          test "$mrcook_image_count" = "88"
+          mrcook_mrp_count="$(psql "$DATABASE_URL" -At -c "SELECT COUNT(*) FROM products WHERE brand = 'Mr. Cook' AND mrp_paise IS NOT NULL")"
+          test "$mrcook_mrp_count" = "0"
           brand_count="$(psql "$DATABASE_URL" -At -c 'SELECT COUNT(*) FROM brands')"
           test "$brand_count" = "6"
-          echo "Verified 584 Hawkins products and 6 seeded brands in the disposable database."
+          echo "Verified 584 existing products are preserved, 91 Mr. Cook families were added (88 image-backed, 3 drafts), and 6 brands exist in the disposable database."
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test

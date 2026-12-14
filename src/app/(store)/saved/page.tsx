@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart, Trash2, ArrowRight } from "lucide-react";
 import { useSavedShortlist } from "@/components/SavedShortlistContext";
+import { getPublicModelReference } from "@/lib/format";
 
 export default function SavedShortlistPage() {
   const { items, toggleSaved, clearSaved } = useSavedShortlist();
@@ -18,7 +19,7 @@ export default function SavedShortlistPage() {
               Saved Product Shortlist
             </h1>
             <p className="mt-1 text-sm text-stone-600">
-              Keep track of Hawkins model codes you want to compare or ask Bihari Ji Traders about. Saved locally in your browser.
+              Keep products you want to compare or ask Bihari Ji Traders about in a local browser shortlist.
             </p>
           </div>
 
@@ -54,9 +55,7 @@ export default function SavedShortlistPage() {
                     ) : null}
                   </div>
                   <div className="min-w-0 flex-1">
-                    <span className="inline-block rounded bg-red-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#B91C1C]">
-                      {item.modelCode}
-                    </span>
+                    {getPublicModelReference(item.brand, item.modelCode) && <span className="inline-block rounded bg-red-50 px-1.5 py-0.5 font-mono text-[10px] font-bold text-[#B91C1C]">{getPublicModelReference(item.brand, item.modelCode)}</span>}
                     <p className="mt-1 text-xs font-medium text-stone-500">
                       {item.brand}
                     </p>

@@ -2,7 +2,7 @@
 
 A responsive, fast-loading English-language public product showcase for **Bihari Ji Traders** (`69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh, India` • Hours: `12 PM – 10 PM` • Domain: `https://biharijitraders.com`).
 
-Showcases verified product information from **Hawkins Cookers Limited** across **Hawkins**, **Futura**, **Miss Mary**, **Quik**, and universal spares across seven categories. A separate **Mr. Cook** brand space remains empty until product details and image permissions are verified: **Pressure Cookers**, **Cookware**, **Kitchen Electricals**, **Gas Stoves**, **Accessories and Spare Parts**, **Gift Sets and Multi-Packs**, and **Glassware**.
+Showcases product information from **Hawkins**, **Futura**, **Miss Mary**, **Quik**, and **Mr. Cook**, plus universal spares across seven categories. The development branch contains 91 normalized Mr. Cook product families from 95 official storefront listings. 88 have exact, source-linked primary images; three remain drafts because an exact image was not present in the official source. Storefront selling prices are excluded and no MRP is inferred.
 
 Built strictly as a public product showcase — **no customer login or registration, no inventory/availability system, no shopping cart, no checkout, and no fake discounts or crossed-out pricing**. Owner-managed brand records drive brand cards, brand routes, product-entry options, and public brand filters.
 
@@ -13,7 +13,7 @@ Built strictly as a public product showcase — **no customer login or registrat
 - **Framework:** Next.js 16 (App Router, TypeScript, Server Components + ISR edge caching) + Tailwind CSS v4
 - **Hosting Platform:** Existing Netlify deployment using `@netlify/plugin-nextjs` and `netlify.toml`; migration is not yet complete and the current site remains the production rollback target.
 - **Database & ORM:** **Netlify Database (Managed Postgres)** via `@netlify/database` + Drizzle ORM (`drizzle-orm/netlify-db`)
-  - Schema and idempotent 584-product catalogue seed migrations live in `netlify/database/migrations/` and are applied automatically on Netlify deploys
+  - The original 584-product catalogue seed is preserved. The development branch adds an additive migration for 91 Mr. Cook product families; production remains on its existing 584-product database until the separate migration release is approved.
   - Local development uses `netlify dev` (embedded local Postgres persisted under `.netlify/`, ignored by git)
 - **Media Storage & Optimization:**
   - Bundled verified catalogue photography: `public/media/products/**` and `public/media/categories/**` served via Netlify Edge CDN (`Cache-Control: public, max-age=31536000, immutable` in `netlify.toml`)
@@ -53,7 +53,7 @@ Built strictly as a public product showcase — **no customer login or registrat
    npx netlify-cli db status
    ```
 
-   `netlify/database/migrations/` creates the Postgres schema and seeds all 584 verified Hawkins products (keeping `LIDSST20` in `draft` review status until an accurate official image is supplied).
+   The migration set preserves the original 584 products, keeps `LIDSST20` in draft review status, and adds 91 Mr. Cook families on this branch. Three Mr. Cook products without exact source images remain drafts. No storefront selling price is imported as MRP.
 
 4. **Start local dev server with Netlify Database**
 
@@ -128,13 +128,13 @@ Set production environment variables in Netlify:
 
 ---
 
-## Bihari Ji Traders 2.0 (in progress)
+## Bihari Ji Traders 2.0 development branch
 
 The redesign and migration work is on the separate development branch [feat/bihari-ji-traders-2.0](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/tree/feat/bihari-ji-traders-2.0). The showcase remains non-commerce: no cart, checkout, payments, or customer registration.
 
-The branch adds a responsive product-led homepage, frosted navigation, a mobile bottom bar, theme switching, and a Mr. Cook brand route. The Mr. Cook catalogue intentionally stays empty until its models, specifications, prices, and image permissions are verified.
+The branch adds a responsive product-led homepage, frosted navigation, a mobile bottom bar, theme switching, and an initial Mr. Cook catalogue. The product manifest stores source names, official listing URLs, exact variant options, structured specifications, and optimized primary images without store prices or copied marketing descriptions. Internal source IDs are not shown as manufacturer model codes. The project owner confirms that written permission to use United Metalik product images is held; the permission document is not stored in this repository.
 
-Netlify, all 584 Hawkins products, existing migrations, and current media remain in place for rollback. Do not treat this branch as deployed or remove Netlify configuration until the source backup, Neon restore comparison, Cloudflare Worker preview, image migration, and browser checks pass.
+Netlify, the live 584 product records, existing migrations, and current media remain in place for rollback. The new migration has not been applied to production. Do not remove Netlify configuration or switch traffic until the source backup, Neon restore comparison, Cloudflare Worker preview, image rights review, and browser checks pass.
 
 See the [Cloudflare and Neon migration runbook](docs/CLOUDFLARE-NEON-DEPLOYMENT.md) for current free-tier constraints and the backup, restore, verification, and cutover gates. The safe backup entry point is:
 

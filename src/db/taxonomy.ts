@@ -23,7 +23,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "pressure-cookers",
     name: "Pressure Cookers",
     description:
-      "Inside-fitting safety lid pressure cookers across Hawkins Classic, Contura, Instaa, Hevibase, Stainless Steel, Tri-Ply, Futura, Miss Mary, Quik, and Bigboy lines.",
+      "Pressure cookers across Hawkins, Futura, Miss Mary, Quik, and Mr. Cook ranges, with manufacturer-listed capacities, materials, and compatibility where available.",
     imageUrl: "/media/categories/pressure-cookers.webp",
     sortOrder: 1,
   },
@@ -32,7 +32,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "cookware",
     name: "Cookware",
     description:
-      "Tavas, frying pans, deep-fry pans, kadhais, handis, saucepans, cook-n-serve bowls, and casseroles in hard anodised, nonstick, ceramic, tri-ply stainless steel, cast iron, and die-cast.",
+      "Tavas, frying pans, kadhais, handis, saucepans, lunchware, bottles, cookware sets, and serving pieces from the listed brands.",
     imageUrl: "/media/categories/cookware.webp",
     sortOrder: 2,
   },
@@ -41,7 +41,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "kitchen-electricals",
     name: "Kitchen Electricals",
     description:
-      "Single and dual hob induction cooktops, infrared cooktops, electric kettles, smartpot electric cookers, and cold press juicers.",
+      "Induction cooktops, mixer grinders, irons, kettles, and other kitchen appliances from the listed brands.",
     imageUrl: "/media/categories/kitchen-electricals.webp",
     sortOrder: 3,
   },
@@ -50,7 +50,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "gas-stoves",
     name: "Gas Stoves",
     description:
-      "Fuel-efficient Hawkins domestic gas stoves engineered for reliable daily Indian cooking.",
+      "Domestic gas stoves from the listed brands, with burner and construction details shown when verified.",
     imageUrl: "/media/categories/gas-stoves.webp",
     sortOrder: 4,
   },
@@ -59,7 +59,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "accessories-parts",
     name: "Accessories and Spare Parts",
     description:
-      "Genuine Hawkins gaskets, safety valves, vent weights, body handles, lids, idli stands, grids, separators, and kitchen tools.",
+      "Replacement parts and kitchen tools. Brand and compatibility details are shown only when verified.",
     imageUrl: "/media/categories/accessories-parts.webp",
     sortOrder: 5,
   },
@@ -68,7 +68,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "gift-sets",
     name: "Gift Sets and Multi-Packs",
     description:
-      "Curated cookware gift sets, multi-pan sets, and combo packs from Hawkins, Futura, and Quik.",
+      "Cookware sets and multi-piece kitchen collections from the listed brands.",
     imageUrl: "/media/categories/gift-sets.webp",
     sortOrder: 6,
   },
@@ -77,7 +77,7 @@ export const TAXONOMY_CATEGORIES: SeedCategory[] = [
     slug: "glassware",
     name: "Glassware",
     description:
-      "Borosilicate Potion Master glass kettles and serving jugs listed by Hawkins Cookers Limited.",
+      "Glassware and serving pieces from the listed brands.",
     imageUrl: "/media/categories/glassware.webp",
     sortOrder: 7,
   },
@@ -161,7 +161,7 @@ export const BRAND_OPTIONS: Array<{ slug: string; name: BrandName; summary: stri
     slug: "mr-cook",
     name: "Mr. Cook",
     summary:
-      "Brand catalogue maintained by Bihari Ji Traders. Product listings appear after model details and image permissions are verified.",
+      "Pressure cookers, cookware, and kitchen appliances from Mr. Cook, with source-linked details and images where available.",
   },
   {
     slug: "other-unbranded",

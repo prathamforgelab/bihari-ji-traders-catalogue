@@ -10,6 +10,15 @@ export type BrandName =
   | "Mr. Cook"
   | "Other/Unbranded";
 
+/** Mr. Cook Shopify record IDs are internal catalogue keys, not manufacturer model codes. */
+export function getPublicModelReference(
+  brand: string,
+  modelCode: string | null | undefined
+): string | null {
+  if (brand.trim().toLowerCase() === "mr. cook") return null;
+  return modelCode?.trim() || null;
+}
+
 export function formatInrFromPaise(paise: number | null | undefined): string | null {
   if (paise == null || !Number.isFinite(paise) || paise <= 0) return null;
   const rupees = paise / 100;
@@ -95,12 +104,16 @@ export function sanitizePhoneDigits(raw: string | null | undefined): string | nu
 export function buildWhatsAppProductUrl(params: {
   whatsappNumber: string | null | undefined;
   productName: string;
-  modelCode: string;
+  modelCode?: string | null;
   productUrl: string;
 }): string | null {
   const digits = sanitizePhoneDigits(params.whatsappNumber);
   if (!digits) return null;
-  const message = `Hello Bihari Ji Traders, I would like information about ${params.productName} (Model: ${params.modelCode}).\nProduct page: ${params.productUrl}`;
+  const modelReference = params.modelCode?.trim();
+  const productLabel = modelReference
+    ? `${params.productName} (Model: ${modelReference})`
+    : params.productName;
+  const message = `Hello Bihari Ji Traders, I would like information about ${productLabel}.\nProduct page: ${params.productUrl}`;
   return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
 }
 

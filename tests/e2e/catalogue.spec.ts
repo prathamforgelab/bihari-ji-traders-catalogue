@@ -120,7 +120,18 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
     await page.goto("/brand/mr-cook");
     await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
-    await expect(page.getByText(/Product models, specifications, prices, and images will appear here/i)).toBeVisible();
+    await expect(page.getByRole("link", { name: /Mr\. Cook Silky Premium Pressure Cooker/i }).first()).toBeVisible();
+    await page.goto("/product/mr-cook-silky-premium-pressure-cooker");
+    await expect(page.getByRole("heading", { name: "Mr. Cook Silky Premium Pressure Cooker" })).toBeVisible();
+    await expect(page.getByText(/Model: MC-/)).toHaveCount(0);
+    await expect(page.getByText(/Official MRP not published/i)).toBeVisible();
+    const productLd = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const productJsonLd = productLd.map((entry) => JSON.parse(entry)).find((entry) => entry["@type"] === "Product");
+    expect(productJsonLd).toBeTruthy();
+    expect(productJsonLd).not.toHaveProperty("sku");
+    expect(productJsonLd).not.toHaveProperty("mpn");
+    const mrcookPurchaseControls = page.locator("button, a").filter({hasText:/add to cart|checkout|buy now|shopping cart/i});
+    await expect(mrcookPurchaseControls).toHaveCount(0);
   });
 
   test("normalized model search finds CL 50 -> CL50, product detail shows specs, manuals, comparison, and WhatsApp/Call", async ({
@@ -203,7 +214,7 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     // Empty search results state
     await page.goto("/catalogue?q=ZZZZ_NONEXISTENT_MODEL_999");
     await expect(
-      page.getByRole("heading", { name: /No matching Hawkins models found/i })
+      page.getByRole("heading", { name: /No matching products found/i })
     ).toBeVisible();
   });
 

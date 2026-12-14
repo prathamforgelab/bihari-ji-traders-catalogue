@@ -13,13 +13,13 @@ export const DEFAULT_SITE_SETTINGS: Omit<SiteSettingsRow, "updatedAt"> = {
   callNumber: "+91 9129897487",
   logoUrl: null,
   announcementText:
-    "Bihari Ji Traders — Official Hawkins, Futura, Miss Mary & Quik Product Catalogue • Kanpur Nagar",
-  heroTitle: "Explore the Complete Hawkins Kitchen Range",
+    "Bihari Ji Traders — Hawkins, Futura, Miss Mary, Quik & Mr. Cook Product Catalogue • Kanpur Nagar",
+  heroTitle: "Thoughtful essentials for every kitchen.",
   heroSubtitle:
-    "Browse pressure cookers, cookware, kitchen electricals, gas stoves, glassware, and genuine spare parts with verified specifications, official MRP, and product manuals.",
+    "Explore pressure cookers, cookware, appliances, and everyday kitchen tools. Product details are linked to their source and shown when verified.",
   heroCtaLabel: "Explore catalogue",
   aboutSummary:
-    "Bihari Ji Traders (69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh) serves household cooks and trade dealers with the complete product catalogue from Hawkins Cookers Limited.",
+    "Bihari Ji Traders in Danakhori, Kanpur Nagar, presents product information from Hawkins, Futura, Miss Mary, Quik, and Mr. Cook.",
   businessHours: "12 PM – 10 PM",
 };
 

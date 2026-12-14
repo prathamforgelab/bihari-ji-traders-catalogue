@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Heart, Flame, ImageOff } from "lucide-react";
 import type { CatalogProductCard } from "@/lib/catalog-queries";
-import { getDisplayMrp } from "@/lib/format";
+import { getDisplayMrp, getPublicModelReference } from "@/lib/format";
 import { useSavedShortlist } from "./SavedShortlistContext";
 
 interface ProductCardProps {
@@ -18,6 +18,10 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
   const saved = isSaved(product.id);
 
   const displayMrp = getDisplayMrp(product.mrpPaise, product.mrpStatus);
+  const publicModelReference = getPublicModelReference(
+    product.brand,
+    product.modelCode
+  );
 
   const quickSpec = [
     product.capacityValue && product.capacityUnit
@@ -45,15 +49,15 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
               id: product.id,
               slug: product.slug,
               displayName: product.displayName,
-              modelCode: product.modelCode,
+              modelCode: publicModelReference ?? "",
               brand: product.brand,
               imageUrl: product.primaryImageUrl,
             })
           }
           aria-label={
             saved
-              ? `Remove ${product.displayName} (${product.modelCode}) from saved shortlist`
-              : `Save ${product.displayName} (${product.modelCode}) to shortlist`
+              ? `Remove ${product.displayName} from saved shortlist`
+              : `Save ${product.displayName} to shortlist`
           }
           className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-stone-200 bg-white text-stone-500 transition hover:border-[#B91C1C]/40 hover:text-[#B91C1C]"
         >
@@ -72,10 +76,7 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
         {product.primaryImageUrl ? (
           <Image
             src={product.primaryImageUrl}
-            alt={
-              product.primaryImageAlt ||
-              `${product.displayName} (${product.modelCode})`
-            }
+            alt={product.primaryImageAlt || product.displayName}
             fill
             sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
             priority={priorityImage}
@@ -93,9 +94,11 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
       <div className="flex flex-1 flex-col justify-between gap-3 p-3.5 pt-2.5">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-1.5">
-            <span className="rounded bg-red-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C]">
-              {product.modelCode}
-            </span>
+            {publicModelReference && (
+              <span className="rounded bg-red-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#B91C1C]">
+                {publicModelReference}
+              </span>
+            )}
             {product.inductionCompatible === "true" && (
               <span className="inline-flex items-center gap-0.5 rounded bg-stone-100 px-1.5 py-0.5 text-[10px] font-medium text-stone-700">
                 <Flame className="h-3 w-3 text-amber-600" aria-hidden="true" />

@@ -19,7 +19,7 @@ export function ProductGallery({
 }: {
   images: GalleryImageItem[];
   productName: string;
-  modelCode: string;
+  modelCode?: string | null;
 }) {
   const [activeIndex, setActiveIndex] = useState(0);
 
@@ -31,7 +31,7 @@ export function ProductGallery({
           Verified product image pending
         </p>
         <p className="mt-1 max-w-xs text-xs text-stone-500">
-          Exact-model imagery for {productName} ({modelCode}) has not yet been verified.
+          Exact-model imagery for {productName}{modelCode ? ` (${modelCode})` : ""} has not yet been verified.
         </p>
       </div>
     );

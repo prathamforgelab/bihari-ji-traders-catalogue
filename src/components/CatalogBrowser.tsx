@@ -582,7 +582,7 @@ export function CatalogBrowser({
             <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-stone-300 bg-white px-6 py-16 text-center">
               <SearchX className="h-10 w-10 text-stone-400" aria-hidden="true" />
               <h2 className="mt-3 font-display text-lg font-bold text-stone-900">
-                No matching Hawkins models found
+                No matching products found
               </h2>
               <p className="mt-1.5 max-w-md text-sm text-stone-600">
                 Try clearing some attribute filters or searching by model code (such as{" "}

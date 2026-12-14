@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { getPublishedProductBySlug } from "@/lib/catalog-queries";
 import { getSiteSettings } from "@/lib/settings";
 import { ProductDetailView } from "@/components/ProductDetailView";
+import { getPublicModelReference } from "@/lib/format";
 
 export const revalidate = 300;
 
@@ -16,12 +17,13 @@ export async function generateMetadata({
   if (!detail) return { title: "Product Not Found" };
 
   const { product, images } = detail;
+  const modelReference = getPublicModelReference(product.brand, product.modelCode);
   const title =
     product.seoTitle ||
-    `${product.displayName} (${product.modelCode}) — ${product.brand}`;
+    `${product.displayName}${modelReference ? ` (${modelReference})` : ""} — ${product.brand}`;
   const description =
     product.seoDescription ||
-    `Inspect verified specifications, warranty, manuals, and manufacturer MRP for ${product.displayName} (${product.modelCode}) at Bihari Ji Traders, Kanpur Nagar.`;
+    `Browse source-linked product details for ${product.displayName} by ${product.brand} at Bihari Ji Traders, Kanpur Nagar.`;
 
   return {
     title,

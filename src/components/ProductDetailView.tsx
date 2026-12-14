@@ -21,6 +21,7 @@ import {
   formatDisplayPhone,
   formatIsoDate,
   getDisplayMrp,
+  getPublicModelReference,
   safeJsonParse,
 } from "@/lib/format";
 import { ProductGallery } from "@/components/ProductGallery";
@@ -40,6 +41,10 @@ export function ProductDetailView({
     detail;
 
   const displayMrp = getDisplayMrp(product.mrpPaise, product.mrpStatus);
+  const publicModelReference = getPublicModelReference(
+    product.brand,
+    product.modelCode
+  );
   const features = safeJsonParse<string[]>(product.featuresJson, []);
   const tags = safeJsonParse<string[]>(product.tagsJson, []);
   const includedItems = safeJsonParse<string[]>(product.includedItemsJson, []);
@@ -51,7 +56,7 @@ export function ProductDetailView({
   const whatsappUrl = buildWhatsAppProductUrl({
     whatsappNumber: settings.whatsappNumber,
     productName: product.displayName,
-    modelCode: product.modelCode,
+    modelCode: publicModelReference,
     productUrl: canonicalProductUrl,
   });
   const telUrl = buildTelUrl(settings.callNumber);
@@ -59,10 +64,11 @@ export function ProductDetailView({
 
   // Manufacturer Specifications Table (strictly separated from editorial guidance)
   const coreSpecs: Array<{ label: string; value: string }> = [
-    { label: "Model Code", value: product.modelCode },
     { label: "Brand", value: product.brand },
     { label: "Category", value: category.name },
   ];
+  if (publicModelReference)
+    coreSpecs.unshift({ label: "Model Code", value: publicModelReference });
   if (subcategory) coreSpecs.push({ label: "Series", value: subcategory.name });
   if (product.productType)
     coreSpecs.push({ label: "Product Type", value: product.productType });
@@ -154,8 +160,9 @@ export function ProductDetailView({
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.displayName,
-    sku: product.modelCode,
-    mpn: product.modelCode,
+    ...(publicModelReference
+      ? { sku: publicModelReference, mpn: publicModelReference }
+      : {}),
     brand: {
       "@type": "Brand",
       name: product.brand,
@@ -167,7 +174,7 @@ export function ProductDetailView({
     ),
     description:
       product.buyingGuidance ||
-      `${product.displayName} (${product.modelCode}) by ${product.brand}.`,
+      `${product.displayName} by ${product.brand}.`,
   };
 
   const breadcrumbJsonLd = {
@@ -252,7 +259,7 @@ export function ProductDetailView({
               )}
               <li aria-hidden="true">/</li>
               <li className="font-medium text-stone-900">
-                {product.displayName} ({product.modelCode})
+                {product.displayName}
               </li>
             </ol>
           </nav>
@@ -267,7 +274,7 @@ export function ProductDetailView({
             <ProductGallery
               images={images}
               productName={product.displayName}
-              modelCode={product.modelCode}
+              modelCode={publicModelReference}
             />
           </div>
 
@@ -281,9 +288,11 @@ export function ProductDetailView({
                 >
                   {product.brand}
                 </Link>
-                <span className="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-xs font-bold text-[#B91C1C]">
-                  Model: {product.modelCode}
-                </span>
+                {publicModelReference && (
+                  <span className="rounded-md border border-red-200 bg-red-50 px-2.5 py-1 font-mono text-xs font-bold text-[#B91C1C]">
+                    Model: {publicModelReference}
+                  </span>
+                )}
                 {product.inductionCompatible === "true" && (
                   <span className="inline-flex items-center gap-1 rounded-md border border-amber-200 bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900">
                     <Flame className="h-3.5 w-3.5 text-amber-600" aria-hidden="true" />
@@ -308,7 +317,7 @@ export function ProductDetailView({
                     id: product.id,
                     slug: product.slug,
                     displayName: product.displayName,
-                    modelCode: product.modelCode,
+                    modelCode: publicModelReference ?? "",
                     brand: product.brand,
                     imageUrl: images[0]?.url ?? null,
                   }}
@@ -664,7 +673,7 @@ export function ProductDetailView({
                       Attribute
                     </th>
                     <th className="bg-red-50/60 px-3 py-2.5 font-bold text-stone-900">
-                      {product.displayName} ({product.modelCode})
+                      {product.displayName}
                     </th>
                     {comparisonModels.map((rm) => (
                       <th key={rm.id} className="px-3 py-2.5 font-semibold text-stone-800">
@@ -672,7 +681,7 @@ export function ProductDetailView({
                           href={`/product/${rm.slug}`}
                           className="hover:text-[#B91C1C] hover:underline"
                         >
-                          {rm.displayName} ({rm.modelCode})
+                          {rm.displayName}
                         </Link>
                       </th>
                     ))}

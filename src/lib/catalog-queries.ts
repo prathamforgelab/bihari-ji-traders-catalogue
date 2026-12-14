@@ -25,7 +25,7 @@ import {
   type ProductManualRow,
 } from "@/db";
 import { getBrandBySlug } from "@/lib/brand-queries";
-import { normalizeModelCode } from "@/lib/format";
+import { getPublicModelReference, normalizeModelCode } from "@/lib/format";
 
 function visibleBrandCondition(): SQL {
   return sql`EXISTS (
@@ -386,6 +386,7 @@ export async function searchCatalog(filters: CatalogFilters): Promise<{
     const img = primaryImageMap.get(r.id);
     return {
       ...r,
+      modelCode: getPublicModelReference(r.brand, r.modelCode) ?? "",
       primaryImageUrl: img?.url ?? null,
       primaryImageAlt: img?.alt ?? null,
       primaryImageWidth: img?.width ?? null,
@@ -607,6 +608,7 @@ export async function getPublishedProductBySlug(
       const img = relImgMap.get(r.id);
       return {
         ...r,
+        modelCode: getPublicModelReference(r.brand, r.modelCode) ?? "",
         primaryImageUrl: img?.url ?? null,
         primaryImageAlt: img?.alt ?? null,
         primaryImageWidth: img?.width ?? null,

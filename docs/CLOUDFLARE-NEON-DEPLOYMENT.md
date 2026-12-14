@@ -78,11 +78,12 @@ For the empty Neon target, restore the PostgreSQL dump using Neon's direct (unpo
 
 The verifier compares row counts and stable SHA-256 fingerprints and expects 584 product rows by default. Set EXPECTED_PRODUCTS only if a verified source backup proves a different count is correct. Do not continue if any table or media hash differs.
 
-After the imported database passes parity, apply the additive brand registry migration to the isolated Neon target before previewing the updated app:
+After the imported database passes parity at 584 products, apply the additive brand registry migration and then the Mr. Cook catalogue migration to the isolated Neon target before previewing the updated app. The project owner confirms written permission to use the United Metalik product images; retain the permission document outside Git and confirm it remains valid for the intended public site:
 
     psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
+    psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214020000_mrcook_catalogue/migration.sql
 
-This creates six initial brand records and does not alter product rows. Recheck that the target still has 584 product rows. Do not apply this migration to the live source database during the comparison stage.
+The brand migration seeds six brands. The Mr. Cook migration is additive: it retains all 584 restored product rows and adds 91 normalized families, including 88 image-backed public entries and three drafts that need exact imagery. The development target should then contain 675 product rows. Check MRP fields remain empty for these new products. Do not apply either migration to the live source database during the comparison stage.
 
 ## Worker configuration and release gate
 
