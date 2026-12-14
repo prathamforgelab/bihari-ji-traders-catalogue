@@ -25,10 +25,9 @@ async function main() {
     throw new Error("Usage: tsx scripts/backup-netlify-blobs.ts <destination>");
   }
 
-  const siteID = process.env.NETLIFY_SITE_ID?.trim();
-  const token = process.env.NETLIFY_AUTH_TOKEN?.trim();
-  if (!siteID || !token) {
-    throw new Error("NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN are required.");
+  const exportMode = process.env.NETLIFY_BLOBS_EXPORT?.trim();
+  if (exportMode !== "skip" && exportMode !== "export") {
+    throw new Error("Set NETLIFY_BLOBS_EXPORT to 'skip' or 'export' explicitly.");
   }
 
   const destination = path.resolve(destinationArg);
@@ -36,6 +35,29 @@ async function main() {
     throw new Error(`Backup destination already exists: ${destination}`);
   }
   await mkdir(destination, { recursive: true });
+
+  if (exportMode === "skip") {
+    const manifest = {
+      store: "bihariji-media",
+      exportedAt: new Date().toISOString(),
+      exportStatus: "skipped",
+      reason: "Operator selected skip; the Netlify store was not queried.",
+      objectCount: null,
+      objects: [],
+    };
+    await writeFile(
+      path.join(destination, "manifest.json"),
+      JSON.stringify(manifest, null, 2) + "\n",
+    );
+    console.log(`Skipped Netlify Blob store query; wrote manifest to ${destination}`);
+    return;
+  }
+
+  const siteID = process.env.NETLIFY_SITE_ID?.trim();
+  const token = process.env.NETLIFY_AUTH_TOKEN?.trim();
+  if (!siteID || !token) {
+    throw new Error("NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN are required when NETLIFY_BLOBS_EXPORT=export.");
+  }
 
   const store = getStore({
     name: "bihariji-media",
@@ -72,6 +94,7 @@ async function main() {
   const manifest = {
     store: "bihariji-media",
     exportedAt: new Date().toISOString(),
+    exportStatus: "exported",
     objectCount: entries.length,
     objects: entries,
   };
