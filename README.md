@@ -134,6 +134,8 @@ The redesign and migration work is on the separate development branch [feat/biha
 
 The branch adds a responsive product-led homepage, frosted navigation, a mobile bottom bar, theme switching, and an initial Mr. Cook catalogue. The product manifest stores source names, official listing URLs, exact variant options, structured specifications, and optimized primary images without store prices or copied marketing descriptions. Internal source IDs are not shown as manufacturer model codes. The project owner confirms that written permission to use United Metalik product images is held; the permission document is not stored in this repository.
 
+Application-code verification at [`9ac546a`](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/commit/9ac546a01884ead38646389686b79bc7eaa59817), [GitHub Actions run 49375402276](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49375402276): lint, type checking, 19 unit tests, production and Cloudflare Worker builds, Workers Free dry-run limits, disposable-database migration checks, and Playwright all passed (15 passed; one project skipped). Playwright checks mobile widths from 320 px through 430 px plus tablet and desktop layouts.
+
 Netlify, the live 584 product records, existing migrations, and current media remain in place for rollback. The new migration has not been applied to production. Do not remove Netlify configuration or switch traffic until the source backup, Neon restore comparison, Cloudflare Worker preview, image rights review, and browser checks pass.
 
 See the [Cloudflare and Neon migration runbook](docs/CLOUDFLARE-NEON-DEPLOYMENT.md) for current free-tier constraints and the backup, restore, verification, and cutover gates. The safe backup entry point is:

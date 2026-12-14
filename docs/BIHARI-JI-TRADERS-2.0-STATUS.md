@@ -31,9 +31,9 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 ## Verification
 
-Previous GitHub Actions run [49274809703](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49274809703), on revision `16abe2600ede75951ff83f246da43d90777fd123`, passed the 584-product baseline, lint, type checking, 15 unit tests, Next.js production build, OpenNext Worker build, Wrangler's Workers Free dry-run checks, and Playwright (15 passed; one configured project skipped). On this working copy, lint, type checking, all 18 unit tests, and the Next.js production build pass. Local Playwright reached the homepage and basic admin security checks (4 passed, 10 database-backed failures, 2 skipped); this environment has no database connection, so the database-backed browser checks require the disposable PostgreSQL CI run. The updated CI run is pending the branch push.
+GitHub Actions run [49375402276](https://github.com/prathamforgelab/bihari-ji-traders-catalogue/actions/runs/49375402276), on revision `9ac546a01884ead38646389686b79bc7eaa59817`, passed all gates: the disposable PostgreSQL seed preserved all 584 original rows and verified the 91 Mr. Cook families (88 image-backed, three drafts); lint, type checking, all 19 unit tests, the Next.js production build, OpenNext Worker compatibility, the Wrangler Workers Free dry run, and Playwright (15 passed; one configured project skipped). Playwright verified catalogue views, owner-only access, 320/360/390/430 px mobile widths, 768/1024 px tablet widths, and 1280 px desktop layout. Local Playwright cannot run the database-backed checks without a local database; CI supplies a disposable PostgreSQL database.
 
-The Wrangler dry-run reported 6,698.01 KiB uncompressed (1,361.23 KiB gzip). The CI guard counted 2,701 static assets. The 64 MiB Worker, 20,000-file, and 25 MiB per-file checks passed. This was a non-deploying dry run; it does not measure live Worker CPU, Neon storage/egress, or production runtime behavior.
+The Wrangler dry run reported 6,700.76 KiB uncompressed (1,362.81 KiB gzip), and CI counted 2,789 static assets. The 64 MiB Worker, 20,000-file, and 25 MiB per-file checks passed. This was a non-deploying dry run; it does not measure live Worker CPU, Neon storage/egress, or production runtime behavior.
 
 ## Remaining migration gates
 
