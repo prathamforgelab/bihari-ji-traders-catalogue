@@ -22,22 +22,31 @@ Provider references:
 - [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 - [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
 - [Neon plans and quotas](https://neon.com/pricing)
+- [Netlify Database backup and recovery](https://docs.netlify.com/build/data-and-storage/netlify-database/backup-and-recovery/)
+- [Netlify Database access control](https://docs.netlify.com/build/data-and-storage/netlify-database/access-control/)
+- [Netlify Database CLI reference](https://docs.netlify.com/build/data-and-storage/netlify-database/cli/)
 - [Cloudflare R2 pricing and subscription requirements](https://developers.cloudflare.com/r2/pricing/)
 
 ## Before migration
 
 1. Check out the development branch and install dependencies.
-2. Establish a secure, least-privilege, read-only export path to the Netlify production database. Do not enable production write access just to obtain a backup. Keep credentials out of source control.
+2. Obtain a production read-only PostgreSQL connection string through a Netlify role authorized to read production. The connected Netlify tool exposes project operations but no SQL query or portable database-export action; the dashboard shows provider restore points, not a downloadable dump. Netlify's interactive `database connect` CLI command targets local development, so do not treat it as a production export. Keep the "Allow personal access tokens full access to the production database" control disabled, and use a read-only connection with `pg_dump` from a protected terminal. Keep credentials out of source control.
 3. Verify the existing Neon Free project is empty, remains on Free, and uses the Singapore region. Do not enable a paid plan or perform a billing action.
 4. Do not restore over a database containing data. Keep the existing Netlify deployment and original data untouched while testing.
 
 ## Create a recoverable backup
 
-The backup includes a PostgreSQL custom-format dump, repository-tracked public media, and local data/uploads when present. The Netlify project dashboard currently reports that Netlify Blobs are not in use. However, the current backup script still invokes `backup-netlify-blobs.ts` for the hard-coded `bihariji-media` store and requires a Netlify site ID and token. Before running it, confirm that listing that store is read-only and will not create or alter a store. If the store is absent, update the backup script to record an empty media export or skip it safely; do not create or populate a store just to complete the backup. If existing objects are found, export every object and include a SHA-256 manifest.
+The backup includes a PostgreSQL custom-format dump, repository-tracked public media, and local data/uploads when present. The connected Netlify dashboard reports that Netlify Blobs are not in use. The backup scripts now require an explicit `NETLIFY_BLOBS_EXPORT=skip` or `NETLIFY_BLOBS_EXPORT=export` choice. For the current dashboard state, select `skip`; the script writes a manifest marked `skipped` without calling `getStore` or listing objects. This records that the store was not queried; it does not claim the store is empty. If the dashboard or application configuration later confirms Blob usage, select `export` and provide the Netlify site ID and token. The export reads each object and records its SHA-256 hash. Never create or populate a store just to complete a backup.
 
-    export SOURCE_DATABASE_URL='(Netlify PostgreSQL connection string)'
+    export SOURCE_DATABASE_URL='(Netlify production read-only PostgreSQL connection string)'
+    export NETLIFY_BLOBS_EXPORT=skip
+    bash scripts/backup-catalogue.sh
+
+If Netlify Blobs are confirmed in use, choose `export` instead and provide the site ID and token through protected environment variables:
+
+    export NETLIFY_BLOBS_EXPORT=export
     export NETLIFY_SITE_ID='(Netlify project ID)'
-    export NETLIFY_AUTH_TOKEN='(Netlify token required by the current media-export script)'
+    export NETLIFY_AUTH_TOKEN='(Netlify token; never commit or print it)'
     bash scripts/backup-catalogue.sh
 
 The script requires pg_dump, psql, Node.js, and npm. Backups are written under local-backups/ by default. Store a copy outside the repository and verify SHA256SUMS before proceeding.
