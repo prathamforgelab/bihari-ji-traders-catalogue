@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BRAND_OPTIONS } from "@/db/taxonomy";
+import { getBrandBySlug, getPublicBrandOptions } from "@/lib/brand-queries";
 import {
   getPublishedCategoriesWithCounts,
   getDynamicFacets,
@@ -25,7 +25,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const brand = BRAND_OPTIONS.find((b) => b.slug === slug);
+  const brand = await getBrandBySlug(slug);
   if (!brand) return { title: "Brand Not Found" };
 
   return {
@@ -46,7 +46,10 @@ export default async function BrandPage({
 }) {
   const { slug } = await params;
   const sp = await searchParams;
-  const brandObj = BRAND_OPTIONS.find((b) => b.slug === slug);
+  const [brandObj, brandOptions] = await Promise.all([
+    getBrandBySlug(slug),
+    getPublicBrandOptions(),
+  ]);
   if (!brandObj) notFound();
 
   const q = strParam(sp, "q");
@@ -127,6 +130,7 @@ export default async function BrandPage({
         basePath={`/brand/${slug}`}
         lockedBrandSlug={slug}
         categories={categories}
+        brandOptions={brandOptions}
         facets={facets}
         items={results.items}
         total={results.total}

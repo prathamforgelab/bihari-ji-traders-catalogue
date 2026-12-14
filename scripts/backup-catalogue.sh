@@ -5,10 +5,20 @@ if [[ -z "${SOURCE_DATABASE_URL:-}" ]]; then
   echo "SOURCE_DATABASE_URL must point to the current Netlify PostgreSQL database." >&2
   exit 1
 fi
-if [[ -z "${NETLIFY_SITE_ID:-}" || -z "${NETLIFY_AUTH_TOKEN:-}" ]]; then
-  echo "NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN are required for the media export." >&2
-  exit 1
-fi
+case "${NETLIFY_BLOBS_EXPORT:-}" in
+  skip)
+    ;;
+  export)
+    if [[ -z "${NETLIFY_SITE_ID:-}" || -z "${NETLIFY_AUTH_TOKEN:-}" ]]; then
+      echo "NETLIFY_SITE_ID and NETLIFY_AUTH_TOKEN are required when exporting Netlify Blobs." >&2
+      exit 1
+    fi
+    ;;
+  *)
+    echo "Set NETLIFY_BLOBS_EXPORT to 'skip' or 'export' explicitly." >&2
+    exit 1
+    ;;
+esac
 
 timestamp="$(date -u +%Y%m%dT%H%M%SZ)"
 backup_directory="${1:-local-backups/bihari-ji-traders-$timestamp}"

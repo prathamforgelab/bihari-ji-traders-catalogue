@@ -9,6 +9,24 @@ import {
   uniqueIndex,
 } from "drizzle-orm/pg-core";
 
+export const brands = pgTable(
+  "brands",
+  {
+    id: text("id").primaryKey(),
+    slug: text("slug").notNull().unique(),
+    name: text("name").notNull(),
+    summary: text("summary").notNull().default(""),
+    sortOrder: integer("sort_order").notNull().default(0),
+    isVisible: boolean("is_visible").notNull().default(true),
+    createdAt: text("created_at").notNull().default(sql`CURRENT_TIMESTAMP::text`),
+    updatedAt: text("updated_at").notNull().default(sql`CURRENT_TIMESTAMP::text`),
+  },
+  (table) => [
+    uniqueIndex("idx_brands_name_lower").on(sql`lower(${table.name})`),
+    index("idx_brands_visible_sort").on(table.isVisible, table.sortOrder),
+  ]
+);
+
 export const categories = pgTable("categories", {
   id: text("id").primaryKey(),
   slug: text("slug").notNull().unique(),
@@ -305,6 +323,7 @@ export const importRuns = pgTable("import_runs", {
     .default(sql`CURRENT_TIMESTAMP::text`),
 });
 
+export type BrandRow = typeof brands.$inferSelect;
 export type CategoryRow = typeof categories.$inferSelect;
 export type SubcategoryRow = typeof subcategories.$inferSelect;
 export type ProductRow = typeof products.$inferSelect;

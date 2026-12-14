@@ -1,6 +1,6 @@
 # Cloudflare Workers and Neon migration runbook
 
-**Status:** preparation only. No production database, Cloudflare account, billing setting, or deployment was changed. Netlify remains the rollback target until the gates below pass.
+**Status:** preparation and isolated account setup only. No production database, Cloudflare setting, billing setting, or deployment was changed. An empty Neon Free project has been created in Singapore with Postgres only; it has no imported production data. Netlify remains the production rollback target until all migration gates pass.
 
 ## Target and compatibility
 
@@ -8,7 +8,7 @@ The current app is Next.js 16.5 with App Router, server components, route handle
 
 Neon PostgreSQL should connect through Cloudflare Hyperdrive. OpenNext's Drizzle guide requires a request-scoped Postgres client (maxUses: 1) rather than this repository's current module-level Netlify database client. The database adapter must be changed and exercised in the Worker runtime before removing Netlify database code.
 
-Cloudflare Workers Free currently documents 100,000 Worker requests per day, 10 ms CPU per invocation, 128 MiB memory, 50 subrequests per request, 100,000 Hyperdrive database statements per day, a 64 MiB uncompressed Worker script limit, and a 1-second startup limit. Compression does not count toward the script-size limit. Neon Free currently documents 100 projects, 10 branches per project, 100 compute-hours, 1 GB database storage per project, and 5 GB egress. These are provider quotas, not a guarantee that this application will fit them. CI runs Wrangler's non-deploying dry run and checks the bundle and static assets; preview still needs to measure CPU, query use, database size, and egress.
+As checked on 2026-12-14, Cloudflare Workers Free documents 100,000 Worker requests per day, 10 ms CPU per invocation, 128 MiB memory, 50 subrequests per request, 100,000 Hyperdrive statements per day, a 64 MiB uncompressed Worker script limit, and a 1-second startup limit. Neon Free documents $0 pricing with no credit card required, 100 projects, 10 branches per project, 100 compute-hours per month per project, 1 GB database storage per project, 5 GB egress per project, up to 2 CU, and scale-to-zero after 5 minutes of inactivity. The existing Neon project is on Free in Singapore. These provider quotas can change and do not guarantee that the application will fit them. CI runs Wrangler's non-deploying dry run and checks the bundle and static assets; preview still needs to measure CPU, query use, database size, and egress.
 
 Workers Free allows up to 20,000 static asset files per version, with a maximum individual file size of 25 MiB. Check the generated .open-next/assets count, not the repository file count. The catalog's existing product photos are tracked static assets.
 
@@ -21,24 +21,32 @@ Provider references:
 - [Cloudflare Neon and Hyperdrive integration](https://developers.cloudflare.com/workers/databases/third-party-integrations/neon/)
 - [Cloudflare Workers limits](https://developers.cloudflare.com/workers/platform/limits/)
 - [Cloudflare Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/)
-- [Neon plans and quotas](https://neon.com/faqs)
+- [Neon plans and quotas](https://neon.com/pricing)
+- [Netlify Database backup and recovery](https://docs.netlify.com/build/data-and-storage/netlify-database/backup-and-recovery/)
+- [Netlify Database access control](https://docs.netlify.com/build/data-and-storage/netlify-database/access-control/)
+- [Netlify Database CLI reference](https://docs.netlify.com/build/data-and-storage/netlify-database/cli/)
 - [Cloudflare R2 pricing and subscription requirements](https://developers.cloudflare.com/r2/pricing/)
 
 ## Before migration
 
 1. Check out the development branch and install dependencies.
-2. Obtain the existing Netlify database connection string, site ID, and a Netlify personal access token. Keep them in the shell environment or a local ignored environment file; never commit them.
-3. Create a new, empty Neon Free project and verify its storage allowance before importing. Do not enable a paid plan or add a billing method.
-4. Confirm that the target database is empty. Do not restore over a database containing user data.
-5. Keep the existing Netlify deployment and original data untouched while testing.
+2. Obtain a production read-only PostgreSQL connection string through a Netlify role authorized to read production. The connected Netlify tool exposes project operations but no SQL query or portable database-export action; the dashboard shows provider restore points, not a downloadable dump. Netlify's interactive `database connect` CLI command targets local development, so do not treat it as a production export. Keep the "Allow personal access tokens full access to the production database" control disabled, and use a read-only connection with `pg_dump` from a protected terminal. Keep credentials out of source control.
+3. Verify the existing Neon Free project is empty, remains on Free, and uses the Singapore region. Do not enable a paid plan or perform a billing action.
+4. Do not restore over a database containing data. Keep the existing Netlify deployment and original data untouched while testing.
 
 ## Create a recoverable backup
 
-The backup includes a PostgreSQL custom-format dump, every blob in the bihariji-media Netlify Blobs store with a SHA-256 manifest, tracked public/media, and local data/uploads when present. The output path is ignored by Git.
+The backup includes a PostgreSQL custom-format dump, repository-tracked public media, and local data/uploads when present. The connected Netlify dashboard reports that Netlify Blobs are not in use. The backup scripts now require an explicit `NETLIFY_BLOBS_EXPORT=skip` or `NETLIFY_BLOBS_EXPORT=export` choice. For the current dashboard state, select `skip`; the script writes a manifest marked `skipped` without calling `getStore` or listing objects. This records that the store was not queried; it does not claim the store is empty. If the dashboard or application configuration later confirms Blob usage, select `export` and provide the Netlify site ID and token. The export reads each object and records its SHA-256 hash. Never create or populate a store just to complete a backup.
 
-    export SOURCE_DATABASE_URL='(Netlify PostgreSQL connection string)'
+    export SOURCE_DATABASE_URL='(Netlify production read-only PostgreSQL connection string)'
+    export NETLIFY_BLOBS_EXPORT=skip
+    bash scripts/backup-catalogue.sh
+
+If Netlify Blobs are confirmed in use, choose `export` instead and provide the site ID and token through protected environment variables:
+
+    export NETLIFY_BLOBS_EXPORT=export
     export NETLIFY_SITE_ID='(Netlify project ID)'
-    export NETLIFY_AUTH_TOKEN='(Netlify personal access token)'
+    export NETLIFY_AUTH_TOKEN='(Netlify token; never commit or print it)'
     bash scripts/backup-catalogue.sh
 
 The script requires pg_dump, psql, Node.js, and npm. Backups are written under local-backups/ by default. Store a copy outside the repository and verify SHA256SUMS before proceeding.
@@ -51,18 +59,18 @@ Restore the dump into a disposable, empty PostgreSQL database first:
       --dbname="$RESTORE_TEST_DATABASE_URL" \
       local-backups/<backup-folder>/source.dump
 
-Restore the blob backup to a separate Netlify store for a non-destructive rehearsal:
+If an existing Netlify blob store is found, restore its backup to a separate test store for a non-destructive rehearsal:
 
     export NETLIFY_RESTORE_STORE='bihariji-media-restore-test'
     export RESTORE_CONFIRM=YES
     npx tsx scripts/restore-netlify-blobs.ts \
       local-backups/<backup-folder>/netlify-blobs
 
-The restore script verifies each media file's length and hash before writing. It does not delete unrelated keys. Keep the original store untouched until the migration has passed.
+The restore script verifies each media file's length and hash before writing. It does not delete unrelated keys. Keep any original store untouched until the migration has passed.
 
 ## Import and compare Neon
 
-For an empty Neon target, restore the PostgreSQL dump using Neon's direct (unpooled) connection string. Then compare every catalog, settings, owner, session, audit, and import table against the source:
+For the empty Neon target, restore the PostgreSQL dump using Neon's direct (unpooled) connection string. Then compare every catalog, settings, owner, session, audit, and import table against the source:
 
     export SOURCE_DATABASE_URL='(Netlify PostgreSQL connection string)'
     export TARGET_DATABASE_URL='(Neon direct PostgreSQL connection string)'
@@ -70,10 +78,16 @@ For an empty Neon target, restore the PostgreSQL dump using Neon's direct (unpoo
 
 The verifier compares row counts and stable SHA-256 fingerprints and expects 584 product rows by default. Set EXPECTED_PRODUCTS only if a verified source backup proves a different count is correct. Do not continue if any table or media hash differs.
 
+After the imported database passes parity, apply the additive brand registry migration to the isolated Neon target before previewing the updated app:
+
+    psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
+
+This creates six initial brand records and does not alter product rows. Recheck that the target still has 584 product rows. Do not apply this migration to the live source database during the comparison stage.
+
 ## Worker configuration and release gate
 
 1. CI currently installs pinned OpenNext 1.20.20 and Wrangler 4.148.0 into temporary tooling without changing the app dependency lockfile. Keep these versions pinned in the eventual deployment workflow or add them to the lockfile before enabling deployments.
-2. Configure a Hyperdrive binding to the Neon database using an unpooled Neon connection string. Add only secrets through Cloudflare's secret UI or CLI; keep IDs and secret values out of source control.
+2. Configure a Hyperdrive binding to the Neon database using an unpooled Neon connection string. Submit the database credential only after the user has confirmed the specific Neon-to-Cloudflare transfer; keep IDs and secret values out of source control.
 3. Use a request-scoped Drizzle/Postgres client. Run the adapter build and a Wrangler/Workers preview with the real app schema and restored data.
 4. Verify public pages, search, product detail, owner login, admin edits, image reads and uploads, backup/restore, cache headers, and 320/360/390/430 px plus tablet/desktop layouts.
 5. Measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count in a Workers preview. CI checks the 64 MiB uncompressed Worker script limit, 20,000 static asset count, and 25 MiB per asset using a non-deploying Wrangler dry run. Stop if the app needs a paid plan or exceeds the free allowances.

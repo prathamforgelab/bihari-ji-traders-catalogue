@@ -75,6 +75,7 @@ describe("Model code & brand classification", () => {
     expect(brandToSlug("Mr Cook")).toBe("mr-cook");
     expect(brandToSlug("Mr.Cook")).toBe("mr-cook");
     expect(slugToBrand("mr-cook")).toBe("Mr. Cook");
+    expect(brandToSlug("Sumeet Cookware")).toBe("sumeet-cookware");
   });
   it("normalizes model codes across spaces and hyphens", () => {
     expect(normalizeModelCode("CL 50")).toBe("CL50");

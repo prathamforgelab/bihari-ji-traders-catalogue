@@ -11,17 +11,12 @@ import {
 } from "@/lib/auth";
 import { listAdminProducts } from "@/lib/admin-queries";
 import { slugify } from "@/lib/format";
+import { isRegisteredBrandName } from "@/lib/brand-queries";
 
 const CreateProductSchema = z.object({
   displayName: z.string().min(2).max(240),
   sourceName: z.string().min(2).max(240).optional(),
-  brand: z.enum([
-    "Hawkins",
-    "Futura",
-    "Miss Mary",
-    "Quik",
-    "Other/Unbranded",
-  ]),
+  brand: z.string().trim().min(2).max(100),
   modelCode: z.string().min(1).max(60),
   categoryId: z.string().min(1),
   subcategoryId: z.string().nullable().optional(),
@@ -110,6 +105,9 @@ export async function POST(request: Request) {
   }
 
   const d = parsed.data;
+  if (!(await isRegisteredBrandName(d.brand))) {
+    return NextResponse.json({ error: "Choose a brand from the registered brand list." }, { status: 400 });
+  }
   const normalizedCode = d.modelCode.trim();
 
   const existingCode = await db

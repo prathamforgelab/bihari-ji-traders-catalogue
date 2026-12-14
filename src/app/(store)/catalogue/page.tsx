@@ -6,6 +6,7 @@ import {
   searchCatalog,
 } from "@/lib/catalog-queries";
 import { CatalogBrowser } from "@/components/CatalogBrowser";
+import { getPublicBrandOptions } from "@/lib/brand-queries";
 
 export const dynamic = "force-dynamic";
 
@@ -52,7 +53,7 @@ export default async function CataloguePage({
   const sort = strParam(sp, "sort") || "featured";
   const page = Math.max(parseInt(strParam(sp, "page") || "1", 10) || 1, 1);
 
-  const [categories, facets, results] = await Promise.all([
+  const [categories, facets, results, brandOptions] = await Promise.all([
     getPublishedCategoriesWithCounts(),
     getDynamicFacets({ categorySlug: category, brandSlug: brand }),
     searchCatalog({
@@ -69,6 +70,7 @@ export default async function CataloguePage({
       page,
       pageSize: 24,
     }),
+    getPublicBrandOptions(),
   ]);
 
   return (
@@ -99,6 +101,7 @@ export default async function CataloguePage({
       <CatalogBrowser
         basePath="/catalogue"
         categories={categories}
+        brandOptions={brandOptions}
         facets={facets}
         items={results.items}
         total={results.total}
