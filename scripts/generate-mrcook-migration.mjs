@@ -18,16 +18,18 @@ for (const product of manifest.products) {
     throw new Error(`Missing or duplicate internal source ID: ${product.sourceId}`);
   }
   sourceIds.add(product.sourceId);
-  if (!product.displayName || !product.sourceUrl?.startsWith("https://www.buyunited.in/products/")) {
-    throw new Error(`Missing product name or official source URL for source ID ${product.sourceId}`);
+  if (
+    !product.displayName ||
+    !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(product.slug || "") ||
+    !product.sourceUrl?.startsWith("https://www.buyunited.in/products/")
+  ) {
+    throw new Error(`Missing product name, valid official slug, or source URL for source ID ${product.sourceId}`);
   }
 }
 
 const esc = (value) => `'${String(value).replaceAll("'", "''")}'`;
 const sql = (value) => (value === null || value === undefined ? "NULL" : esc(value));
 const json = (value) => esc(JSON.stringify(value));
-const slugify = (value) => value.toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-");
-
 function categoryFor(product) {
   const text = `${product.productType || ""} ${product.displayName} ${product.sourceTags.join(" ")}`.toLowerCase();
   if (/pressure cooker|ezy\s*lock/.test(text)) return "cat-pressure-cookers";
@@ -97,7 +99,7 @@ const usedSlugs = new Set();
 for (const product of manifest.products) {
   const productId = `mrcook-${product.sourceId}`;
   const modelCode = `MC-${product.sourceId}`;
-  const baseSlug = slugify(product.displayName);
+  const baseSlug = product.slug;
   let slug = baseSlug;
   let suffix = 2;
   while (usedSlugs.has(slug)) slug = `${baseSlug}-${suffix++}`;

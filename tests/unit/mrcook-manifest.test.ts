@@ -12,6 +12,7 @@ const manifest = JSON.parse(
   products: Array<{
     sourceId: string;
     sourceRecordIds: string[];
+    slug: string;
     sourceUrl: string;
     displayName: string;
     verifiedFacts: {
@@ -45,6 +46,7 @@ describe("Mr. Cook source manifest", () => {
   it("keeps unique product families and excludes storefront prices and checkout data", () => {
     expect(manifest.products).toHaveLength(91);
     expect(new Set(manifest.products.map((product) => product.sourceId)).size).toBe(91);
+    expect(new Set(manifest.products.map((product) => product.slug)).size).toBe(91);
     expect(
       manifest.products.reduce((count, product) => count + product.sourceRecordIds.length, 0)
     ).toBe(95);
@@ -56,6 +58,21 @@ describe("Mr. Cook source manifest", () => {
         product.sourceUrl.startsWith("https://www.buyunited.in/products/")
       )
     ).toBe(true);
+  });
+
+  it("seeds each product with its canonical official product slug", () => {
+    const migration = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        "netlify/database/migrations/20261214020000_mrcook_catalogue/migration.sql"
+      ),
+      "utf8"
+    );
+    for (const product of manifest.products) {
+      expect(migration).toContain(
+        `VALUES ('mrcook-${product.sourceId}', '${product.slug}',`
+      );
+    }
   });
 
   it("uses exact, locally stored images and leaves missing-image records out of public listings", () => {
