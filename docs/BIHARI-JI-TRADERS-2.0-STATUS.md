@@ -17,14 +17,14 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 ## Data preservation and rollback
 
-- The original migration baseline remains in Git history. PR #1 merged the earlier redesign and migration-preparation work into `main`; this task has not deployed or removed the Netlify runtime.
+- The original migration baseline remains in Git history. PR #1 merged the earlier redesign; PR #2 has now merged the 2.0 implementation into `main`. Netlify auto-published the merged main revision as production deploy `6b1fd1eb5de3ae9ebe0d3879` on Dec 14, 2026 at 4:54 PM Asia/Kolkata. The Netlify runtime and rollback target remain active.
 - The Hawkins product manifest, seed migration, tracked media, Netlify configuration, and production database remain in place. The brand-registry migration is additive.
 - CI loads the checked-in seed into a disposable PostgreSQL database and asserts that all 584 Hawkins product records remain. This does not prove the live Netlify product count or a Neon restore.
-- The Netlify project database view showed 12 tables and 7,007 total rows; that total is not a product count. Netlify access is now connected for this session, but the connected tool exposes no production SQL query or portable database dump. Live product count and parity with the 584-row source manifest remain unverified.
-- Netlify reports daily and on-publish backups. Scheduled backups are retained for 3 days; on the Free plan, on-publish retention keeps the latest published deploy backup. The dashboard exposes restore actions, not a downloadable dump. The production full-access personal-token control remained off. No independent, checksum-verified export or restore has been completed.
+- The live Netlify database browser shows 12 tables, 584 rows in `products`, and 6 rows in `brands`. The additive migration is live and the Hawkins product count remains 584. The connected Netlify MCP has no SQL/export tool; the dashboard has a SQL console and masked read-only connection string, neither of which this session revealed or copied.
+- Netlify reports daily scheduled backups retained for 3 days and a backup for the latest production publish. The dashboard lists a Dec 14, 2026 4:54 PM Asia/Kolkata on-publish backup and restore controls, but no portable dump download. The production full-access personal-token control remained off. No independent, checksum-verified export or restore has been completed.
 - The Netlify Blobs panel reports that Blobs are not in use. Product media is tracked in the repository, and no separate Netlify Blob export was found. The backup scripts now require an explicit `skip` or `export` mode; `skip` writes a manifest without querying the store, while `export` requires the Netlify site ID and token.
 - A Neon project named `bihari-ji-traders-2-0` was created on the Free plan in AWS Asia Pacific 1 (Singapore), with Postgres only. It is empty; no production data has been imported. No paid plan or billing setup was activated.
-- Cloudflare account access was verified. This session has not created a Worker or Hyperdrive configuration, entered a Neon connection string into Cloudflare, or deployed anything.
+- Cloudflare account access was verified. This session has not created a Worker or Hyperdrive configuration, entered a Neon connection string into Cloudflare, or deployed a Cloudflare Worker.
 - The attached Mr. Cook PDF has 8 pages but no extractable text. Local file materialization failed because this workspace could not resolve the download host. Product codes, specifications, prices, and image reuse rights remain unverified; the Mr. Cook catalogue stays empty.
 
 ## Verification
@@ -35,7 +35,7 @@ The Wrangler dry-run reported 6,698.01 KiB uncompressed (1,361.23 KiB gzip). The
 
 ## Remaining migration gates
 
-- Establish a secure read-only route to export the live Netlify production database. The dashboard login alone did not provide this session with a database dump or query interface.
+- Use the masked Netlify production read-only connection string with `pg_dump` in a protected environment to create an independent export. This session did not reveal or copy the string, and no portable dump exists yet.
 - Create an independent database and media backup, record checksums, restore into Neon, and compare the live product table with all 584 source records before cutover.
 - Apply the additive brand-registry migration to the restored Neon database and verify the restored Hawkins catalogue.
 - Configure Cloudflare Hyperdrive for Neon and run a Workers preview against the restored data. No Neon credential has been sent to Cloudflare.
@@ -43,11 +43,11 @@ The Wrangler dry-run reported 6,698.01 KiB uncompressed (1,361.23 KiB gzip). The
 - Complete a manual assistive-technology review and a production-like upload/cache rehearsal.
 - Add Mr. Cook products only after model details are verified and permission to reuse product imagery is established.
 
-No production data was changed. No billing was activated, and no deployment was performed.
+Netlify auto-published PR #2 and applied the additive brand-registry migration; the live database still lists 584 products and now has 6 brand rows. No direct production SQL edits were made in this session. No billing was activated, and no Cloudflare deployment was performed.
 
 ## External configuration required
 
-- Netlify is connected for project and dashboard access, but the connected tool does not expose production SQL or database-export actions. A secure read-only production connection or portable dump is still required. Keep the full-access personal-token control off.
+- Netlify is connected for project and dashboard access. The dashboard exposes a masked production read-only connection string and SQL console; this session did not reveal or copy the string. The connected MCP has no database-export action, and a protected `pg_dump` is still required. Keep the full-access personal-token control off.
 - The new Neon Free project is ready for isolated restore and verification. The Cloudflare account is available, but Hyperdrive and Worker deployment are not configured.
 - User confirmation is required before the Neon database connection string is submitted to Cloudflare Hyperdrive.
 - Mr. Cook source details and product-image reuse permission are still needed before publishing that catalogue.
