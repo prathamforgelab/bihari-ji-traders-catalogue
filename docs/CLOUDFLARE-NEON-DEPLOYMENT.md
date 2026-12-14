@@ -1,6 +1,6 @@
 # Cloudflare Workers and Neon migration runbook
 
-**Status:** preparation and isolated account setup only. No production database, Cloudflare setting, billing setting, or deployment was changed. An empty Neon Free project has been created in Singapore with Postgres only; it has no imported production data. Netlify remains the production rollback target until all migration gates pass.
+**Status:** repository implementation and isolated Neon setup are complete. PR #2 has merged to `main`, and Netlify auto-published production deploy `6b1fd1eb5de3ae9ebe0d3879` on Dec 14, 2026 at 4:54 PM Asia/Kolkata. Its additive brand migration created `brands` with 6 seeded rows; the live `products` table still lists 584 rows. Netlify created an on-publish backup for that deploy. The Neon Free project remains empty. No Cloudflare setting, billing action, Hyperdrive binding, or Cloudflare deployment has been made. Netlify remains production and the rollback target until the remaining cutover gates pass.
 
 ## Target and compatibility
 
@@ -30,7 +30,7 @@ Provider references:
 ## Before migration
 
 1. Check out the development branch and install dependencies.
-2. Obtain a production read-only PostgreSQL connection string through a Netlify role authorized to read production. The connected Netlify tool exposes project operations but no SQL query or portable database-export action; the dashboard shows provider restore points, not a downloadable dump. Netlify's interactive `database connect` CLI command targets local development, so do not treat it as a production export. Keep the "Allow personal access tokens full access to the production database" control disabled, and use a read-only connection with `pg_dump` from a protected terminal. Keep credentials out of source control.
+2. Use the masked production read-only PostgreSQL connection string shown in Netlify's production database dashboard. The connected Netlify MCP exposes no database SQL/export operation. The dashboard has a table browser and SQL console, plus a read-only connection string, but no portable database-dump download; this session did not reveal or copy the string. Netlify's interactive `database connect` CLI command targets local development, so do not treat it as a production export. Keep the "Allow personal access tokens full access to the production database" control disabled, use only a read-only connection with `pg_dump` from a protected terminal, and keep credentials out of source control.
 3. Verify the existing Neon Free project is empty, remains on Free, and uses the Singapore region. Do not enable a paid plan or perform a billing action.
 4. Do not restore over a database containing data. Keep the existing Netlify deployment and original data untouched while testing.
 
