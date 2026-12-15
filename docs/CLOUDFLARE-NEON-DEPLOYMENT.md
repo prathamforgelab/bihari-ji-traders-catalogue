@@ -6,7 +6,7 @@
 
 The current app is Next.js 16.5 with App Router, server components, route handlers, PostgreSQL, and server-side image uploads. Cloudflare documents its OpenNext adapter as supporting these Next.js features on Workers. Cloudflare recommends vinext for new apps, but vinext is currently beta; OpenNext is the lower-risk adapter to evaluate for this existing app. Use OpenNext 1.20.20 or later for Next.js 16.5 and validate the whole app with a Workers runtime preview before any cutover.
 
-Neon PostgreSQL should connect through Cloudflare Hyperdrive. OpenNext's Drizzle guide requires a request-scoped Postgres client (maxUses: 1) rather than this repository's current module-level Netlify database client. The database adapter must be changed and exercised in the Worker runtime before removing Netlify database code.
+Neon PostgreSQL should connect through Cloudflare Hyperdrive. `src/db/index.ts` now selects an OpenNext request-scoped Drizzle/PostgreSQL client (`maxUses: 1`) when the Worker has a `HYPERDRIVE` binding and retains the Netlify adapter outside the Worker runtime. The binding is not configured yet, so the Hyperdrive path still needs a Workers preview against restored Neon data before removing Netlify database code.
 
 As checked on 2026-12-14, Cloudflare Workers Free documents 100,000 Worker requests per day, 10 ms CPU per invocation, 128 MiB memory, 50 subrequests per request, 100,000 Hyperdrive statements per day, a 64 MiB uncompressed Worker script limit, and a 1-second startup limit. Neon Free documents $0 pricing with no credit card required, 100 projects, 10 branches per project, 100 compute-hours per month per project, 1 GB database storage per project, 5 GB egress per project, up to 2 CU, and scale-to-zero after 5 minutes of inactivity. The existing Neon project is on Free in Singapore. These provider quotas can change and do not guarantee that the application will fit them. CI runs Wrangler's non-deploying dry run and checks the bundle and static assets; preview still needs to measure CPU, query use, database size, and egress.
 
@@ -87,8 +87,8 @@ The brand migration seeds six brands. The Mr. Cook migration is additive: it ret
 
 ## Worker configuration and release gate
 
-1. CI currently installs pinned OpenNext 1.20.20 and Wrangler 4.148.0 into temporary tooling without changing the app dependency lockfile. Keep these versions pinned in the eventual deployment workflow or add them to the lockfile before enabling deployments.
-2. Configure a Hyperdrive binding to the Neon database using an unpooled Neon connection string. Submit the database credential only after the user has confirmed the specific Neon-to-Cloudflare transfer; keep IDs and secret values out of source control.
+1. OpenNext 1.20.20 and Wrangler 4.148.0 are pinned in the dependency lockfile; CI builds with those pinned tools and runs Wrangler's dry run.
+2. After the user confirms the Neon-to-Cloudflare credential transfer, configure a Hyperdrive binding named `HYPERDRIVE` using an unpooled Neon connection string. Keep IDs and secret values out of source control.
 3. Use a request-scoped Drizzle/Postgres client. Run the adapter build and a Wrangler/Workers preview with the real app schema and restored data.
 4. Verify public pages, search, product detail, owner login, admin edits, image reads and uploads, backup/restore, cache headers, and 320/360/390/430 px plus tablet/desktop layouts.
 5. Measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count in a Workers preview. CI checks the 64 MiB uncompressed Worker script limit, 20,000 static asset count, and 25 MiB per asset using a non-deploying Wrangler dry run. Stop if the app needs a paid plan or exceeds the free allowances.

@@ -14,6 +14,7 @@ Development branch: `feat/bihari-ji-traders-2.0`
 - Tightened owner authentication and upload validation.
 - Added backup, media restore, database comparison, and migration-runbook tooling.
 - Added pinned OpenNext/Wrangler build checks and a Wrangler dry-run guard for Workers Free bundle and static-asset limits.
+- Added a request-scoped Drizzle/PostgreSQL adapter for Cloudflare Hyperdrive while retaining the Netlify database path for production rollback. OpenNext 1.20.20 and Wrangler 4.148.0 are pinned in the lockfile and used directly by CI.
 
 ## Data preservation and rollback
 
@@ -35,12 +36,14 @@ GitHub Actions run [49375402276](https://github.com/prathamforgelab/bihari-ji-tr
 
 The Wrangler dry run reported 6,700.76 KiB uncompressed (1,362.81 KiB gzip), and CI counted 2,789 static assets. The 64 MiB Worker, 20,000-file, and 25 MiB per-file checks passed. This was a non-deploying dry run; it does not measure live Worker CPU, Neon storage/egress, or production runtime behavior.
 
+Current adapter work on this branch passes `npm run typecheck`, `npm run lint`, the ordinary Next.js build, and the OpenNext 1.20.20 build. The local Node production server returned HTTP 200 for `/`. Wrangler 4.148.0's non-deploying dry run reported 6,657.79 KiB uncompressed (1,362.90 KiB gzip) and read 3,437 static assets. The Worker exposes no `HYPERDRIVE` binding yet, so this validates bundle compatibility and limits only; it does not exercise Neon queries.
+
 ## Remaining migration gates
 
 - Use the masked Netlify production read-only connection string with `pg_dump` in a protected environment to create an independent export. This session did not reveal or copy the string, and no portable dump exists yet.
 - Create an independent database and media backup, record checksums, restore into Neon, and compare the live product table with all 584 source records before cutover.
 - After the source/Neon parity check passes, apply the brand-registry migration and then the additive Mr. Cook migration to the isolated Neon database. Verify 675 total product rows, including all 584 source rows, 91 Mr. Cook families, 88 image-backed entries, and 3 drafts.
-- Configure Cloudflare Hyperdrive for Neon and run a Workers preview against the restored data. No Neon credential has been sent to Cloudflare.
+- After the Neon connection transfer is approved, configure the Worker's `HYPERDRIVE` binding and preview against restored data. The binding is not configured; the code path has passed the OpenNext build but has not exercised Neon queries.
 - Keep Netlify packages, configuration, migrations, and media paths until backup, restore, parity, runtime, and rollback checks pass.
 - Complete a manual assistive-technology review and a production-like upload/cache rehearsal.
 - Supply exact authorized imagery for Caldo, Economix, and Masterpress before publishing those three drafts; no exact image was found in the official sources checked on 2026-12-14.
