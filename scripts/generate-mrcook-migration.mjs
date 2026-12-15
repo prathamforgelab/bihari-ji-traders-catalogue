@@ -68,10 +68,13 @@ function facts(product) {
     capacityValue: sourceFacts.capacityValue ?? null,
     capacityUnit: sourceFacts.capacityUnit ?? null,
     material: sourceFacts.material ?? null,
+    finish: sourceFacts.finish ?? null,
+    colour: sourceFacts.colour ?? null,
     induction: sourceFacts.inductionCompatible ?? "unknown",
     powerWatts: sourceFacts.powerWatts ?? null,
     diameterCm: sourceFacts.diameterCm ?? null,
     burnerCount: sourceFacts.burnerCount ?? null,
+    baseThicknessMm: sourceFacts.baseThicknessMm ?? null,
   };
 }
 
@@ -116,35 +119,57 @@ for (const product of manifest.products) {
     variantOptions: product.variantOptions,
     sourceTags: product.sourceTags,
     verifiedFacts: product.verifiedFacts,
+    includedItems: product.includedItems ?? [],
+    warranty: product.warranty ?? null,
+    uncertainties: product.uncertainties ?? [],
     imageSources: product.images.map((image) => image.sourceUrl),
   };
+  const features = Array.isArray(product.features) ? product.features : [];
+  const includedItems = Array.isArray(product.includedItems) ? product.includedItems : [];
+  const warranty = product.warranty ?? null;
+  const reviewReason = visible
+    ? null
+    : (product.uncertainties?.[0] ||
+        `No exact-model image was present in the official source checked on ${manifest.sourceCheckedAt.slice(0, 10)}; kept as a draft.`);
   const productValues = [
     sql(productId), sql(slug), sql(product.sourceName), sql(product.displayName),
     sql("Mr. Cook"), sql(modelCode), sql(categoryFor(product)), sql(productTypeFor(product)),
-    json(product.sourceTags), json([]), sql(extracted.capacityValue),
-    sql(extracted.capacityUnit), sql(extracted.material), sql(extracted.induction),
+    json(product.sourceTags), json(features), json(includedItems),
+    sql(extracted.capacityValue), sql(extracted.capacityUnit), sql(extracted.material),
+    sql(extracted.finish), sql(extracted.colour), sql(extracted.induction),
     sql(extracted.powerWatts), sql(extracted.burnerCount), sql(extracted.diameterCm),
+    sql(extracted.baseThicknessMm),
+    sql(warranty?.duration ?? null), sql(warranty?.text ?? null), sql(warranty?.sourceUrl ?? null),
     sql("unpublished"), sql(product.sourceUrl), sql(product.sourceCheckedAt), json(raw),
     sql(visible ? "published" : "draft"),
-    sql(visible ? null : "No exact-model image was present in the official source checked on 2026-12-14; kept as a draft."),
+    sql(reviewReason),
     sql(`${product.displayName} — Mr. Cook | Bihari Ji Traders Kanpur`),
     sql(`Browse source-linked product details and available configurations for ${product.displayName} by Mr. Cook at Bihari Ji Traders, Kanpur Nagar.`),
   ];
-  statements.push(`INSERT INTO products (id, slug, source_name, display_name, brand, model_code, category_id, product_type, tags_json, features_json, capacity_value, capacity_unit, material, induction_compatible, power_watts, burner_count, diameter_cm, mrp_status, source_url, source_checked_at, source_raw_json, visibility, needs_review_reason, seo_title, seo_description) VALUES (${productValues.join(", ")}) ON CONFLICT (model_code) DO NOTHING;`);
+  statements.push(`INSERT INTO products (id, slug, source_name, display_name, brand, model_code, category_id, product_type, tags_json, features_json, included_items_json, capacity_value, capacity_unit, material, finish, colour, induction_compatible, power_watts, burner_count, diameter_cm, base_thickness_mm, warranty_duration, warranty_text, warranty_source_url, mrp_status, source_url, source_checked_at, source_raw_json, visibility, needs_review_reason, seo_title, seo_description) VALUES (${productValues.join(", ")}) ON CONFLICT (model_code) DO NOTHING;`);
 
-  const specs = product.variantOptions.map((value) => ({ label: "Available configuration", value }));
-  specs.forEach((spec, index) => {
+  const optionSpecs = (product.variantOptions || []).map((value) => ({ label: "Available configuration", value }));
+  optionSpecs.forEach((spec, index) => {
     statements.push(`INSERT INTO product_specs (id, product_id, label, value, source_url, verified_at, entry_origin, sort_order) VALUES (${sql(`${productId}-option-${index + 1}`)}, ${sql(productId)}, ${sql(spec.label)}, ${sql(spec.value)}, ${sql(product.sourceUrl)}, ${sql(product.sourceCheckedAt)}, 'official_source', ${index + 1}) ON CONFLICT (id) DO NOTHING;`);
   });
 
-  for (const image of product.images) {
+  const extraSpecs = Array.isArray(product.specs) ? product.specs : [];
+  extraSpecs.forEach((spec, index) => {
+    statements.push(`INSERT INTO product_specs (id, product_id, label, value, source_url, verified_at, entry_origin, sort_order) VALUES (${sql(`${productId}-spec-${index + 1}`)}, ${sql(productId)}, ${sql(spec.label)}, ${sql(spec.value)}, ${sql(product.sourceUrl)}, ${sql(product.sourceCheckedAt)}, 'official_source', ${100 + index + 1}) ON CONFLICT (id) DO NOTHING;`);
+  });
+
+  product.images.forEach((image, index) => {
     const localPath = path.join(root, "public", image.localUrl.replace(/^\//, ""));
     if (!fs.existsSync(localPath)) throw new Error(`Missing image asset: ${image.localUrl}`);
-    statements.push(`INSERT INTO product_images (id, product_id, url, storage_key, alt, role, exact_model_match, source_url, rights_basis, verified_at, sort_order, width, height) VALUES (${sql(`${productId}-primary-image`)}, ${sql(productId)}, ${sql(image.localUrl)}, ${sql(image.storageKey)}, ${sql(image.alt)}, 'primary', true, ${sql(image.sourceUrl)}, ${sql(image.rightsBasis)}, ${sql(image.verifiedAt)}, 0, ${sql(image.width)}, ${sql(image.height)}) ON CONFLICT (id) DO NOTHING;`);
-  }
+    const imageId = index === 0 ? `${productId}-primary-image` : `${productId}-image-${index + 1}`;
+    const role = image.role || (index === 0 ? "primary" : "alternate");
+    const sortOrder = typeof image.sortOrder === "number" ? image.sortOrder : index;
+    statements.push(`INSERT INTO product_images (id, product_id, url, storage_key, alt, role, exact_model_match, source_url, rights_basis, verified_at, sort_order, width, height) VALUES (${sql(imageId)}, ${sql(productId)}, ${sql(image.localUrl)}, ${sql(image.storageKey)}, ${sql(image.alt)}, ${sql(role)}, true, ${sql(image.sourceUrl)}, ${sql(image.rightsBasis)}, ${sql(image.verifiedAt)}, ${sql(sortOrder)}, ${sql(image.width)}, ${sql(image.height)}) ON CONFLICT (id) DO NOTHING;`);
+  });
 }
 
 statements.push(`COMMIT;`, "");
 fs.mkdirSync(path.dirname(outputPath), { recursive: true });
 fs.writeFileSync(outputPath, statements.join("\n"));
-console.log(`Wrote ${outputPath} (${manifest.products.length} families, ${manifest.products.filter((p) => p.images.length).length} image-backed).`);
+const totalImages = manifest.products.reduce((sum, p) => sum + p.images.length, 0);
+console.log(`Wrote ${outputPath} (${manifest.products.length} families, ${manifest.products.filter((p) => p.images.length).length} image-backed, ${totalImages} images).`);

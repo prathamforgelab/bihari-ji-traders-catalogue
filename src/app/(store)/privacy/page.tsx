@@ -16,7 +16,7 @@ export default function PrivacyPage() {
           Bihari Ji Traders operates this website purely as a product discovery catalogue. We do not run third-party advertising trackers, behavioral profiling scripts, or public user registration.
         </p>
         <p>
-          The optional Saved Shortlist utility stores your bookmarked product model codes exclusively inside your own browser&apos;s <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-xs">localStorage</code> and never transmits them to external servers.
+          The optional Product Basket and Saved Shortlist store your selected catalogue items exclusively inside your own browser&apos;s <code className="rounded bg-stone-100 px-1 py-0.5 font-mono text-xs">localStorage</code> and never transmit customer profiles or checkout details to external servers. Only stored item IDs are sent to our catalogue endpoint to verify that items remain published.
         </p>
         <p>
           Strictly necessary HTTP-only session cookies are used solely for authenticated access by the single store owner inside the private administration console.

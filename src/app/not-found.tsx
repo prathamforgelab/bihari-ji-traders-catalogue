@@ -10,7 +10,7 @@ export default function NotFound() {
         Catalogue Page Not Found
       </h1>
       <p className="mt-2 max-w-md text-sm text-stone-600">
-        This model may be unpublished, moved, or the URL may be mistyped. Browse the full Hawkins catalogue below.
+        This model may be unpublished, moved, or the URL may be mistyped. Browse the full kitchenware catalogue below.
       </p>
       <div className="mt-6 flex flex-wrap justify-center gap-3">
         <Link

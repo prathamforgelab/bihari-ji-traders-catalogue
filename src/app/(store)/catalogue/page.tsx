@@ -18,9 +18,9 @@ export async function generateMetadata({
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.trim() : "";
   return {
-    title: q ? `Search "${q}" — Full Catalogue` : "All Hawkins Products Catalogue",
+    title: q ? `Search "${q}" — Full Catalogue` : "All Kitchenware Products Catalogue",
     description:
-      "Search and filter the complete Bihari Ji Traders Hawkins, Futura, Miss Mary, and Quik product discovery catalogue in Kanpur Nagar, Uttar Pradesh.",
+      "Search and filter the complete Bihari Ji Traders kitchenware product discovery catalogue across Hawkins, Futura, Miss Mary, Quik, and Mr. Cook in Kanpur Nagar, Uttar Pradesh.",
     alternates: {
       canonical: "/catalogue",
     },
@@ -90,10 +90,10 @@ export default async function CataloguePage({
           </nav>
 
           <h1 className="font-display text-2xl font-extrabold tracking-tight text-stone-900 sm:text-3xl">
-            {q ? `Results for "${q}"` : "Complete Hawkins Product Catalogue"}
+            {q ? `Results for "${q}"` : "Complete Kitchenware Product Catalogue"}
           </h1>
           <p className="mt-1.5 max-w-2xl text-sm text-stone-600">
-            Browse every verified model across Hawkins, Futura, Miss Mary, Quik, Glassware, and universal spare parts — open to everyone without login.
+            Browse verified models across Hawkins, Futura, Miss Mary, Quik, Mr. Cook, Glassware, and universal spare parts — open to everyone without login.
           </p>
         </div>
       </div>

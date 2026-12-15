@@ -117,7 +117,18 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     const theme = page.getByRole("button", { name: /Color theme:/ });
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+    await expect(page.locator("html")).toHaveClass(/theme-dark/);
+    const footerBgDark = await page.locator("footer").evaluate((el) => getComputedStyle(el).backgroundColor);
+    expect(footerBgDark).not.toBe("rgb(244, 243, 240)");
     await theme.click(); await expect(page.locator("html")).toHaveAttribute("data-theme", "system");
+
+    await page.goto("/catalogue");
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const catOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(catOverflow, `catalogue overflow at ${width}px`).toBe(false);
+    }
+
     await page.goto("/brand/mr-cook?q=Silky");
     await expect(page.getByRole("heading", { name: "Mr. Cook Products" })).toBeVisible();
     const silkyProduct = page.getByRole("link", { name: /Mr\. Cook Silky Premium Pressure Cooker/i }).first();
@@ -127,6 +138,15 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     await expect(page.getByRole("heading", { name: "Mr. Cook Silky Premium Pressure Cooker" })).toBeVisible();
     await expect(page.getByText(/Model: MC-/)).toHaveCount(0);
     await expect(page.getByText(/Official MRP not published/i)).toBeVisible();
+    await expect(page.getByText("1 / 11")).toBeVisible();
+    await expect(page.getByText("Guarantee: 5 Years")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Official Hawkins Listing/i })).toHaveCount(0);
+    await expect(page.getByRole("link", { name: /All Cookbooks/i })).toHaveCount(0);
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const detailOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(detailOverflow, `product detail overflow at ${width}px`).toBe(false);
+    }
     const productLd = await page.locator('script[type="application/ld+json"]').allTextContents();
     const productJsonLd = productLd.map((entry) => JSON.parse(entry)).find((entry) => entry["@type"] === "Product");
     expect(productJsonLd).toBeTruthy();
@@ -134,6 +154,93 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     expect(productJsonLd).not.toHaveProperty("mpn");
     const mrcookPurchaseControls = page.locator("button, a").filter({hasText:/add to cart|checkout|buy now|shopping cart/i});
     await expect(mrcookPurchaseControls).toHaveCount(0);
+  });
+
+  test("responsive product basket supports add, quantity adjustments, reload persistence, and unlisted item cleanup", async ({
+    page,
+  }) => {
+    await page.goto("/catalogue?q=FSS40");
+    const addButtons = page.getByRole("button", { name: /^Add .* to basket$/i });
+    await expect(addButtons.first()).toBeVisible();
+    await addButtons.first().click();
+
+    await expect(
+      page.getByRole("link", { name: /Product basket \(1 item\)/i }).first()
+    ).toBeVisible();
+
+    const incCardBtn = page.getByRole("button", { name: /^Increase quantity of /i }).first();
+    await incCardBtn.click();
+    await expect(
+      page.getByRole("link", { name: /Product basket \(2 items\)/i }).first()
+    ).toBeVisible();
+
+    // Add a second distinct product from its detail page
+    await page.goto("/product/silky-pressure-cooker");
+    await page.getByRole("button", { name: /Add Mr\. Cook Silky Premium Pressure Cooker to basket/i }).click();
+    await expect(page.getByRole("link", { name: /View basket \(3\)/i })).toBeVisible();
+
+    // Persists across full reload without login
+    await page.reload();
+    await expect(
+      page.getByRole("link", { name: /Product basket \(3 items\)/i }).first()
+    ).toBeVisible();
+
+    // Open /basket and test all 7 viewport widths plus quantity/remove/clear controls
+    await page.goto("/basket");
+    await expect(page.getByRole("heading", { name: "Product Basket" })).toBeVisible();
+    await expect(page.getByText(/Futura Stainless Steel/i).first()).toBeVisible();
+    await expect(page.getByText(/Mr\. Cook Silky Premium Pressure Cooker/i).first()).toBeVisible();
+
+    for (const width of [320, 360, 390, 430, 768, 1024, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      const basketOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+      expect(basketOverflow, `basket overflow at ${width}px`).toBe(false);
+    }
+
+    // Increment FSS40 quantity to 3 via basket controls
+    await page
+      .getByRole("button", { name: /Increase quantity of Futura Stainless Steel/i })
+      .first()
+      .click();
+    await expect(page.getByText(/4 items · 2 models/i)).toBeVisible();
+
+    // Reload and confirm updated quantity persists
+    await page.reload();
+    await expect(page.getByText(/4 items · 2 models/i)).toBeVisible();
+
+    // Ensure no commerce / checkout / registration / stock language leaks into /basket
+    const basketPurchase = page.locator("button, a").filter({
+      hasText: /add to cart|checkout|buy now|shopping cart/i,
+    });
+    await expect(basketPurchase).toHaveCount(0);
+
+    // Simulate an item becoming drafted/removed from public catalogue by adding a draft Mr. Cook ID to storage
+    await page.evaluate(() => {
+      const key = "bjt_catalogue_basket_v1";
+      const current = JSON.parse(window.localStorage.getItem(key) || "[]");
+      current.push({
+        id: "mrcook-8985160024367",
+        slug: "mr-cook-caldo-1000-watt-dry-iron",
+        displayName: "Mr. Cook Caldo 1000 Watt Dry Iron",
+        modelCode: "",
+        brand: "Mr. Cook",
+        imageUrl: null,
+        quantity: 2,
+      });
+      window.localStorage.setItem(key, JSON.stringify(current));
+    });
+
+    await page.reload();
+    await expect(
+      page.getByText(/1 item in your basket is no longer listed in the public catalogue/i)
+    ).toBeVisible();
+    await expect(page.getByText("Removed from catalogue").first()).toBeVisible();
+    await page.getByRole("button", { name: /Remove unlisted item/i }).click();
+    await expect(page.getByText("Removed from catalogue")).toHaveCount(0);
+
+    // Clear remaining items and verify empty state
+    await page.getByRole("button", { name: /Clear basket/i }).click();
+    await expect(page.getByRole("heading", { name: /Your basket is empty/i })).toBeVisible();
   });
 
   test("normalized model search finds CL 50 -> CL50, product detail shows specs, manuals, comparison, and WhatsApp/Call", async ({
@@ -252,6 +359,7 @@ test.describe("Public Storefront & Catalogue Discovery", () => {
     expect(robotsRes.status()).toBe(200);
     const robotsTxt = await robotsRes.text();
     expect(robotsTxt).toContain("Disallow: /admin");
+    expect(robotsTxt).toContain("Disallow: /basket");
 
     const sitemapRes = await request.get("/sitemap.xml");
     expect(sitemapRes.status()).toBe(200);

@@ -210,7 +210,7 @@ export async function PATCH(
       return NextResponse.json(
         {
           error:
-            "Please confirm that the entered price is the official Hawkins MRP.",
+            "Please confirm that the entered price is the official manufacturer MRP.",
         },
         { status: 400 }
       );

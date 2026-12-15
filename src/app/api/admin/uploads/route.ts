@@ -2,7 +2,6 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { revalidatePath } from "next/cache";
 import { eq, sql } from "drizzle-orm";
-import sharp from "sharp";
 import { db, products, productImages } from "@/db";
 import {
   assertSameOriginRequest,
@@ -132,11 +131,33 @@ export async function POST(request: Request) {
   }
 
   const inputBuffer = Buffer.from(await file.arrayBuffer());
-  let meta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
-  let webpBuffer: Buffer;
-  let outMeta: Awaited<ReturnType<ReturnType<typeof sharp>["metadata"]>>;
+  type SharpFactory = typeof import("sharp");
+  let sharpLib: SharpFactory;
   try {
-    const optimized = sharp(inputBuffer, { limitInputPixels: 40_000_000, failOn: "error" }).rotate();
+    const imported: unknown = await import("sharp");
+    const resolved =
+      typeof imported === "function"
+        ? (imported as SharpFactory)
+        : (imported as { default?: SharpFactory } | null)?.default;
+    if (typeof resolved !== "function") {
+      throw new Error("Sharp unavailable");
+    }
+    sharpLib = resolved;
+  } catch {
+    return NextResponse.json(
+      {
+        error:
+          "Server-side image transcoding is unavailable in this runtime environment.",
+      },
+      { status: 501 }
+    );
+  }
+
+  let meta: Awaited<ReturnType<ReturnType<typeof sharpLib>["metadata"]>>;
+  let webpBuffer: Buffer;
+  let outMeta: Awaited<ReturnType<ReturnType<typeof sharpLib>["metadata"]>>;
+  try {
+    const optimized = sharpLib(inputBuffer, { limitInputPixels: 40_000_000, failOn: "error" }).rotate();
     meta = await optimized.metadata();
     if (!["jpeg", "png", "webp", "heif"].includes(meta.format || "")) {
       return NextResponse.json({ error: "Only JPEG, PNG, WebP, and AVIF images are supported." }, { status: 400 });
@@ -148,7 +169,7 @@ export async function POST(request: Request) {
       .resize({ width: 1200, height: 1200, fit: "inside", withoutEnlargement: true })
       .webp({ quality: 88 })
       .toBuffer();
-    outMeta = await sharp(webpBuffer).metadata();
+    outMeta = await sharpLib(webpBuffer).metadata();
   } catch {
     return NextResponse.json({ error: "The uploaded file is not a supported image." }, { status: 400 });
   }

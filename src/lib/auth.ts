@@ -212,9 +212,26 @@ export function assertSameOriginRequest(request: Request): boolean {
       return false;
     }
 
-    const requestOrigin = new URL(request.url).origin;
+    const requestUrl = new URL(request.url);
+    const requestOrigin = requestUrl.origin;
     const configuredOrigin = new URL(getSiteOrigin()).origin;
-    return parsedSource.origin === requestOrigin || parsedSource.origin === configuredOrigin;
+    if (parsedSource.origin === requestOrigin || parsedSource.origin === configuredOrigin) {
+      return true;
+    }
+
+    if (process.env.NODE_ENV !== "production") {
+      const loopbackHosts = new Set(["localhost", "127.0.0.1", "[::1]"]);
+      if (
+        parsedSource.protocol === requestUrl.protocol &&
+        parsedSource.port === requestUrl.port &&
+        loopbackHosts.has(parsedSource.hostname) &&
+        loopbackHosts.has(requestUrl.hostname)
+      ) {
+        return true;
+      }
+    }
+
+    return false;
   } catch {
     return false;
   }

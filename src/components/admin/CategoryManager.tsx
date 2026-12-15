@@ -34,11 +34,17 @@ export function CategoryManager({
         }),
       });
       if (!res.ok) {
-        setMessage({ type: "err", text: "Failed to save category" });
+        const data = (await res.json().catch(() => ({}))) as { error?: string };
+        setMessage({ type: "err", text: data.error || "Failed to save category" });
         return;
       }
       setMessage({ type: "ok", text: `Updated category "${cat.name}".` });
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Failed to save category",
+      });
     } finally {
       setSavingId(null);
     }

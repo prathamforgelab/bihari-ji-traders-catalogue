@@ -19,16 +19,29 @@ const manifest = JSON.parse(
       capacityValue: number | null;
       capacityUnit: string | null;
       material: string | null;
+      finish: string | null;
+      colour: string | null;
       inductionCompatible: string;
       powerWatts: number | null;
       diameterCm: number | null;
       burnerCount: number | null;
+      baseThicknessMm: number | null;
     };
+    warranty?: {
+      duration: string;
+      text: string;
+      sourceUrl: string;
+    } | null;
+    features?: string[];
+    includedItems?: string[];
+    specs?: Array<{ label: string; value: string }>;
+    uncertainties?: string[];
     images: Array<{
       localUrl: string;
       sourceUrl: string;
       exactModelMatch: boolean;
       rightsBasis: string;
+      role?: string;
     }>;
   }>;
 };
@@ -75,18 +88,44 @@ describe("Mr. Cook source manifest", () => {
     }
   });
 
-  it("uses exact, locally stored images and leaves missing-image records out of public listings", () => {
+  it("uses exact, locally stored gallery images and keeps missing-image records in draft status", () => {
     const withImage = manifest.products.filter((product) => product.images.length > 0);
     const withoutImage = manifest.products.filter((product) => product.images.length === 0);
     expect(withImage).toHaveLength(88);
     expect(withoutImage).toHaveLength(3);
+    expect(withoutImage.map((p) => p.slug).sort()).toEqual([
+      "mr-cook-by-united-metalik-economix-500-watt-mixer-grinder-with-1-jar-stainless-steel-maroon-white",
+      "mr-cook-caldo-1000-watt-dry-iron",
+      "mr-cook-masterpress-1000-watt-dry-iron",
+    ]);
 
+    const totalImages = withImage.reduce((sum, p) => sum + p.images.length, 0);
+    expect(totalImages).toBe(541);
+
+    const migration = fs.readFileSync(
+      path.join(
+        process.cwd(),
+        "netlify/database/migrations/20261214020000_mrcook_catalogue/migration.sql"
+      ),
+      "utf8"
+    );
+
+    const seenLocalUrls = new Set<string>();
     for (const product of withImage) {
-      const image = product.images[0];
-      expect(image.exactModelMatch).toBe(true);
-      expect(image.rightsBasis.length).toBeGreaterThan(10);
-      expect(fs.existsSync(path.join(process.cwd(), "public", image.localUrl.slice(1)))).toBe(true);
-      expect(image.sourceUrl).toMatch(/^https:\/\/(?:cdn\.shopify\.com|www\.buyunited\.in)\//);
+      expect(product.images[0].role).toBe("primary");
+      for (const image of product.images) {
+        expect(image.exactModelMatch).toBe(true);
+        expect(image.rightsBasis.length).toBeGreaterThan(10);
+        expect(seenLocalUrls.has(image.localUrl)).toBe(false);
+        seenLocalUrls.add(image.localUrl);
+        expect(
+          fs.existsSync(path.join(process.cwd(), "public", image.localUrl.slice(1)))
+        ).toBe(true);
+        expect(image.sourceUrl).toMatch(
+          /^https:\/\/(?:cdn\.shopify\.com|www\.buyunited\.in)\//
+        );
+        expect(migration).toContain(image.localUrl);
+      }
     }
   });
 

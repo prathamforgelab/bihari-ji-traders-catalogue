@@ -17,7 +17,7 @@ export const revalidate = 300;
 export const metadata: Metadata = {
   title: "About Bihari Ji Traders — Kanpur Nagar, Uttar Pradesh",
   description:
-    "Store details for Bihari Ji Traders at 69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh (12 PM – 10 PM), official Hawkins Cookers Limited support links, and guarantee information.",
+    "Store details for Bihari Ji Traders at 69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh (12 PM – 10 PM), official manufacturer support links, and guarantee information.",
   alternates: { canonical: "/about" },
 };
 
@@ -28,7 +28,7 @@ export default async function AboutPage() {
   const waDigits = sanitizePhoneDigits(settings.whatsappNumber);
   const waUrl = waDigits
     ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
-        `Hello ${settings.storeName}, I would like to enquire about Hawkins products.`
+        `Hello ${settings.storeName}, I would like to enquire about your kitchenware catalogue.`
       )}`
     : null;
 
@@ -43,7 +43,7 @@ export default async function AboutPage() {
             {settings.aboutSummary}
           </p>
           <p className="mt-3 text-sm leading-relaxed text-stone-600">
-            This public product discovery catalogue helps household buyers and trade dealers explore the complete product line manufactured by Hawkins Cookers Limited — spanning Hawkins, Futura, Miss Mary, Quik, Glassware, and genuine spare parts — with verified model codes, official specifications, official Maximum Retail Price (MRP), and direct links to official manuals.
+            This public product discovery catalogue helps household buyers and trade dealers explore verified kitchenware ranges from Hawkins, Futura, Miss Mary, Quik, Mr. Cook, Glassware, and genuine spare parts — with verified model codes, official specifications, official Maximum Retail Price (MRP) when published, and direct links to official manuals and brand references.
           </p>
         </div>
 

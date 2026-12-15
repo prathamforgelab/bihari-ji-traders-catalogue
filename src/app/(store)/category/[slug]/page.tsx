@@ -33,7 +33,7 @@ export async function generateMetadata({
     title: `${cat.name} (${cat.publishedCount} Models)`,
     description:
       cat.description ||
-      `Browse ${cat.publishedCount} verified Hawkins ${cat.name} models with official specifications and manufacturer MRP at Bihari Ji Traders, Kanpur Nagar.`,
+      `Browse ${cat.publishedCount} verified ${cat.name} models with official specifications and manufacturer MRP when verified at Bihari Ji Traders, Kanpur Nagar.`,
     alternates: {
       canonical: `/category/${cat.slug}`,
     },

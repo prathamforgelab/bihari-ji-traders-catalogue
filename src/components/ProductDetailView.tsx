@@ -25,8 +25,11 @@ import {
   safeJsonParse,
 } from "@/lib/format";
 import { ProductGallery } from "@/components/ProductGallery";
+import { BasketControls } from "@/components/BasketControls";
 import { ShortlistButton } from "@/components/ShortlistButton";
 import { ProductCard } from "@/components/ProductCard";
+
+const HAWKINS_GROUP_BRANDS = new Set(["hawkins", "futura", "miss mary", "quik"]);
 
 export function ProductDetailView({
   detail,
@@ -39,6 +42,7 @@ export function ProductDetailView({
 }) {
   const { product, category, subcategory, images, specs, manuals, relatedProducts } =
     detail;
+  const isHawkinsBrand = HAWKINS_GROUP_BRANDS.has(product.brand.toLowerCase());
 
   const displayMrp = getDisplayMrp(product.mrpPaise, product.mrpStatus);
   const publicModelReference = getPublicModelReference(
@@ -270,7 +274,7 @@ export function ProductDetailView({
       <div className="mx-auto max-w-7xl px-4 pt-8 sm:px-6 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left: Gallery */}
-          <div className="lg:col-span-6">
+          <div className="min-w-0 lg:col-span-6">
             <ProductGallery
               images={images}
               productName={product.displayName}
@@ -279,7 +283,7 @@ export function ProductDetailView({
           </div>
 
           {/* Right: Summary, MRP, Contact Actions & Highlights */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <div className="space-y-3 border-b border-stone-200 pb-5">
               <div className="flex flex-wrap items-center gap-2">
                 <Link
@@ -311,7 +315,20 @@ export function ProductDetailView({
                 </p>
               )}
 
-              <div className="pt-1">
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <BasketControls
+                  variant="detail"
+                  item={{
+                    id: product.id,
+                    slug: product.slug,
+                    displayName: product.displayName,
+                    modelCode: publicModelReference ?? "",
+                    brand: product.brand,
+                    imageUrl: images[0]?.url ?? null,
+                    mrpPaise: product.mrpPaise,
+                    mrpStatus: product.mrpStatus,
+                  }}
+                />
                 <ShortlistButton
                   item={{
                     id: product.id,
@@ -525,7 +542,7 @@ export function ProductDetailView({
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 font-medium text-[#B91C1C] hover:underline"
                 >
-                  <span>Official Hawkins Listing</span>
+                  <span>Official {product.brand} Listing</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </p>
@@ -558,7 +575,7 @@ export function ProductDetailView({
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-1 text-xs font-semibold text-[#B91C1C] hover:underline"
                     >
-                      <span>Hawkins Guarantee Reference</span>
+                      <span>{product.brand} Guarantee Reference</span>
                       <ExternalLink className="h-3 w-3" aria-hidden="true" />
                     </a>
                   )}
@@ -613,39 +630,43 @@ export function ProductDetailView({
                 </ul>
               ) : (
                 <p className="mt-2 text-xs text-stone-600">
-                  No dedicated PDF instruction manual is listed separately for this item; refer to the official Hawkins Cookbooks &amp; Instructions index below.
+                  {isHawkinsBrand
+                    ? "No dedicated PDF instruction manual is listed separately for this item; refer to the official Hawkins Cookbooks & Instructions index below."
+                    : "No dedicated PDF instruction manual is listed separately for this item; refer to the printed instruction guide and guarantee card supplied with the product."}
                 </p>
               )}
 
-              <div className="mt-4 flex flex-wrap gap-3 border-t border-stone-100 pt-3 text-xs">
-                <a
-                  href="https://www.hawkinscookers.com/cookbook.aspx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
-                >
-                  <span>All Cookbooks</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <a
-                  href="https://www.hawkinscookers.com/ProductRegistration.aspx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
-                >
-                  <span>Register Product</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-                <a
-                  href="https://www.buyhawkins.in/Sales_and_service_india.aspx"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
-                >
-                  <span>Authorized Service Centres</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              </div>
+              {isHawkinsBrand && (
+                <div className="mt-4 flex flex-wrap gap-3 border-t border-stone-100 pt-3 text-xs">
+                  <a
+                    href="https://www.hawkinscookers.com/cookbook.aspx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
+                  >
+                    <span>All Cookbooks</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href="https://www.hawkinscookers.com/ProductRegistration.aspx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
+                  >
+                    <span>Register Product</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                  <a
+                    href="https://www.buyhawkins.in/Sales_and_service_india.aspx"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 font-semibold text-stone-700 hover:text-[#B91C1C]"
+                  >
+                    <span>Authorized Service Centres</span>
+                    <ExternalLink className="h-3 w-3" />
+                  </a>
+                </div>
+              )}
             </section>
           </div>
         </div>
@@ -734,11 +755,19 @@ export function ProductDetailView({
                   <tr>
                     <td className="px-3 py-2 font-semibold text-stone-600">Induction</td>
                     <td className="bg-red-50/30 px-3 py-2 font-medium text-stone-900">
-                      {product.inductionCompatible === "true" ? "Yes" : "—"}
+                      {product.inductionCompatible === "true"
+                        ? "Yes"
+                        : product.inductionCompatible === "false"
+                          ? "No"
+                          : "—"}
                     </td>
                     {comparisonModels.map((rm) => (
                       <td key={rm.id} className="px-3 py-2 text-stone-700">
-                        {rm.inductionCompatible === "true" ? "Yes" : "—"}
+                        {rm.inductionCompatible === "true"
+                          ? "Yes"
+                          : rm.inductionCompatible === "false"
+                            ? "No"
+                            : "—"}
                       </td>
                     ))}
                   </tr>

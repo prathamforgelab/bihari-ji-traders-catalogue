@@ -45,9 +45,13 @@ export function BrandManager({ initialBrands }: { initialBrands: AdminBrandOptio
       });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || "Could not create brand.");
+      const createdName = name.trim();
       setName("");
       setSummary("");
-      setMessage({ type: "ok", text: "Added " + name.trim() + " to the brand registry." });
+      if (result.brand && typeof result.brand === "object") {
+        setBrands((items) => [...items, { ...result.brand, productCount: 0 }]);
+      }
+      setMessage({ type: "ok", text: "Added " + createdName + " to the brand registry." });
       router.refresh();
     } catch (error) {
       setMessage({ type: "err", text: error instanceof Error ? error.message : "Could not create brand." });

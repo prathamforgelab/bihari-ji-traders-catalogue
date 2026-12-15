@@ -76,14 +76,14 @@ For the empty Neon target, restore the PostgreSQL dump using Neon's direct (unpo
     export TARGET_DATABASE_URL='(Neon direct PostgreSQL connection string)'
     npx tsx scripts/compare-databases.ts
 
-The verifier compares row counts and stable SHA-256 fingerprints and expects 584 product rows by default. Set EXPECTED_PRODUCTS only if a verified source backup proves a different count is correct. Do not continue if any table or media hash differs.
+The verifier now dynamically inspects every non-system table (including all 13 application tables such as `brands` plus any migration history tables present), compares row counts and deterministic SHA-256 fingerprints, redacts any PostgreSQL URLs in errors, and expects 584 product rows by default. Set `EXPECTED_PRODUCTS` only if a verified source backup proves a different count is correct. `scripts/backup-catalogue.sh` sets `umask 077` (`600` dump permissions), verifies dumps with `pg_restore --list`, and passes `PG*` variables without putting `SOURCE_DATABASE_URL` on process arguments. Do not continue if any table or media hash differs.
 
-After the imported database passes parity at 584 products, apply the additive brand registry migration and then the Mr. Cook catalogue migration to the isolated Neon target before previewing the updated app. The project owner confirms written permission to use the United Metalik product images; retain the permission document outside Git and confirm it remains valid for the intended public site:
+After the imported database passes parity at 584 products, inspect existing tables and migration history first so already-applied migrations (such as `20261214010000_brand_registry`, if already present from Netlify's PR #2 deploy) are not blindly re-applied. Apply only missing migrations before previewing the updated app. The project owner confirms written permission to use the United Metalik product images; retain the permission document outside Git and confirm it remains valid for the intended public site:
 
     psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214010000_brand_registry/migration.sql
     psql "$TARGET_DATABASE_URL" -v ON_ERROR_STOP=1 -f netlify/database/migrations/20261214020000_mrcook_catalogue/migration.sql
 
-The brand migration seeds six brands. The Mr. Cook migration is additive: it retains all 584 restored product rows and adds 91 normalized families, including 88 image-backed public entries and three drafts that need exact imagery. The development target should then contain 675 product rows. Check MRP fields remain empty for these new products. Do not apply either migration to the live source database during the comparison stage.
+The brand migration seeds six brands. The Mr. Cook migration is additive: it retains all 584 restored product rows and adds 91 normalized families, including 88 image-backed public entries (541 total verified WebP gallery/variant images) and three drafts (`Caldo`, `Economix`, `Masterpress`) that remain draft until exact imagery is available. The development target should then contain 675 product rows. Check MRP fields remain empty for these new products. Do not apply either migration to the live source database during the comparison stage.
 
 ## Worker configuration and release gate
 
@@ -91,7 +91,7 @@ The brand migration seeds six brands. The Mr. Cook migration is additive: it ret
 2. After the user confirms the Neon-to-Cloudflare credential transfer, configure a Hyperdrive binding named `HYPERDRIVE` using an unpooled Neon connection string. Keep IDs and secret values out of source control.
 3. Use a request-scoped Drizzle/Postgres client. Run the adapter build and a Wrangler/Workers preview with the real app schema and restored data.
 4. Verify public pages, search, product detail, owner login, admin edits, image reads and uploads, backup/restore, cache headers, and 320/360/390/430 px plus tablet/desktop layouts.
-5. Measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count in a Workers preview. CI checks the 64 MiB uncompressed Worker script limit, 20,000 static asset count, and 25 MiB per asset using a non-deploying Wrangler dry run. Stop if the app needs a paid plan or exceeds the free allowances.
+5. Verify Cloudflare `billing:read` and current Neon/Cloudflare Free-tier usage before live binding or preview, and measure the 10 ms Worker CPU limit, database query use, Neon storage/egress, and static asset count in a Workers preview. Local OpenNext/Wrangler dry-run checks on 2026-12-15 verified `6,983,516` bytes (`6819.84 KiB`) uncompressed (`1387.39 KiB` gzip) and `3,245` static assets (`< 20,000` limit, `< 25 MiB` per file). Stop if the app needs a paid plan or exceeds the free allowances.
 6. Switch traffic only after database fingerprints, media checksums, and functionality tests pass. Keep Netlify data and deployment available for rollback during the agreed observation period.
 
 No Netlify package, migration, configuration, database, blob, or media file should be removed before those checks have passed. This branch is not a deployment, and Cloudflare is not configured by this document.

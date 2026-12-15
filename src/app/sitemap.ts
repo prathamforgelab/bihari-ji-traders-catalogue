@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
 import { db, isDatabaseNotReadyError, products } from "@/db";
-import { BRAND_OPTIONS } from "@/db/taxonomy";
+import type { BrandOption } from "@/db/taxonomy";
+import { getPublicBrandOptions } from "@/lib/brand-queries";
 import {
   getPublishedCategoriesWithCounts,
   type CategorySummary,
@@ -15,16 +16,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "https://biharijitraders.com";
 
   let publishedCategories: CategorySummary[] = [];
+  let visibleBrands: BrandOption[] = [];
   let publishedProducts: Array<{ slug: string; updatedAt: string }> = [];
 
   try {
-    [publishedCategories, publishedProducts] = await Promise.all([
+    [publishedCategories, visibleBrands] = await Promise.all([
       getPublishedCategoriesWithCounts(),
-      db
+      getPublicBrandOptions(),
+    ]);
+    const categoryIds = publishedCategories.map((c) => c.id);
+    const brandNames = visibleBrands.map((b) => b.name);
+    if (categoryIds.length > 0 && brandNames.length > 0) {
+      publishedProducts = await db
         .select({ slug: products.slug, updatedAt: products.updatedAt })
         .from(products)
-        .where(eq(products.visibility, "published")),
-    ]);
+        .where(
+          and(
+            eq(products.visibility, "published"),
+            inArray(products.categoryId, categoryIds),
+            inArray(products.brand, brandNames)
+          )
+        );
+    }
   } catch (err) {
     if (!isDatabaseNotReadyError(err)) throw err;
   }
@@ -32,6 +45,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/`, changeFrequency: "daily", priority: 1.0 },
     { url: `${siteUrl}/catalogue`, changeFrequency: "daily", priority: 0.9 },
+    { url: `${siteUrl}/brands`, changeFrequency: "weekly", priority: 0.85 },
     { url: `${siteUrl}/about`, changeFrequency: "monthly", priority: 0.6 },
     { url: `${siteUrl}/privacy`, changeFrequency: "yearly", priority: 0.3 },
     { url: `${siteUrl}/terms`, changeFrequency: "yearly", priority: 0.3 },
@@ -43,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const brandRoutes: MetadataRoute.Sitemap = BRAND_OPTIONS.map((b) => ({
+  const brandRoutes: MetadataRoute.Sitemap = visibleBrands.map((b) => ({
     url: `${siteUrl}/brand/${b.slug}`,
     changeFrequency: "weekly",
     priority: 0.8,

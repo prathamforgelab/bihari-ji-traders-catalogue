@@ -2,21 +2,30 @@ import Link from "next/link";
 import { MapPin, Phone, MessageCircle, ExternalLink, Clock } from "lucide-react";
 import type { SiteSettingsRow } from "@/db";
 import type { CategorySummary } from "@/lib/catalog-queries";
-import { BRAND_OPTIONS } from "@/db/taxonomy";
+import { BRAND_OPTIONS, type BrandOption } from "@/db/taxonomy";
 import { buildTelUrl, formatDisplayPhone, sanitizePhoneDigits } from "@/lib/format";
 
 interface SiteFooterProps {
   settings: SiteSettingsRow;
   categories: CategorySummary[];
+  brandOptions?: BrandOption[];
 }
 
-export function SiteFooter({ settings, categories }: SiteFooterProps) {
+export function SiteFooter({ settings, categories, brandOptions }: SiteFooterProps) {
+  const visibleBrands =
+    brandOptions && brandOptions.length > 0
+      ? brandOptions
+      : BRAND_OPTIONS.map((b, i) => ({
+          ...b,
+          sortOrder: i + 1,
+          isVisible: true,
+        }));
   const telUrl = buildTelUrl(settings.callNumber);
   const displayCall = formatDisplayPhone(settings.callNumber);
   const waDigits = sanitizePhoneDigits(settings.whatsappNumber);
   const waGeneralUrl = waDigits
     ? `https://wa.me/${waDigits}?text=${encodeURIComponent(
-        `Hello ${settings.storeName}, I have a catalogue enquiry regarding Hawkins products.`
+        `Hello ${settings.storeName}, I have a catalogue enquiry regarding your kitchenware products.`
       )}`
     : null;
 
@@ -106,7 +115,7 @@ export function SiteFooter({ settings, categories }: SiteFooterProps) {
               Official Brands
             </h3>
             <ul className="mt-3 space-y-2 text-sm">
-              {BRAND_OPTIONS.map((b) => (
+              {visibleBrands.map((b) => (
                 <li key={b.slug}>
                   <Link href={`/brand/${b.slug}`} className="hover:text-[#B91C1C]">
                     {b.name}
@@ -116,7 +125,7 @@ export function SiteFooter({ settings, categories }: SiteFooterProps) {
             </ul>
           </div>
 
-          {/* Official Hawkins Resources & Policies */}
+          {/* Official Brand Resources & Policies */}
           <div>
             <h3 className="text-xs font-bold uppercase tracking-wider text-stone-900">
               Information &amp; Official Resources
@@ -125,6 +134,11 @@ export function SiteFooter({ settings, categories }: SiteFooterProps) {
               <li>
                 <Link href="/about" className="hover:text-[#B91C1C]">
                   About {settings.storeName}
+                </Link>
+              </li>
+              <li>
+                <Link href="/basket" className="hover:text-[#B91C1C]">
+                  Product Basket
                 </Link>
               </li>
               <li>
@@ -139,7 +153,7 @@ export function SiteFooter({ settings, categories }: SiteFooterProps) {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-1 hover:text-[#B91C1C]"
                 >
-                  <span>Official Manuals &amp; Cookbooks</span>
+                  <span>Hawkins Manuals &amp; Cookbooks</span>
                   <ExternalLink className="h-3 w-3" aria-hidden="true" />
                 </a>
               </li>
@@ -170,7 +184,7 @@ export function SiteFooter({ settings, categories }: SiteFooterProps) {
 
         <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-stone-300/70 pt-6 text-xs text-stone-500 sm:flex-row sm:items-center">
           <p>
-            © {new Date().getFullYear()} {settings.storeName} • Kanpur Nagar, Uttar Pradesh. Public Hawkins product discovery catalogue.
+            © {new Date().getFullYear()} {settings.storeName} • Kanpur Nagar, Uttar Pradesh. Public kitchenware product discovery catalogue.
           </p>
           <Link
             href="/admin"

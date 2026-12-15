@@ -51,13 +51,18 @@ export function SettingsEditorForm({
           businessHours: form.businessHours || null,
         }),
       });
-      const data = (await res.json()) as { error?: string };
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         setMessage({ type: "err", text: data.error || "Failed to save settings" });
         return;
       }
       setMessage({ type: "ok", text: "Store settings saved successfully." });
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Failed to save settings",
+      });
     } finally {
       setSaving(false);
     }
@@ -73,13 +78,18 @@ export function SettingsEditorForm({
       fd.append("file", file);
       fd.append("purpose", "logo");
       const res = await fetch("/api/admin/uploads", { method: "POST", body: fd });
-      const data = (await res.json()) as { url?: string; error?: string };
+      const data = (await res.json().catch(() => ({}))) as { url?: string; error?: string };
       if (!res.ok || !data.url) {
         setMessage({ type: "err", text: data.error || "Logo upload failed" });
         return;
       }
       setForm((prev) => ({ ...prev, logoUrl: data.url! }));
       setMessage({ type: "ok", text: "Logo uploaded. Click Save Settings to publish." });
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Logo upload failed",
+      });
     } finally {
       setUploadingLogo(false);
     }

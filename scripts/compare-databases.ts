@@ -1,7 +1,10 @@
 import { createHash } from "node:crypto";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { Client } from "pg";
 
-const TABLES = [
+export const REQUIRED_APP_TABLES = [
+  "brands",
   "categories",
   "subcategories",
   "products",
@@ -16,11 +19,58 @@ const TABLES = [
   "import_runs",
 ] as const;
 
-async function fingerprint(client: Client, table: (typeof TABLES)[number]) {
+type TableRef = {
+  schema: string;
+  name: string;
+  hasIdColumn: boolean;
+};
+
+export function redactDatabaseSecrets(message: string): string {
+  return message.replace(/postgres(?:ql)?:\/\/[^\s'"]+/gi, "postgresql://[REDACTED]");
+}
+
+function quoteIdent(ident: string): string {
+  return `"${ident.replaceAll('"', '""')}"`;
+}
+
+async function listUserTables(client: Client): Promise<TableRef[]> {
+  const res = await client.query<{
+    table_schema: string;
+    table_name: string;
+    has_id: boolean;
+  }>(
+    `SELECT
+       t.table_schema,
+       t.table_name,
+       EXISTS (
+         SELECT 1
+         FROM information_schema.columns c
+         WHERE c.table_schema = t.table_schema
+           AND c.table_name = t.table_name
+           AND c.column_name = 'id'
+       ) AS has_id
+     FROM information_schema.tables t
+     WHERE t.table_type = 'BASE TABLE'
+       AND t.table_schema NOT IN ('pg_catalog', 'information_schema')
+     ORDER BY t.table_schema, t.table_name`,
+  );
+
+  return res.rows.map((row) => ({
+    schema: row.table_schema,
+    name: row.table_name,
+    hasIdColumn: Boolean(row.has_id),
+  }));
+}
+
+async function fingerprint(client: Client, table: TableRef) {
+  const orderClause = table.hasIdColumn
+    ? `ORDER BY row_data.id, to_jsonb(row_data)::text`
+    : `ORDER BY to_jsonb(row_data)::text`;
+  const qualified = `${quoteIdent(table.schema)}.${quoteIdent(table.name)}`;
   const result = await client.query<{ row_json: string }>(
     `SELECT to_jsonb(row_data)::text AS row_json
-     FROM public."${table}" AS row_data
-     ORDER BY row_data.id`,
+     FROM ${qualified} AS row_data
+     ${orderClause}`,
   );
   const hash = createHash("sha256");
   for (const row of result.rows) hash.update(row.row_json + "\n");
@@ -40,26 +90,59 @@ async function main() {
   await Promise.all([source.connect(), target.connect()]);
 
   try {
+    const [sourceTables, targetTables] = await Promise.all([
+      listUserTables(source),
+      listUserTables(target),
+    ]);
+
+    const sourceMap = new Map(sourceTables.map((t) => [`${t.schema}.${t.name}`, t]));
+    const targetMap = new Map(targetTables.map((t) => [`${t.schema}.${t.name}`, t]));
+    const allKeys = Array.from(
+      new Set([...sourceMap.keys(), ...targetMap.keys()]),
+    ).sort();
+
     const differences: string[] = [];
     const report: Record<string, { source: unknown; target: unknown }> = {};
 
-    for (const table of TABLES) {
+    for (const required of REQUIRED_APP_TABLES) {
+      const key = `public.${required}`;
+      if (!sourceMap.has(key)) differences.push(`missing source table ${key}`);
+      if (!targetMap.has(key)) differences.push(`missing target table ${key}`);
+    }
+
+    for (const key of allKeys) {
+      const sTable = sourceMap.get(key);
+      const tTable = targetMap.get(key);
+      if (!sTable || !tTable) {
+        report[key] = {
+          source: sTable ? "present" : "missing",
+          target: tTable ? "present" : "missing",
+        };
+        differences.push(`${key} table presence mismatch`);
+        continue;
+      }
+
       const [sourceFingerprint, targetFingerprint] = await Promise.all([
-        fingerprint(source, table),
-        fingerprint(target, table),
+        fingerprint(source, sTable),
+        fingerprint(target, tTable),
       ]);
-      report[table] = { source: sourceFingerprint, target: targetFingerprint };
+      report[key] = { source: sourceFingerprint, target: targetFingerprint };
       if (
         sourceFingerprint.count !== targetFingerprint.count ||
         sourceFingerprint.sha256 !== targetFingerprint.sha256
       ) {
-        differences.push(table);
+        differences.push(key);
       }
     }
 
-    const productCount = (report.products.source as { count: number }).count;
+    const productsSummary = report["public.products"]?.source as
+      | { count?: number }
+      | undefined;
+    const productCount = productsSummary?.count ?? 0;
     if (productCount !== expectedProducts) {
-      differences.push(`products expected count ${expectedProducts}, found ${productCount}`);
+      differences.push(
+        `products expected count ${expectedProducts}, found ${productCount}`,
+      );
     }
 
     console.log(JSON.stringify({ report, differences }, null, 2));
@@ -69,7 +152,15 @@ async function main() {
   }
 }
 
-main().catch((error: unknown) => {
-  console.error(error instanceof Error ? error.message : error);
-  process.exitCode = 1;
-});
+const isEntrypoint =
+  Boolean(process.argv[1]) &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntrypoint) {
+  main().catch((error: unknown) => {
+    const message =
+      error instanceof Error ? error.message : String(error ?? "Unknown error");
+    console.error(redactDatabaseSecrets(message));
+    process.exitCode = 1;
+  });
+}

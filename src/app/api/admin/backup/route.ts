@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import {
   db,
+  brands,
   categories,
   subcategories,
   products,
@@ -20,6 +21,7 @@ export async function GET() {
   }
 
   const [
+    brandRows,
     cats,
     subs,
     prods,
@@ -30,6 +32,7 @@ export async function GET() {
     logs,
     imports,
   ] = await Promise.all([
+    db.select().from(brands),
     db.select().from(categories),
     db.select().from(subcategories),
     db.select().from(products),
@@ -46,12 +49,13 @@ export async function GET() {
     entityType: "import",
     entityId: "backup-export",
     action: "export_backup",
-    note: `Exported JSON backup (${prods.length} products)`,
+    note: `Exported JSON backup (${prods.length} products, ${brandRows.length} brands)`,
   });
 
   const payload = {
     exportedAt: new Date().toISOString(),
     exportedBy: session.email,
+    brands: brandRows,
     categories: cats,
     subcategories: subs,
     products: prods,

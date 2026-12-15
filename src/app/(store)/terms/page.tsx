@@ -13,13 +13,13 @@ export default function TermsPage() {
           Catalogue Terms &amp; Disclaimers
         </h1>
         <p>
-          This site is a public product discovery catalogue for Bihari Ji Traders (69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh, India). No online ordering, cart, payment processing, or binding sale occurs through this website.
+          This site is a public product discovery catalogue for Bihari Ji Traders (69/228, Danakhori, Bhusatoli, Kanpur Nagar, Uttar Pradesh, India). Visitors may prepare an informational basket list in their browser; no online checkout, payment processing, or binding sale occurs through this website.
         </p>
         <p>
-          Displayed prices represent the verified official Manufacturer Maximum Retail Price (MRP), inclusive of all taxes in Indian Rupees, cross-checked against official Hawkins Cookers Limited documentation on the recorded verification date.
+          Displayed prices represent the verified official Manufacturer Maximum Retail Price (MRP), inclusive of all taxes in Indian Rupees, cross-checked against official manufacturer documentation on the recorded verification date when available.
         </p>
         <p>
-          Product specifications, instruction manuals, and guarantee statements are referenced from official Hawkins Cookers Limited sources; the printed documentation and guarantee card enclosed in each retail carton remain authoritative.
+          Product specifications, instruction manuals, and guarantee statements are referenced from official manufacturer sources; the printed documentation and guarantee card enclosed in each retail carton remain authoritative.
         </p>
       </div>
     </div>

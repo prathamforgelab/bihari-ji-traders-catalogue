@@ -6,6 +6,7 @@ import Image from "next/image";
 import { Heart, Flame, ImageOff } from "lucide-react";
 import type { CatalogProductCard } from "@/lib/catalog-queries";
 import { getDisplayMrp, getPublicModelReference } from "@/lib/format";
+import { BasketControls } from "./BasketControls";
 import { useSavedShortlist } from "./SavedShortlistContext";
 
 interface ProductCardProps {
@@ -121,33 +122,49 @@ export function ProductCard({ product, priorityImage = false }: ProductCardProps
           )}
         </div>
 
-        <div className="flex items-baseline justify-between gap-2 border-t border-stone-100 pt-2.5">
-          {displayMrp ? (
-            <div>
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-stone-500">
-                Official MRP
-              </span>
-              <span className="font-mono text-base font-bold text-stone-900">
-                {displayMrp}
-              </span>
-            </div>
-          ) : (
-            <div>
-              <span className="block text-[10px] font-medium uppercase tracking-wider text-stone-400">
-                Official MRP
-              </span>
-              <span className="text-xs font-medium text-stone-500">
-                Pending verification
-              </span>
-            </div>
-          )}
+        <div className="space-y-2.5 border-t border-stone-100 pt-2.5">
+          <div className="flex items-baseline justify-between gap-2">
+            {displayMrp ? (
+              <div>
+                <span className="block text-[10px] font-medium uppercase tracking-wider text-stone-500">
+                  Official MRP
+                </span>
+                <span className="font-mono text-base font-bold text-stone-900">
+                  {displayMrp}
+                </span>
+              </div>
+            ) : (
+              <div>
+                <span className="block text-[10px] font-medium uppercase tracking-wider text-stone-400">
+                  Official MRP
+                </span>
+                <span className="text-xs font-medium text-stone-500">
+                  Pending verification
+                </span>
+              </div>
+            )}
 
-          <Link
-            href={`/product/${product.slug}`}
-            className="text-xs font-semibold text-[#B91C1C] hover:underline"
-          >
-            Inspect →
-          </Link>
+            <Link
+              href={`/product/${product.slug}`}
+              className="shrink-0 whitespace-nowrap text-xs font-semibold text-[#B91C1C] hover:underline"
+            >
+              Inspect →
+            </Link>
+          </div>
+
+          <BasketControls
+            variant="card"
+            item={{
+              id: product.id,
+              slug: product.slug,
+              displayName: product.displayName,
+              modelCode: publicModelReference ?? "",
+              brand: product.brand,
+              imageUrl: product.primaryImageUrl,
+              mrpPaise: product.mrpPaise,
+              mrpStatus: product.mrpStatus,
+            }}
+          />
         </div>
       </div>
     </article>

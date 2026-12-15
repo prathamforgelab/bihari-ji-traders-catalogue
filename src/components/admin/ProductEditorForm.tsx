@@ -231,7 +231,7 @@ export function ProductEditorForm({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => ({}))) as {
         error?: string;
         id?: string;
         ok?: boolean;
@@ -251,6 +251,11 @@ export function ProductEditorForm({
       setRemovedImageIds([]);
       setMessage({ type: "ok", text: "Product saved and audit log updated." });
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Failed to save product",
+      });
     } finally {
       setSaving(false);
     }
@@ -281,7 +286,7 @@ export function ProductEditorForm({
         method: "POST",
         body: fd,
       });
-      const data = (await res.json()) as {
+      const data = (await res.json().catch(() => ({}))) as {
         error?: string;
         image?: ProductImageRow;
       };
@@ -305,6 +310,11 @@ export function ProductEditorForm({
       setUploadExactMatch(false);
       setMessage({ type: "ok", text: "Verified image uploaded." });
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Image upload failed",
+      });
     } finally {
       setUploading(false);
     }
@@ -313,15 +323,26 @@ export function ProductEditorForm({
   const handleSoftHide = async () => {
     if (!initialProduct) return;
     setSaving(true);
+    setMessage(null);
     try {
-      await fetch(`/api/admin/products/${initialProduct.id}`, {
+      const res = await fetch(`/api/admin/products/${initialProduct.id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ visibility: "hidden" }),
       });
+      const data = (await res.json().catch(() => ({}))) as { error?: string };
+      if (!res.ok) {
+        setMessage({ type: "err", text: data.error || "Failed to hide product" });
+        return;
+      }
       setForm((prev) => ({ ...prev, visibility: "hidden" }));
       setMessage({ type: "ok", text: "Product archived / hidden from public view." });
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Failed to hide product",
+      });
     } finally {
       setSaving(false);
     }
@@ -330,6 +351,7 @@ export function ProductEditorForm({
   const handleConfirmedDelete = async () => {
     if (!initialProduct || !confirmDeleteChecked) return;
     setSaving(true);
+    setMessage(null);
     try {
       const res = await fetch(`/api/admin/products/${initialProduct.id}`, {
         method: "DELETE",
@@ -337,12 +359,17 @@ export function ProductEditorForm({
         body: JSON.stringify({ confirmDelete: true }),
       });
       if (!res.ok) {
-        const d = (await res.json()) as { error?: string };
+        const d = (await res.json().catch(() => ({}))) as { error?: string };
         setMessage({ type: "err", text: d.error || "Delete failed" });
         return;
       }
       router.push("/admin/products");
       router.refresh();
+    } catch (error) {
+      setMessage({
+        type: "err",
+        text: error instanceof Error ? error.message : "Delete failed",
+      });
     } finally {
       setSaving(false);
     }
@@ -631,7 +658,7 @@ export function ProductEditorForm({
             className="h-4 w-4 rounded border-stone-300 accent-[#B91C1C]"
           />
           <span>
-            I confirm this amount is the official Hawkins Maximum Retail Price (MRP), not a discounted or selling price.
+            I confirm this amount is the official manufacturer Maximum Retail Price (MRP), not a discounted or selling price.
           </span>
         </label>
       </section>

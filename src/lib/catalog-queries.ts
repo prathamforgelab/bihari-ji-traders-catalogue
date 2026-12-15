@@ -35,6 +35,14 @@ function visibleBrandCondition(): SQL {
   )`;
 }
 
+function visibleCategoryCondition(): SQL {
+  return sql`EXISTS (
+    SELECT 1 FROM ${categories}
+    WHERE ${categories.id} = ${products.categoryId}
+      AND ${categories.isVisible} = true
+  )`;
+}
+
 export interface CatalogProductCard {
   id: string;
   slug: string;
@@ -167,7 +175,13 @@ export async function getBrandCounts(): Promise<
       count: sql<number>`count(*)`,
     })
     .from(products)
-    .where(and(eq(products.visibility, "published"), visibleBrandCondition()))
+    .where(
+      and(
+        eq(products.visibility, "published"),
+        visibleBrandCondition(),
+        visibleCategoryCondition()
+      )
+    )
     .groupBy(products.brand);
   return rows.map((r) => ({ brand: r.brand, count: Number(r.count) }));
 }
@@ -202,7 +216,11 @@ export async function searchCatalog(filters: CatalogFilters): Promise<{
   const page = Math.max(filters.page ?? 1, 1);
   const offset = (page - 1) * pageSize;
 
-  const conditions: SQL[] = [eq(products.visibility, "published"), visibleBrandCondition()];
+  const conditions: SQL[] = [
+    eq(products.visibility, "published"),
+    visibleBrandCondition(),
+    visibleCategoryCondition(),
+  ];
 
   if (filters.q) {
     const searchCond = buildSearchCondition(filters.q);
@@ -401,13 +419,17 @@ export async function getDynamicFacets(params: {
   categorySlug?: string;
   brandSlug?: string;
 }): Promise<DynamicFacets> {
-  const conditions: SQL[] = [eq(products.visibility, "published")];
+  const conditions: SQL[] = [
+    eq(products.visibility, "published"),
+    visibleBrandCondition(),
+    visibleCategoryCondition(),
+  ];
 
   if (params.categorySlug) {
     const catRow = await db
       .select({ id: categories.id })
       .from(categories)
-      .where(eq(categories.slug, params.categorySlug))
+      .where(and(eq(categories.slug, params.categorySlug), eq(categories.isVisible, true)))
       .limit(1);
     if (catRow[0]) conditions.push(eq(products.categoryId, catRow[0].id));
   }
@@ -514,7 +536,11 @@ export async function getPublishedProductBySlug(
     db
       .select()
       .from(categories)
-      .where(eq(categories.id, product.categoryId))
+      .where(
+        includeDraftForAdmin
+          ? eq(categories.id, product.categoryId)
+          : and(eq(categories.id, product.categoryId), eq(categories.isVisible, true))
+      )
       .limit(1),
     product.subcategoryId
       ? db
@@ -576,6 +602,7 @@ export async function getPublishedProductBySlug(
       and(
         eq(products.visibility, "published"),
         visibleBrandCondition(),
+        visibleCategoryCondition(),
         eq(products.categoryId, product.categoryId),
         sql`${products.id} != ${product.id}`
       )
@@ -626,4 +653,81 @@ export async function getPublishedProductBySlug(
     manuals,
     relatedProducts,
   };
+}
+
+export interface LiveBasketCatalogItem {
+  id: string;
+  slug: string;
+  displayName: string;
+  brand: string;
+  modelCode: string;
+  imageUrl: string | null;
+  mrpPaise: number | null;
+  mrpStatus: string;
+}
+
+/**
+ * Look up currently published public products for basket reconciliation.
+ * Hidden, draft, or deleted products (or those in hidden brands/categories) are omitted.
+ */
+export async function getPublishedBasketItemsByIds(
+  ids: string[]
+): Promise<LiveBasketCatalogItem[]> {
+  const uniqueIds = Array.from(
+    new Set(ids.map((id) => id.trim()).filter((id) => id.length > 0 && id.length <= 128))
+  ).slice(0, 100);
+
+  if (uniqueIds.length === 0) return [];
+
+  const rows = await db
+    .select({
+      id: products.id,
+      slug: products.slug,
+      displayName: products.displayName,
+      brand: products.brand,
+      modelCode: products.modelCode,
+      mrpPaise: products.mrpPaise,
+      mrpStatus: products.mrpStatus,
+    })
+    .from(products)
+    .innerJoin(categories, eq(products.categoryId, categories.id))
+    .where(
+      and(
+        inArray(products.id, uniqueIds),
+        eq(products.visibility, "published"),
+        eq(categories.isVisible, true),
+        visibleBrandCondition()
+      )
+    );
+
+  if (rows.length === 0) return [];
+
+  const imgs = await db
+    .select()
+    .from(productImages)
+    .where(
+      inArray(
+        productImages.productId,
+        rows.map((r) => r.id)
+      )
+    )
+    .orderBy(asc(productImages.sortOrder));
+
+  const primaryImageMap = new Map<string, string>();
+  for (const img of imgs) {
+    if (!primaryImageMap.has(img.productId)) {
+      primaryImageMap.set(img.productId, img.url);
+    }
+  }
+
+  return rows.map((row) => ({
+    id: row.id,
+    slug: row.slug,
+    displayName: row.displayName,
+    brand: row.brand,
+    modelCode: getPublicModelReference(row.brand, row.modelCode) ?? "",
+    imageUrl: primaryImageMap.get(row.id) ?? null,
+    mrpPaise: row.mrpPaise,
+    mrpStatus: row.mrpStatus,
+  }));
 }

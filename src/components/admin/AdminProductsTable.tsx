@@ -47,7 +47,13 @@ export function AdminProductsTable({
   };
 }) {
   const router = useRouter();
-  const [searchText, setSearchText] = useState(filters.q || "");
+  const currentQ = filters.q || "";
+  const [prevQ, setPrevQ] = useState(currentQ);
+  const [searchText, setSearchText] = useState(currentQ);
+  if (currentQ !== prevQ) {
+    setPrevQ(currentQ);
+    setSearchText(currentQ);
+  }
   const [busyId, setBusyId] = useState<string | null>(null);
   const [statusMessage, setStatusMessage] = useState<string>("");
 
@@ -84,12 +90,16 @@ export function AdminProductsTable({
         body: JSON.stringify(patch),
       });
       if (!res.ok) {
-        const d = (await res.json()) as { error?: string };
+        const d = (await res.json().catch(() => ({}))) as { error?: string };
         setStatusMessage(d.error || "Update failed");
         return;
       }
       setStatusMessage("Updated record successfully.");
       router.refresh();
+    } catch (error) {
+      setStatusMessage(
+        error instanceof Error ? error.message : "Network error while updating product."
+      );
     } finally {
       setBusyId(null);
     }
