@@ -44,14 +44,15 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 ## Remaining migration gates
 
-- **Blocked external access in this environment**:
+- **Blocked external access in this environment (`2026-12-16`)**:
   - `SOURCE_DATABASE_URL`, `TARGET_DATABASE_URL`, `NETLIFY_DB_URL`, `DATABASE_URL`, `NETLIFY_AUTH_TOKEN`, `CLOUDFLARE_API_TOKEN`, and `NEON_API_KEY` are all unset in this environment.
-  - Connected `netlify_netlify` MCP requires user sign-in, `npx wrangler whoami` is unauthenticated, and no `neonctl`, Neon MCP, or Cloudflare MCP server is authenticated/available here; Cloudflare `billing:read` and live Neon/Cloudflare Free-tier usage metrics could not be checked live.
-  - Therefore, **migration halted cleanly before accessing live Netlify/Neon/Cloudflare resources**: no live Netlify `pg_dump` snapshot exists yet, Neon remains untouched/empty, no `HYPERDRIVE` binding was created, and no live Worker deploy or DNS/traffic cutover was executed.
-- Obtain the rotated Netlify production read-only `SOURCE_DATABASE_URL` in a protected environment and create a `0600` custom-format `pg_dump` outside Git with verified SHA-256 and `pg_restore --list`.
-- Restore the dump into the empty Singapore Neon Free target via `TARGET_DATABASE_URL` (direct unpooled connection), verify 100% 13-table parity via `scripts/compare-databases.ts` at 584 products, inspect migration history, then apply only missing migrations (likely `20261214020000_mrcook_catalogue/migration.sql` if `20261214010000_brand_registry` is already present from PR #2) to reach 675 products.
-- After authenticating Cloudflare (`billing:read` + Workers/Hyperdrive permissions) and confirming Free-tier headroom, configure a least-privilege Neon credential in Hyperdrive (`HYPERDRIVE`) and preview the Worker against restored Neon data before any cutover. Keep Netlify production live as rollback throughout.
-- Supply exact authorized imagery for `Caldo`, `Economix`, and `Masterpress` before publishing those three drafts (`buyunited.in` had zero images on `2026-12-15`).
+  - Signed-in `netlify_netlify` MCP (`prathamforgelab` Free team, project `bd89f468-b4a7-41cf-af52-68ad2e6766e4`) freshly confirmed live deploy `6b1fd1eb5de3ae9ebe0d3879` (`ready`), `database_branch_id: "production"`, applied migration `20261214010000_brand_registry`, and the `2026-12-14T11:25:21.909Z` `on-publish` snapshot, but Netlify MCP exposes no SQL execution or database dump/export operation (and broad env-var scraping is disallowed).
+  - `npx wrangler whoami` is unauthenticated, and no `neonctl`, Neon MCP, or Cloudflare MCP server is authenticated/available here; Neon target status and Cloudflare `billing:read` / Free-tier usage metrics could not be checked live here.
+  - Therefore, **migration halted cleanly before accessing live database rows**: no live Netlify `pg_dump` snapshot exists yet, Neon remains unverified/unrestored here, no `HYPERDRIVE` binding was created, and no live Worker deploy or DNS/traffic cutover was executed.
+- Obtain the rotated Netlify production read-only `SOURCE_DATABASE_URL` in a protected environment with PostgreSQL port 5432 access and create a `0600` custom-format `pg_dump` outside Git with verified SHA-256 and `pg_restore --list`.
+- Restore the dump into the empty Singapore Neon Free target via `TARGET_DATABASE_URL` (direct unpooled connection), verify 100% 13-table parity via `scripts/compare-databases.ts` at 584 products (and compare media checksums), inspect migration history, then apply only missing migrations (likely `20261214020000_mrcook_catalogue/migration.sql`, since Netlify production deploy `6b1fd1eb5de3ae9ebe0d3879` already applied `20261214010000_brand_registry`) to reach 675 products.
+- Resolve or discard the uncommitted local `src/db/index.ts` revert so the Cloudflare `HYPERDRIVE` adapter is active, then after authenticating Cloudflare (`billing:read` + Workers/Hyperdrive permissions) and confirming Free-tier headroom, configure a least-privilege Neon credential in Hyperdrive (`HYPERDRIVE`) and preview the Worker against restored Neon data before any cutover. Keep Netlify production live as rollback throughout.
+- Supply exact authorized imagery for `Caldo`, `Economix`, and `Masterpress` before publishing those three drafts (checked `buyunited.in` and `unitedektagroup.com` had zero authorized images on `2026-12-15`/`2026-12-16`).
 
 ## External configuration required
 
