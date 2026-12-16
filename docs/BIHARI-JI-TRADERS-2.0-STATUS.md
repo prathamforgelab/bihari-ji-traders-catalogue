@@ -1,6 +1,6 @@
 # Bihari Ji Traders 2.0 implementation status
 
-Reviewed: 2026-12-15 (Asia/Kolkata)
+Reviewed: 2026-12-16 (Asia/Kolkata)
 
 Development branch: `feat/bihari-ji-traders-2.0`
 
@@ -28,8 +28,8 @@ Development branch: `feat/bihari-ji-traders-2.0`
 - The Netlify Blobs panel reports that Blobs are not in use. Product media is tracked in the repository, and no separate Netlify Blob export was found. The backup scripts now require an explicit `skip` or `export` mode; `skip` writes a manifest without querying the store, while `export` requires the Netlify site ID and token.
 - A Neon project named `bihari-ji-traders-catalogue` is on the Free plan in AWS ap-southeast-1 (Singapore), with PostgreSQL 18. Its main branch is ready but has no application tables; no production data has been imported. No paid plan or billing setup was activated.
 - Cloudflare account access was verified. The account API currently lists zero Workers and zero Hyperdrive configurations. No Neon connection string has been sent to Cloudflare and no Worker has been deployed.
-- The supplied United Metalik July 2026 PDF was materialized and reviewed as an image catalogue. The official storefront feed was checked on 2026-12-14. Product sale prices and SKU fields were omitted; no MRP or manufacturer model code was inferred. The MealMaster image was cropped from the supplied catalogue. Three products (Caldo, Economix, and Masterpress) have no exact image in the checked official sources and remain drafts.
-- Image source URLs are official United Metalik storefront assets and the supplied catalogue. The project owner confirms that written permission to use United Metalik product images is held. The permission document is not stored in the repository. Product marketing descriptions are excluded; the manifest retains structured facts and provenance URLs.
+- **United Ekta & broader manufacturer source check (`2026-12-15` / `2026-12-16`)**: Checked parent manufacturer site `https://unitedektagroup.com/` (homepage HTML PDF/link scan, WordPress REST API `wp/v2/types`, `wp/v2/media?per_page=100` pages 1–2, and media queries for `caldo`, `economix`, and `masterpress`), alongside `buyunited.in` (`products.json`, `sitemap_products_1.xml`), `unitedcookers.com` (`301` -> `buyunited.in`), `www.unitedmetalik.com` (unreachable), and broader web searches. No downloadable catalogue PDF or exact authorized images/assets were found for `Caldo`, `Economix`, or `Masterpress`; web search results referencing third-party marketplaces (`flipkart.com`, `indiamart.com`, `nexizo.ai`, `scribd.com`) fall outside the owner's written United Metalik image permission scope and were excluded. All three products remain in `draft` status pending exact imagery with confirmed usage rights.
+- **Uncommitted checkout state note (`src/db/index.ts`)**: As of `2026-12-16`, the local working tree retains an uncommitted modification to `src/db/index.ts` (preserved without resetting/overwriting) that reverts the commit `37e1871` Cloudflare `HYPERDRIVE` adapter (`getCloudflareContext`, `createHyperdriveDb`, `getCloudflareEnv`, and `drizzle-orm/node-postgres` pool) back to the pre-adapter `@netlify/database` client path. Review or restore `src/db/index.ts` before building a Cloudflare preview or testing Hyperdrive.
 
 ## Verification
 
@@ -57,4 +57,5 @@ Development branch: `feat/bihari-ji-traders-2.0`
 
 - Netlify (`biharijitraders`) live site and database remain active rollback with 584 products and 6 brands; no production data was read, exported, or modified in this session.
 - Authorize/provide protected `SOURCE_DATABASE_URL` (rotated read-only), `TARGET_DATABASE_URL` (Neon direct), and authenticated Cloudflare (`billing:read`, Workers/Hyperdrive) sessions in an environment with access before resuming live cutover.
-- Note that the owner holds written United Metalik image permission outside the repository; ensure all 541 images remain covered by that agreement prior to public cutover.
+- The supplied United Metalik July 2026 PDF was materialized and reviewed as an image catalogue; official storefront assets (`buyunited.in`) were re-verified on `2026-12-15` and parent manufacturer site `unitedektagroup.com` was checked on `2026-12-15`/`2026-12-16`. Sale prices and SKU fields were omitted; no MRP or manufacturer model code was inferred. The MealMaster image was cropped from the supplied catalogue. Three products (`Caldo`, `Economix`, and `Masterpress`) have no downloadable catalogue or exact authorized imagery on checked manufacturer sources and remain `draft`.
+- Image source URLs are official United Metalik storefront assets and the supplied catalogue. The project owner confirms that written permission to use United Metalik product images is held outside this repository. Third-party marketplace images are excluded as outside that permission scope. Product marketing descriptions are excluded; the manifest retains structured facts and provenance URLs.
